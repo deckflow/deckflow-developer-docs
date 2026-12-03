@@ -1,0 +1,22 @@
+---
+title: "Revisions"
+description: "List, add, read, restore, and delete the revisions of a file."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/revisions).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions` | `revision.list` | List revisions |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/revisions` | `revision.add` | Add a revision |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}` | `revision.detail` | Get a revision |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/content` | `revision.content` | Get the content of a revision |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/restore` | `revision.restore` | Restore a revision as a new revision |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}` | `revision.remove` | Delete a revision. Returns `202` |
+
+{/* TODO: add request and response fields for each endpoint. */}

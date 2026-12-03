@@ -1,0 +1,30 @@
+---
+title: "Spaces"
+description: "A space is the container for a team's folders, files, members, and settings."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Every file belongs to exactly one space, and almost every API route starts with `/spaces/{spaceId}`. A space is tied to one region, chosen when the space is created.
+
+## List your spaces
+
+```bash
+curl "{{apiBaseUrl}}/my/spaces" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY"
+```
+
+The response lists the spaces you are an active member of, with your role in each.
+
+## Regions
+
+A region decides where a space stores its data. Call `GET /regions` to list the regions available to you. A space keeps its region for life.
+
+## Members and roles
+
+Space owners and managers administer the whole space. Other members get access through [access grants](/library/permissions) on the space, a folder, or a file.
+
+{/* TODO: response example for GET /my/spaces and GET /spaces/{id}. */}
+{/* TODO: explain how to create a space and invite members. */}

@@ -1,0 +1,28 @@
+---
+title: "MCP"
+description: "Connect an MCP client to the hosted DeckFlow document tools."
+---
+
+DeckFlow runs two MCP servers with different jobs.
+
+| Server | What it does | Address |
+| --- | --- | --- |
+| DeckFlow MCP | Runs document tools on your files | `https://mcp.deckflow.com/mcp` |
+| Docs MCP | Searches and reads this documentation | See [AI-ready documentation](/agents/ai-ready-docs#docs-mcp-server) |
+
+## Connect the DeckFlow MCP server
+
+In a remote HTTP MCP client, add `https://mcp.deckflow.com/mcp` to access the DeckFlow product tools.
+
+For Claude Code, register the server from your terminal:
+
+```bash
+claude mcp add --transport http deckflow https://mcp.deckflow.com/mcp
+```
+
+In Claude Code, open `/mcp`, select the DeckFlow server, and complete the authorization flow. Check the available tools before choosing a document operation.
+
+For task-specific endpoints and other clients, see the [DeckFlow MCP server](https://github.com/deckflow/deckflow-mcp-server).
+
+{/* TODO: add setup tabs for Cursor, VS Code, Codex, and Claude on the web. */}
+{/* TODO: list the tools each endpoint exposes. */}

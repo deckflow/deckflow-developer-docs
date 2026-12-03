@@ -1,0 +1,13 @@
+---
+title: "DeckOps quickstart"
+description: "Read the page count of a local PDF using the DeckOps CLI."
+---
+
+With Node.js 22.18 or later, install DeckOps and run a local probe against your own PDF:
+
+```bash
+npm install -g @deckflow/deckops
+deckops probe report.pdf --targets page_count --level metadata --json
+```
+
+Read the page count in the JSON output. The probe runs locally without signing in. For cloud operations and their supported inputs, run `deckops formats --json` or see the [DeckOps repository](https://github.com/deckflow/deckops).

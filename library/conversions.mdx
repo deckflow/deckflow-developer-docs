@@ -1,0 +1,53 @@
+---
+title: "Conversions"
+description: "Turn a revision into an HTML package or page screenshots, and poll until the result is ready."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+A conversion takes one revision and produces an artifact from it. Conversions run in the background: you start one, then poll until it finishes.
+
+## Targets
+
+| Target | Output | Accepts | Options |
+| --- | --- | --- | --- |
+| `htmlPackage` | A ZIP archive with an HTML rendering of the document | PPTX, DOCX | None |
+| `screenshots` | One image per page or slide | PPTX, PDF, DOCX, Keynote | `resolution` (required): `720`, `1920`, or `2560` |
+
+A target that does not accept the file's format, or options the target does not define, return `422`.
+
+## Run a conversion
+
+<Steps>
+  <Step title="Start the conversion">
+    ```bash
+    curl -X POST "{{apiBaseUrl}}/spaces/$SPACE_ID/files/$FILE_ID/revisions/$REVISION_ID/conversions" \
+      -H "Authorization: Bearer $DECKFLOW_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"target": "screenshots", "options": {"resolution": 1920}}'
+    ```
+
+    The call returns `202` with the operation. Starting a conversion needs the editor role and a write key.
+  </Step>
+  <Step title="Poll the operation">
+    Call `GET .../conversions/{operationId}` until `status` is `succeeded`, `failed`, or `cancelled`.
+  </Step>
+  <Step title="Fetch the output">
+    For screenshots, call `GET .../conversions/{operationId}/screenshots`. For an HTML package, call `GET .../conversions/{operationId}/outputs/{artifactId}/content`.
+  </Step>
+</Steps>
+
+## Statuses
+
+| Status | Meaning |
+| --- | --- |
+| `queued` | Waiting for capacity. |
+| `running` | In progress. |
+| `succeeded` | The artifact is ready. The same request returns it again without converting twice. |
+| `failed` | The conversion failed. When the response says `retryable` is `true`, retry it with `POST .../conversions/{operationId}/retry`. |
+| `cancelled` | The source revision was deleted or is no longer available. |
+
+{/* TODO: response examples for conversion.add, conversion.detail, and conversion.screenshots. */}
+{/* TODO: document the pdf target and the cancelRequested status. */}

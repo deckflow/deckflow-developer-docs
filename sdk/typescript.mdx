@@ -1,0 +1,91 @@
+---
+title: "TypeScript SDK"
+description: "A typed client for the DeckFlow API that runs in Node.js and the browser, with no runtime dependencies."
+---
+
+`@deckflow/deckbase-sdk` is a thin, fully typed client. You create a client with one function and reach every endpoint through `call`, using the method names from the [API reference](/api-reference/overview). It needs Node.js 22.12 or later.
+
+## Install
+
+```bash
+npm install @deckflow/deckbase-sdk --registry=https://npm.pkg.github.com
+```
+
+<Note>
+  The package is published to GitHub Packages, so npm needs a GitHub token with permission to read packages.
+</Note>
+
+## Create a client
+
+```ts
+import { createClient } from "@deckflow/deckbase-sdk";
+
+const client = createClient(
+  process.env.DECKFLOW_API_URL!,
+  process.env.DECKFLOW_API_KEY!,
+);
+```
+
+The first argument is the API base URL. The second is an [API key](/authentication).
+
+## Call a method
+
+Pass the method name and its parameters. Path parameters such as `spaceId` go in the same object as the body.
+
+```ts
+const result = await client.call("search.query", {
+  spaceId: "space_id",
+  query: "Which market grew fastest last year?",
+});
+```
+
+## Types
+
+`Params` and `Result` give you the input and output type of any method, so your editor completes parameters and catches mistakes before you run the code.
+
+```ts
+import { type Params, type Result } from "@deckflow/deckbase-sdk";
+
+const params: Params<"file.add"> = {
+  spaceId: "space_id",
+  name: "example.txt",
+  source: { type: "upload", uploadId: "upload_id" },
+};
+
+const file: Result<"file.add"> = await client.call("file.add", params);
+```
+
+Timestamps arrive as strings, as they do in JSON.
+
+## Request options
+
+The third argument of `call` takes extra headers and an `AbortSignal`:
+
+```ts
+const controller = new AbortController();
+
+await client.call(
+  "file.list",
+  { spaceId: "space_id" },
+  { signal: controller.signal },
+);
+```
+
+## Custom fetch
+
+`createClient` takes a fetch-compatible function as its third argument. Use it to add retries, logging, or a proxy.
+
+```ts
+const client = createClient(baseURL, apiKey, myFetch);
+```
+
+## Uploads
+
+The SDK creates upload sessions and files. You send the bytes yourself, to the signed URL the upload session returns. See [Uploads](/library/uploads).
+
+## Browser use
+
+The SDK works wherever `fetch` exists. In a browser, the API must allow your origin through CORS, and you should never ship an API key to end users.
+
+{/* TODO: error handling (the shape of thrown errors) with an example. */}
+{/* TODO: a complete upload example. */}

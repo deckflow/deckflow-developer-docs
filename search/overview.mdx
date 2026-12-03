@@ -1,0 +1,51 @@
+---
+title: "Search"
+sidebarTitle: "Overview"
+description: "Find the slide, page, or paragraph that answers a question, by exact text or by meaning."
+---
+
+DeckFlow reads the body text, speaker notes, and images of every file you upload. Search runs over that content and returns locations inside files: a slide number, a PDF page, a heading path, and the passage that matched.
+
+## Three ways to search
+
+<Columns cols={3}>
+  <Card title="Exact search" icon="text-search" href="/search/find">
+    Match literal text or a regular expression. Use it for names, numbers, and IDs.
+  </Card>
+  <Card title="Semantic search" icon="sparkles" href="/search/query">
+    Match by meaning, across wording and language.
+  </Card>
+  <Card title="Answers" icon="message-square-quote" href="/search/answer">
+    Get a written answer with citations to the source passages.
+  </Card>
+</Columns>
+
+| | Exact search | Semantic search | Answers |
+| --- | --- | --- | --- |
+| Method | `search.find` | `search.query` | `search.answer` |
+| Read-only key | Yes | Yes | No |
+| Uses credits | No | No | Yes |
+
+## Scope and filters
+
+Every search takes the same two controls:
+
+- `scope` limits the search to the whole space, one folder, or one file.
+- `filters` narrows results by file kind, creation time, creator, and terms to exclude.
+
+Results only include files the caller can read. Permissions are checked again just before results are returned.
+
+## Index layers
+
+What search can see depends on which index layers are turned on for a space, and each layer starts at a plan.
+
+| Layer | What it adds | Starts at |
+| --- | --- | --- |
+| Text | Body text, headings, and speaker notes, matched exactly | Free |
+| Image text | Text recognized in screenshots, scans, and charts | Basic |
+| Semantic | Matching by meaning, across wording and language | Pro |
+| Image semantic | Finding charts, maps, and photos by what they show | Max |
+
+See [Indexing](/search/indexing) to check coverage and rebuild an index.
+
+{/* TODO: publish the list of file kinds each layer covers, and the kinds that are not searchable yet. */}

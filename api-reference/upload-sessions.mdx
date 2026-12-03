@@ -1,0 +1,21 @@
+---
+title: "Upload sessions"
+description: "Stage bytes in object storage and have them verified."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/uploads).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `POST` | `/spaces/{spaceId}/upload-sessions` | `uploadSession.add` | Create an upload session |
+| `GET` | `/spaces/{spaceId}/upload-sessions/{id}` | `uploadSession.detail` | Get a session and its state |
+| `POST` | `/spaces/{spaceId}/upload-sessions/{id}/parts` | `uploadSession.parts` | Get signed URLs for multipart parts |
+| `POST` | `/spaces/{spaceId}/upload-sessions/{id}/complete` | `uploadSession.complete` | Finish uploading and start verification. Returns `202` |
+| `DELETE` | `/spaces/{spaceId}/upload-sessions/{id}` | `uploadSession.remove` | Abort a session |
+
+{/* TODO: add request and response fields for each endpoint. */}

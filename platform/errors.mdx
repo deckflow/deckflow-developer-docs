@@ -1,0 +1,32 @@
+---
+title: "Errors"
+description: "HTTP status codes, the error body, and what to do about each one."
+---
+
+DeckFlow uses standard HTTP status codes. Client errors carry a machine-readable `code`, a human-readable `message`, and optional `data`:
+
+```json
+{
+  "code": "notFound",
+  "message": "A description of what went wrong",
+  "data": {}
+}
+```
+
+Server errors carry a `requestId` in place of `data`. The same ID is in the `X-RequestID` response header. Include it when you contact support.
+
+## Status codes
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| `400` | The body is not valid JSON, or the request is not valid for this operation. | Read `code` and fix the request. |
+| `401` | The credential is missing, invalid, expired, or revoked. | Check the `Authorization` header and the key. |
+| `402` | The space does not have enough credits for this call. | Add credits, then retry. |
+| `403` | The key may not call this method, a read-only key attempted a write, or the feature is off. | Use a key with the right scope. |
+| `404` | The resource does not exist, you cannot see it, or your role does not allow the action. | Check the ID and your role. DeckFlow does not tell these apart. |
+| `409` | A name, version, or idempotency conflict. | Read the latest state, then retry. |
+| `422` | A field is missing, unknown, or out of range. | Fix the request body. |
+| `5xx` | Something failed on our side. | Retry with backoff. Quote the `requestId` if it persists. |
+
+{/* TODO: publish the list of error codes (for example INDEX_NOT_READY, REGEX_UNSUPPORTED, EMBEDDING_UNAVAILABLE) with one line each. */}
+{/* TODO: document rate limits and the headers that report them. */}

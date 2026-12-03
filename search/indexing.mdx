@@ -1,0 +1,33 @@
+---
+title: "Indexing"
+description: "Check what is indexed, choose which index layers a space uses, and rebuild the index of a file."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+DeckFlow indexes a file after each new revision. Indexing runs in the background, so a file you just uploaded can take a moment to appear in results.
+
+## Check coverage
+
+| Task | Method | Route |
+| --- | --- | --- |
+| See what search can do in this space | `search.capabilities` | `GET /spaces/{spaceId}/search/capabilities` |
+| See how much of the space is indexed | `search.coverage` | `GET /spaces/{spaceId}/search/coverage` |
+| List the index state of every file | `searchIndex.list` | `GET /spaces/{spaceId}/search/index` |
+| Get the index state of one file | `searchIndex.detail` | `GET /spaces/{spaceId}/files/{fileId}/search/index` |
+| See how much storage the index uses | `search.usage` | `GET /spaces/{spaceId}/search/usage` |
+
+`search.capabilities` always answers, even when search is off. Read `enabled` before you show a search box.
+
+## Choose index layers
+
+Each index layer is a switch. Read the switches of a space with `GET /spaces/{spaceId}/search/settings` and change them with `PUT /spaces/{spaceId}/search/settings`. A layer only takes effect when the space's plan includes it. See the [layer table](/search/overview#index-layers).
+
+## Rebuild a file
+
+`POST /spaces/{spaceId}/files/{fileId}/search/index/rebuild` queues a rebuild and returns `202`.
+
+{/* TODO: response examples for search.capabilities and search.coverage. */}
+{/* TODO: document the settings object and its switch names. */}

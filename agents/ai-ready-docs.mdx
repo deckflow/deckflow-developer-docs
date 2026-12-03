@@ -1,0 +1,59 @@
+---
+title: "AI-ready documentation"
+description: "Read these docs from an agent: llms.txt, a Markdown version of every page, and a docs MCP server."
+---
+
+Everything on this site is available in a form agents can read directly.
+
+## llms.txt
+
+| File | Contents |
+| --- | --- |
+| `{{docsUrl}}/llms.txt` | An index of every page with a one-line description. Start here. |
+| `{{docsUrl}}/llms-full.txt` | The full text of the documentation in one file. |
+
+## Markdown pages
+
+Add `.md` to any page URL to get its Markdown source, for example `/quickstart.md`. Requests that send `Accept: text/markdown` get Markdown at the normal URL.
+
+On any page, use the **Copy page** menu to copy the page as Markdown or open it in an AI assistant.
+
+## Docs MCP server
+
+This site hosts an MCP server that lets an assistant search and read the documentation. It is separate from the [DeckFlow MCP server](/agents/mcp), which works on your documents.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http deckflow-docs {{docsUrl}}/mcp
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    Add the server to `mcp.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "deckflow-docs": { "url": "{{docsUrl}}/mcp" }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    Add the server to `.vscode/mcp.json`:
+
+    ```json
+    {
+      "servers": {
+        "deckflow-docs": { "type": "http", "url": "{{docsUrl}}/mcp" }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## A prompt to start from
+
+<Prompt description="Point an agent at the DeckFlow docs" actions={["copy", "cursor"]}>
+Read {{docsUrl}}/llms.txt to learn what DeckFlow offers. Fetch the Markdown version of any page you need by adding .md to its URL. Use only request and response fields that the pages show.
+</Prompt>

@@ -1,0 +1,71 @@
+---
+title: "Exact search"
+description: "Find literal text or a regular expression, and get the location of every match."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Use exact search when you remember the wording: a product name, a figure such as `14.2%`, or a contract number. It needs only the text index layer, so it works on every plan, and a read-only key can call it.
+
+<CodeGroup>
+```bash cURL
+curl "{{apiBaseUrl}}/spaces/$SPACE_ID/search/find" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "14.2%", "limit": 20}'
+```
+
+```ts TypeScript
+const result = await client.call("search.find", {
+  spaceId,
+  query: "14.2%",
+  limit: 20,
+});
+```
+</CodeGroup>
+
+## Parameters
+
+<ParamField body="query" type="string" required>
+  The text or pattern to find. Up to 512 characters.
+</ParamField>
+
+<ParamField body="mode" type="string" default="literal">
+  `literal` or `regex`. Regular expressions use RE2 syntax.
+</ParamField>
+
+<ParamField body="caseSensitive" type="boolean" default="true">
+  Match case exactly.
+</ParamField>
+
+<ParamField body="normalization" type="string" default="none">
+  `none` or `nfkc`. NFKC treats full-width and half-width forms as equal.
+</ParamField>
+
+<ParamField body="scope" type="object">
+  Limit the search to the space, a folder, or a file: `{ "type": "folder", "folderId": "..." }`.
+</ParamField>
+
+<ParamField body="filters" type="object">
+  Narrow by `kinds`, `createdAfter`, `createdBefore`, `createdBy`, and `excludeTerms`.
+</ParamField>
+
+<ParamField body="limit" type="integer" default="100">
+  Maximum number of hits, from 1 to 1000.
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  The cursor from the previous page of results.
+</ParamField>
+
+## Errors
+
+| Status | Code | Meaning |
+| --- | --- | --- |
+| `400` | `REGEX_UNSUPPORTED` | The pattern uses syntax that RE2 does not support. |
+| `403` | | Search is not turned on. |
+| `404` | | The space, folder, or file does not exist or is not visible to you. |
+
+{/* TODO: response example with hits, location, and evidence.marks. */}

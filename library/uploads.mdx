@@ -1,0 +1,46 @@
+---
+title: "Uploads"
+description: "Upload bytes straight to object storage with an upload session, then attach them to a file."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+File bytes never pass through the DeckFlow API. You ask for an upload session, send the bytes to the signed URL it returns, and DeckFlow verifies them before they can become a file or a new revision.
+
+## Upload flow
+
+<Steps>
+  <Step title="Create an upload session">
+    Call `POST /spaces/{spaceId}/upload-sessions` with the file `name`, its size in `bytes`, its `sha256` digest, and `expectedCurrentRevisionId`. Pass `null` for a new file. The response contains a signed upload request.
+  </Step>
+  <Step title="Send the bytes">
+    Upload to the signed URL with the method and headers from the response. For large files, create the session with `multipart: true` and fetch signed URLs for the parts with `POST /spaces/{spaceId}/upload-sessions/{id}/parts`, up to 100 part numbers per call.
+  </Step>
+  <Step title="Complete the session">
+    Call `POST /spaces/{spaceId}/upload-sessions/{id}/complete`. A multipart upload sends its ordered list of `parts`. The call returns `202`, and DeckFlow then checks the actual size, digest, and file type.
+  </Step>
+  <Step title="Wait for verification">
+    Poll `GET /spaces/{spaceId}/upload-sessions/{id}` until the session is `verified` or `failed`. Only the user who created a session can read it.
+  </Step>
+  <Step title="Create the file">
+    Call `POST /spaces/{spaceId}/files` with `source: { "type": "upload", "uploadId": "..." }`. To update an existing file, [add a revision](/library/revisions) from the upload instead. Either call uses up the session and moves it to `committed`.
+  </Step>
+</Steps>
+
+## Session states
+
+`pending` → `verifying` → `verified` → `committed`. A multipart session passes through `uploading` after `pending`. A session reaches `committed` when a file or a revision is created from it, and it can also end as `failed`, `aborted`, or `expired`.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Session lifetime | 24 hours |
+| Signed upload URL lifetime | Up to 15 minutes |
+| Parts per multipart upload | 1 to 10,000 |
+| Maximum file size | Set per region and plan. See [Plans and limits](/platform/plans-and-limits). |
+
+{/* TODO: full request and response examples for each step, in cURL and TypeScript. */}
+{/* TODO: a complete multipart upload example. */}

@@ -1,54 +1,373 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "DeckFlow Docs",
+  "description": "Developer documentation for DeckFlow: store documents, search every page, and give your apps and agents the same library through the HTTP API, SDK, CLI, and MCP.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    "primary": "#AC4D3C",
+    "light": "#EC8776",
+    "dark": "#943E30"
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
+  },
+  "favicon": "/favicon.png",
+  "fonts": {
+    "family": "Geist"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#F8F7F3",
+      "dark": "#11191E"
+    }
+  },
+  "styling": {
+    "eyebrows": "section"
+  },
+  "variables": {
+    "apiBaseUrl": "https://api.example.com",
+    "appUrl": "https://app.deckflow.com",
+    "docsUrl": "https://docs.example.com"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Start",
+        "icon": "play",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart",
+              "deckops/quickstart",
+              "agents/quickstart"
+            ]
+          },
+          {
+            "group": "Fundamentals",
+            "pages": [
+              "concepts",
+              "authentication",
+              "platform/conventions",
+              "platform/errors"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Products",
+        "icon": "layout-grid",
+        "menu": [
+          {
+            "item": "Library",
+            "icon": "folder-tree",
+            "description": "Spaces, folders, files, and revisions",
+            "groups": [
+              {
+                "group": "Library",
+                "pages": [
+                  "library/overview",
+                  "library/spaces",
+                  "library/folders-and-files"
+                ]
+              },
+              {
+                "group": "Content",
+                "pages": [
+                  "library/uploads",
+                  "library/revisions",
+                  "library/downloads",
+                  "library/conversions"
+                ]
+              },
+              {
+                "group": "Access and lifecycle",
+                "pages": [
+                  "library/permissions",
+                  "library/retention",
+                  "platform/audit-events"
+                ]
+              }
+            ]
+          },
+          {
+            "item": "Search",
+            "icon": "search",
+            "description": "Exact and semantic search, down to the page",
+            "groups": [
+              {
+                "group": "Search",
+                "pages": [
+                  "search/overview"
+                ]
+              },
+              {
+                "group": "Ways to search",
+                "pages": [
+                  "search/find",
+                  "search/query",
+                  "search/answer"
+                ]
+              },
+              {
+                "group": "Index",
+                "pages": [
+                  "search/indexing"
+                ]
+              }
+            ]
+          },
+          {
+            "item": "Share pages",
+            "icon": "link",
+            "description": "One link for a set of files",
+            "groups": [
+              {
+                "group": "Share pages",
+                "pages": [
+                  "share-pages/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "item": "Albums",
+            "icon": "library",
+            "description": "Publish a folder as a subscription",
+            "groups": [
+              {
+                "group": "Albums",
+                "pages": [
+                  "albums/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "item": "Document tools",
+            "icon": "boxes",
+            "description": "Probe, render, extract, convert, translate",
+            "groups": [
+              {
+                "group": "DeckOps",
+                "pages": [
+                  "deckops/overview",
+                  "deckops/node-sdk"
+                ]
+              },
+              {
+                "group": "Hosted tools",
+                "pages": [
+                  "tools/translation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agents",
+        "icon": "bot",
+        "groups": [
+          {
+            "group": "For agents",
+            "pages": [
+              "agents/overview",
+              "agents/ai-ready-docs"
+            ]
+          },
+          {
+            "group": "Agent tools",
+            "pages": [
+              "agents/cli",
+              "agents/mcp",
+              "agents/skills"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "icon": "braces",
+        "menu": [
+          {
+            "item": "API reference",
+            "icon": "braces",
+            "description": "HTTP endpoints, grouped by resource",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "api-reference/overview"
+                ]
+              },
+              {
+                "group": "Library",
+                "pages": [
+                  "api-reference/spaces",
+                  "api-reference/folders",
+                  "api-reference/files",
+                  "api-reference/upload-sessions",
+                  "api-reference/revisions",
+                  "api-reference/conversions",
+                  "api-reference/relations",
+                  "api-reference/access"
+                ]
+              },
+              {
+                "group": "Search",
+                "pages": [
+                  "api-reference/search"
+                ]
+              },
+              {
+                "group": "Publish",
+                "pages": [
+                  "api-reference/share-pages",
+                  "api-reference/albums"
+                ]
+              },
+              {
+                "group": "Account and operations",
+                "pages": [
+                  "api-reference/api-keys",
+                  "api-reference/operations"
+                ]
+              }
+            ]
+          },
+          {
+            "item": "TypeScript SDK",
+            "icon": "box",
+            "description": "Typed client for Node.js and the browser",
+            "groups": [
+              {
+                "group": "TypeScript SDK",
+                "pages": [
+                  "sdk/typescript"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "icon": "life-buoy",
+        "groups": [
+          {
+            "group": "Resources",
+            "pages": [
+              "platform/plans-and-limits",
+              "changelog",
+              "resources/open-source"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "label": "DeckFlow",
+        "href": "https://deckflow.com"
+      },
+      {
+        "label": "Sign in",
+        "href": "https://app.deckflow.com"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Start for free",
+      "href": "https://app.deckflow.com"
     }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/deckflow",
+      "website": "https://deckflow.com"
+    },
+    "links": [
+      {
+        "header": "For developers",
+        "items": [
+          {
+            "label": "DeckFlow quickstart",
+            "href": "/quickstart"
+          },
+          {
+            "label": "DeckOps quickstart",
+            "href": "/deckops/quickstart"
+          },
+          {
+            "label": "API reference",
+            "href": "/api-reference/overview"
+          },
+          {
+            "label": "SDK",
+            "href": "/sdk/typescript"
+          }
+        ]
+      },
+      {
+        "header": "For agents",
+        "items": [
+          {
+            "label": "Agent quickstart",
+            "href": "/agents/quickstart"
+          },
+          {
+            "label": "CLI",
+            "href": "/agents/cli"
+          },
+          {
+            "label": "MCP",
+            "href": "/agents/mcp"
+          },
+          {
+            "label": "Skills",
+            "href": "/agents/skills"
+          }
+        ]
+      },
+      {
+        "header": "Open source",
+        "items": [
+          {
+            "label": "DeckUse",
+            "href": "https://github.com/deckflow/deckuse"
+          },
+          {
+            "label": "DeckProbe",
+            "href": "https://github.com/deckflow/deckprobe"
+          },
+          {
+            "label": "DeckRender",
+            "href": "https://github.com/deckflow/deckrender"
+          }
+        ]
+      },
+      {
+        "header": "AI-ready documentation",
+        "items": [
+          {
+            "label": "llms.txt",
+            "href": "/llms.txt"
+          },
+          {
+            "label": "Full docs",
+            "href": "/llms-full.txt"
+          }
+        ]
+      }
+    ]
   },
   "contextual": {
     "options": [
@@ -62,11 +381,36 @@
       "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "markdown": {
+    "instructions": "DeckFlow is a document library with page-level search. When a task only needs to search or read documents, use a read-only API key. Prefer the TypeScript SDK (@deckflow/deckbase-sdk) in Node.js and browser examples, and plain HTTP elsewhere. Pages marked as stubs are outlines: do not infer request or response fields that a page does not show."
+  },
+  "errors": {
+    "404": {
+      "redirect": false,
+      "title": "Page not found",
+      "description": "This page does not exist or has moved. Start from the [introduction](/) or the [quickstart](/quickstart)."
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/developers/deckflow-quickstart",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/developers/deckops-quickstart",
+      "destination": "/deckops/quickstart"
+    },
+    {
+      "source": "/developers/sdk",
+      "destination": "/sdk/typescript"
+    },
+    {
+      "source": "/api/overview",
+      "destination": "/api-reference/overview"
+    },
+    {
+      "source": "/agents/mcp-setup",
+      "destination": "/agents/mcp"
+    }
+  ]
 }

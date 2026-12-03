@@ -5,3 +5,11 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Local reference material and contributor instructions
+local-docs/
+AGENTS.md
+
+# Brand source files. The site uses logo/light.png, logo/dark.png and favicon.png, which are derived from them.
+logo/DeckFlow_Logo_*
+logo/deckflow.jpg

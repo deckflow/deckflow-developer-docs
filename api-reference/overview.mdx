@@ -1,0 +1,61 @@
+---
+title: "API reference"
+sidebarTitle: "Overview"
+description: "The DeckFlow HTTP API: base URL, authentication, and every endpoint grouped by resource."
+---
+
+The DeckFlow API is a JSON API over HTTPS. The web app and the SDK call the same endpoints. With an API key you can call the library, search, conversion, share page, and album methods listed here. Account, membership, and billing actions stay in the web app.
+
+## Base URL
+
+```text
+{{apiBaseUrl}}
+```
+
+## Authentication
+
+Send an [API key](/authentication) as a bearer token:
+
+```bash
+curl "{{apiBaseUrl}}/my/spaces" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY"
+```
+
+## Methods and routes
+
+Every endpoint has a method name, such as `file.add`, and an HTTP route, such as `POST /spaces/{spaceId}/files`. The [TypeScript SDK](/sdk/typescript) calls endpoints by method name:
+
+```ts
+await client.call("file.list", { spaceId });
+```
+
+Path parameters and body fields go in one object.
+
+## Resources
+
+<Columns cols={2}>
+  <Card title="Spaces and regions" icon="building-2" href="/api-reference/spaces" horizontal />
+  <Card title="Folders" icon="folder" href="/api-reference/folders" horizontal />
+  <Card title="Files" icon="file" href="/api-reference/files" horizontal />
+  <Card title="Upload sessions" icon="upload" href="/api-reference/upload-sessions" horizontal />
+  <Card title="Revisions" icon="history" href="/api-reference/revisions" horizontal />
+  <Card title="Conversions and artifacts" icon="images" href="/api-reference/conversions" horizontal />
+  <Card title="Attachments and links" icon="paperclip" href="/api-reference/relations" horizontal />
+  <Card title="Access grants" icon="shield-check" href="/api-reference/access" horizontal />
+  <Card title="Search" icon="search" href="/api-reference/search" horizontal />
+  <Card title="Share pages" icon="link" href="/api-reference/share-pages" horizontal />
+  <Card title="Albums" icon="library" href="/api-reference/albums" horizontal />
+  <Card title="API keys" icon="key-round" href="/api-reference/api-keys" horizontal />
+  <Card title="Jobs and audit events" icon="list-checks" href="/api-reference/operations" horizontal />
+</Columns>
+
+## Shared behavior
+
+<Columns cols={2}>
+  <Card title="Conventions" icon="ruler" href="/platform/conventions">
+    Paging, safe updates, idempotency, and background operations.
+  </Card>
+  <Card title="Errors" icon="triangle-alert" href="/platform/errors">
+    Status codes and the error body.
+  </Card>
+</Columns>

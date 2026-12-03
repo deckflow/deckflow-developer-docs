@@ -1,0 +1,39 @@
+---
+title: "Answers"
+description: "Get a written answer to a question, with citations to the passages it came from."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+`search.answer` runs a semantic search, then writes an answer from the passages it found and cites each one. Use it when you want a response to show a person, with sources they can open.
+
+## Before you call it
+
+- An answered request costs 100 units (1 credit). When DeckFlow finds nothing to answer from, the request is not charged. The response reports the amount in `chargedUnits`.
+- It counts as a write. Use a key with the `write` scope.
+- `idempotencyKey` is required and must be at least 8 characters long. Repeating a request with the same key and the same parameters returns the first answer without charging again.
+
+```bash
+curl "{{apiBaseUrl}}/spaces/$SPACE_ID/search/answer" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "Which market grew fastest last year, and by how much?",
+    "idempotencyKey": "9f1c6a0e-answer-001"
+  }'
+```
+
+## Parameters
+
+`scope`, `filters`, `indexPolicy`, and `rewrite` work as they do in [semantic search](/search/query).
+
+<ParamField body="options.maxHits" type="integer" default="8">
+  How many passages the answer may draw on, from 1 to 12.
+</ParamField>
+
+{/* TODO: response example showing the answer text and its citations. */}
+When the space has too few credits, the call returns `402`.
+
+{/* TODO: explain where to check and top up credits. */}

@@ -1,0 +1,30 @@
+---
+title: "Downloads"
+description: "Read the content of a file's current revision or of any earlier revision."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+To read content, ask DeckFlow for it by file or by revision. DeckFlow checks your permission and the file's expiry, then returns a content link in the response body.
+
+| Task | Method | Route | Read-only key |
+| --- | --- | --- | --- |
+| Get the current content of a file | `file.content` | `GET /spaces/{spaceId}/files/{fileId}/content` | Yes |
+| Get the content of one revision | `revision.content` | `GET /spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/content` | Yes |
+| Request a download of a file | `file.download` | `POST /spaces/{spaceId}/files/{fileId}/download` | No |
+
+`file.download` counts as a write. It needs a key with the `write` scope and a `requestId` in the body, and it is metered as download traffic.
+
+## Content links
+
+A content link is a path that starts with `/content/`. Append it to the API base URL. The SDK does this for you.
+
+A link stays valid for 15 minutes. DeckFlow checks your access again each time the link is opened, so it stops working as soon as the file is deleted or your access is removed.
+
+<Warning>
+  Anyone who holds a content link can open it while it is valid. Request links when you need them, and do not store or publish them.
+</Warning>
+
+{/* TODO: response examples for file.content and file.download, and when to choose each. */}

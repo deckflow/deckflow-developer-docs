@@ -1,0 +1,25 @@
+---
+title: "Attachments and links"
+description: "Attach files to a parent, quote one file from another, and manage file references."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/folders-and-files).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/attachments` | `attachment.list` | List attachments of a file |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/attachments` | `attachment.add` | Attach a file to a parent file |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}/attachments/{attachmentId}` | `attachment.remove` | Remove an attachment |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/links` | `fileLink.list` | List the links of a file |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/quotes` | `fileLink.addQuote` | Quote another file |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}/quotes/{linkId}` | `fileLink.removeQuote` | Remove a quote |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/refs` | `fileRef.list` | List references of a file |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/refs` | `fileRef.add` | Add a reference |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}/refs/{refId}` | `fileRef.remove` | Remove a reference |
+
+{/* TODO: add request and response fields for each endpoint. */}

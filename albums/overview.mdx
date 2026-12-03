@@ -1,0 +1,38 @@
+---
+title: "Albums"
+sidebarTitle: "Overview"
+description: "Publish a folder as a subscription. New documents reach subscribers as soon as you add them."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+An album is tied to one folder. Readers subscribe once, and every document you add to the folder afterward becomes visible to them. A subscription can be free or paid.
+
+## What you can configure
+
+| Option | What it does |
+| --- | --- |
+| Subscription type | Free or paid. You can change it after publishing. |
+| Trial reading | Lets non-subscribers read part of a document before they subscribe. |
+| Free documents | Opens chosen documents in full to everyone. |
+| Vouchers | Codes that grant a subscription when redeemed. |
+| Downloads | Whether subscribers can download source files or only read online. |
+| Membership levels | A level can include the benefits of several albums. |
+
+Stopping an album closes public access. The source folder and its documents stay in your library.
+
+## Manage albums with the API
+
+| Task | Method | Route |
+| --- | --- | --- |
+| Create an album | `album.add` | `POST /spaces/{spaceId}/albums` |
+| List albums | `album.list` | `GET /spaces/{spaceId}/albums` |
+| Pause or resume | `album.pause`, `album.resume` | `POST /spaces/{spaceId}/albums/{albumId}/pause`, `.../resume` |
+| List subscriptions | `album.subscriptions` | `GET /spaces/{spaceId}/albums/{albumId}/subscriptions` |
+| Create a batch of vouchers | `album.batch` | `POST /spaces/{spaceId}/albums/{albumId}/voucher-batches` |
+
+See the [albums reference](/api-reference/albums) for the full list.
+
+{/* TODO: guides to add: publish an album end to end, vouchers, membership levels, metrics. */}

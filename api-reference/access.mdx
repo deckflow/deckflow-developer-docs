@@ -1,0 +1,21 @@
+---
+title: "Access grants"
+description: "Grant reader, editor, and manager roles, and check your own permissions."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/permissions).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/access-grants` | `accessGrant.list` | List access grants |
+| `POST` | `/spaces/{spaceId}/access-grants` | `accessGrant.add` | Add an access grant |
+| `PUT` | `/spaces/{spaceId}/access-grants/{id}` | `accessGrant.modify` | Change an access grant |
+| `DELETE` | `/spaces/{spaceId}/access-grants/{id}` | `accessGrant.remove` | Remove an access grant |
+| `GET` | `/spaces/{spaceId}/permissions` | `permission.detail` | Get your permissions on a resource |
+
+{/* TODO: add request and response fields for each endpoint. */}

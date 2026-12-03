@@ -1,0 +1,40 @@
+---
+title: "Share pages"
+sidebarTitle: "Overview"
+description: "Send a set of files as one link that readers open without an account."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+A share page is a public link to a set of files from your library. Readers open it in a browser without signing up. You decide who gets in, how much they see before unlocking, and whether they pay.
+
+## Unlock methods
+
+| Method | How a reader gets in |
+| --- | --- |
+| Password | Enters a password you give them. |
+| Form | Fills in the fields you define. Use it to collect leads. |
+| Payment | Pays the price you set. |
+| Whitelist | Appears on a list you provide. |
+
+You can put a gate on the whole page, on a collection, or on a single file, and combine methods across them. Each file has its own setting for what is visible before and after unlocking.
+
+## Reports and earnings
+
+Each share page records who opened which file and how they unlocked it. Income from paid unlocks goes into the space's earnings ledger.
+
+## Manage share pages with the API
+
+| Task | Method | Route |
+| --- | --- | --- |
+| Create a share page | `sharePage.add` | `POST /spaces/{spaceId}/share-pages` |
+| List share pages | `sharePage.list` | `GET /spaces/{spaceId}/share-pages` |
+| Add a file to a page | `sharePage.addItem` | `POST /spaces/{spaceId}/share-pages/{id}/items` |
+| Configure a gate | `sharePage.configureGate` | `PUT /spaces/{spaceId}/share-pages/{id}/gate` |
+| Read the activity report | `sharePage.activity` | `GET /spaces/{spaceId}/share-pages/{id}/analytics/activity` |
+
+See the [share pages reference](/api-reference/share-pages) for the full list.
+
+{/* TODO: guides to add: create a page end to end, configure each unlock method, read analytics, earnings and settlement. */}

@@ -1,0 +1,63 @@
+---
+title: "API conventions"
+sidebarTitle: "Conventions"
+description: "The rules every endpoint follows: lists, paging, safe updates, idempotency, and background operations."
+---
+
+## Requests
+
+Send JSON bodies with `Content-Type: application/json` and authenticate with a [bearer API key](/authentication). Write calls reject fields they do not know with `422`, so a typo in a field name fails loudly.
+
+## Lists and paging
+
+Most list endpoints return a count and the rows for the current page:
+
+```json
+{
+  "count": 128,
+  "rows": []
+}
+```
+
+Folder, file, and revision lists page with `_startIndex` and `_maxResults` (default 50, maximum 1000). Share page and album lists page with `offset` and `limit`, up to 100 per page. Share page lists default to 50 and album lists to 30. Search endpoints use a `cursor`.
+
+A few endpoints differ. `GET /my/spaces` returns a plain array, and each page of the [API reference](/api-reference/overview) will state the shape its list returns.
+
+Permissions are applied before counting, so `count` covers only what you can see.
+
+{/* TODO: add the list shape and paging parameters to each reference page. */}
+
+## Safe updates
+
+DeckFlow uses optimistic concurrency so that two writers cannot silently overwrite each other.
+
+| Operation | Send | On conflict |
+| --- | --- | --- |
+| Change metadata (rename, move) or delete a file or folder | `expectedRowVersion` | `409` |
+| Add or restore a revision | `expectedCurrentRevisionId` (`null` for the first revision) | `409` |
+
+On `409`, read the resource again and decide whether to retry.
+
+## Idempotency
+
+Creating a file, creating an upload session, adding or restoring a revision, and forking accept an `idempotencyKey` of up to 128 characters. [Answers](/search/answer) require one. Repeating a call with the same key and the same parameters returns the original result. The same key with different parameters returns `409`.
+
+Use a fresh key per logical operation, and reuse it when you retry after a timeout.
+
+## Background operations
+
+Some calls finish later and return `202`. Poll the matching resource until it reaches a final state.
+
+| You call | Then poll |
+| --- | --- |
+| Complete an upload session | `GET /spaces/{spaceId}/upload-sessions/{id}` |
+| Delete a file, folder, or revision | `GET /spaces/{spaceId}/deletion-jobs/{id}` |
+| Start a conversion | `GET .../conversions/{operationId}` |
+| Copy a file to another space | `GET /spaces/{spaceId}/file-creations/{operationId}` |
+| Rebuild a search index | `GET /spaces/{spaceId}/files/{fileId}/search/index` |
+
+## Identifiers and time
+
+IDs are opaque, case-sensitive strings. Timestamps are ISO 8601.
+
+{/* TODO: recommended polling intervals and timeouts. */}
