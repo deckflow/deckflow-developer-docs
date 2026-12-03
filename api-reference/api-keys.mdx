@@ -1,0 +1,19 @@
+---
+title: "API keys"
+description: "Create, list, and revoke API keys. These endpoints need a signed-in session and reject API keys."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/authentication).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/my/api-keys` | `apiKey.list` | List your API keys |
+| `POST` | `/my/api-keys` | `apiKey.add` | Create an API key. The secret is returned once |
+| `DELETE` | `/my/api-keys/{id}` | `apiKey.remove` | Revoke an API key |
+
+{/* TODO: add request and response fields for each endpoint. */}

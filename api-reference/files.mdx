@@ -1,0 +1,25 @@
+---
+title: "Files"
+description: "Create, read, rename, move, download, and delete files."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/folders-and-files).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/files` | `file.list` | List files |
+| `POST` | `/spaces/{spaceId}/files` | `file.add` | Create a file from an upload, a revision, or an artifact |
+| `GET` | `/spaces/{spaceId}/files/{fileId}` | `file.detail` | Get a file |
+| `PUT` | `/spaces/{spaceId}/files/{fileId}` | `file.modify` | Change file metadata |
+| `PUT` | `/spaces/{spaceId}/files/{fileId}/folder` | `file.move` | Move a file to another folder |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}` | `file.remove` | Delete a file. Returns `202` |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/content` | `file.content` | Get the content of the current revision |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/download` | `file.download` | Request a download of the file |
+| `GET` | `/spaces/{spaceId}/file-creations/{operationId}` | `file.creationDetail` | Poll a file creation that runs in the background |
+
+{/* TODO: add request and response fields for each endpoint. */}

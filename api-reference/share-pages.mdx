@@ -1,0 +1,33 @@
+---
+title: "Share pages"
+description: "Create share pages, add files, configure gates, and read analytics."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/share-pages/overview).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `POST` | `/spaces/{spaceId}/share-pages` | `sharePage.add` | Create a share page |
+| `GET` | `/spaces/{spaceId}/share-pages` | `sharePage.list` | List share pages |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}` | `sharePage.detail` | Get a share page |
+| `PUT` | `/spaces/{spaceId}/share-pages/{id}` | `sharePage.modify` | Change a share page |
+| `DELETE` | `/spaces/{spaceId}/share-pages/{id}` | `sharePage.remove` | Delete a share page |
+| `POST` | `/spaces/{spaceId}/share-pages/{id}/restore` | `sharePage.restore` | Restore a deleted share page |
+| `POST` | `/spaces/{spaceId}/share-pages/{id}/items` | `sharePage.addItem` | Add a file to a share page |
+| `PUT` | `/spaces/{spaceId}/share-pages/{id}/items/{itemId}` | `sharePage.modifyItem` | Change an item |
+| `DELETE` | `/spaces/{spaceId}/share-pages/{id}/items/{itemId}` | `sharePage.removeItem` | Remove an item |
+| `POST` | `/spaces/{spaceId}/share-pages/{id}/items/reorder` | `sharePage.reorder` | Reorder items |
+| `PUT` | `/spaces/{spaceId}/share-pages/{id}/gate` | `sharePage.configureGate` | Configure how readers unlock the page |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}/preview` | `sharePage.preview` | Preview the page as a reader |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}/grants` | `sharePage.grants` | List the access readers have been granted |
+| `POST` | `/spaces/{spaceId}/share-pages/{id}/grants/{grantId}/revoke` | `sharePage.revoke` | Revoke a reader's access |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}/submissions` | `sharePage.submissions` | List form submissions |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}/analytics/summary` | `sharePage.summary` | Get the analytics summary |
+| `GET` | `/spaces/{spaceId}/share-pages/{id}/analytics/activity` | `sharePage.activity` | List reader activity |
+
+{/* TODO: add request and response fields for each endpoint. */}

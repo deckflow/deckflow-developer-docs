@@ -1,0 +1,45 @@
+---
+title: "Permissions"
+description: "Control access with reader, editor, and manager roles on a space, a folder, or a single file."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+DeckFlow decides access from two things: your membership in the space, and the access grants that apply to the resource.
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| Reader | Read metadata, revisions, and content. |
+| Editor | Everything a reader can, plus create resources, change file metadata, and add or restore revisions. |
+| Manager | Everything an editor can, plus delete, move, and grant access. |
+
+Space owners and space managers administer every resource in the space.
+
+## Inheritance
+
+A grant on a space or a folder applies to everything beneath it unless you turn that off for the grant. A grant can carry an expiry time. When several grants apply, the highest role wins. A member who leaves the space loses their direct grants.
+
+## Access grants
+
+| Task | Method | Route |
+| --- | --- | --- |
+| List grants | `accessGrant.list` | `GET /spaces/{spaceId}/access-grants` |
+| Add a grant | `accessGrant.add` | `POST /spaces/{spaceId}/access-grants` |
+| Change a grant | `accessGrant.modify` | `PUT /spaces/{spaceId}/access-grants/{id}` |
+| Remove a grant | `accessGrant.remove` | `DELETE /spaces/{spaceId}/access-grants/{id}` |
+| Check your own permissions | `permission.detail` | `GET /spaces/{spaceId}/permissions` |
+
+## What you see without access
+
+A resource you cannot read returns `404`, the same as one that does not exist. An action your role does not allow also returns `404`. Lists are filtered before they are counted and paged, so totals never reveal hidden items.
+
+## API keys
+
+A key carries the live permissions of its user, limited by the key's scope. See [Authentication](/authentication).
+
+{/* TODO: request examples for accessGrant.add on a folder and on a file. */}
+{/* TODO: moving and forking rules (roles needed on the source and the target). */}

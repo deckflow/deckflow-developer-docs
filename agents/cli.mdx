@@ -1,0 +1,13 @@
+---
+title: "CLI"
+description: "Choose a command-line tool for a local document task."
+---
+
+| Task | Command after installation |
+| --- | --- |
+| Inspect a PDF's metadata locally | `deckops probe report.pdf --targets page_count --level metadata --json` |
+| List the input and output formats supported by your DeckOps version | `deckops formats --json` |
+| Open an existing presentation as a DeckUse workspace | `deckuse init sample.pptx ./workspace --json` |
+| List the slides in that workspace | `deckuse list slides --workspace ./workspace --json` |
+
+Install [DeckOps](/deckops/quickstart) for probing or [DeckUse](/agents/skills) for editing a presentation.

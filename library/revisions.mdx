@@ -1,0 +1,34 @@
+---
+title: "Revisions"
+description: "Every change to a file's content adds an immutable revision that you can list, read, and restore."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+A revision is one immutable version of a file's content. DeckFlow never rewrites a revision. Uploading new content adds a revision and makes it current, and the file ID stays the same.
+
+## Add a revision
+
+[Upload the new bytes](/library/uploads), then call `POST /spaces/{spaceId}/files/{fileId}/revisions` with `uploadId` set to the verified upload. The new content must have the same format as the file.
+
+`expectedCurrentRevisionId` is required. Pass the revision you believe is current. If the file changed in the meantime, the call returns `409` instead of overwriting someone else's work.
+
+## Restore a revision
+
+`POST /spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/restore` creates a new revision with the old content. The history stays intact.
+
+## Common operations
+
+| Task | Method | Route |
+| --- | --- | --- |
+| List revisions | `revision.list` | `GET /spaces/{spaceId}/files/{fileId}/revisions` |
+| Get a revision | `revision.detail` | `GET /spaces/{spaceId}/files/{fileId}/revisions/{revisionId}` |
+| Add a revision | `revision.add` | `POST /spaces/{spaceId}/files/{fileId}/revisions` |
+| Restore a revision | `revision.restore` | `POST /spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/restore` |
+| Delete a revision | `revision.remove` | `DELETE /spaces/{spaceId}/files/{fileId}/revisions/{revisionId}` |
+
+Revision numbers increase within a file and are never reused. You cannot delete the only remaining revision of a file. Delete the file instead.
+
+{/* TODO: request and response examples for revision.add and revision.restore. */}

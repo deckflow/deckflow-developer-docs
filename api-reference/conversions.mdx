@@ -1,0 +1,27 @@
+---
+title: "Conversions and artifacts"
+description: "Convert a revision to an HTML package or screenshots, and read the artifacts."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/library/conversions).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions` | `conversion.list` | List conversions of a revision |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions` | `conversion.add` | Start a conversion. Returns `202` |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions/{operationId}` | `conversion.detail` | Get a conversion and its status |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions/{operationId}/retry` | `conversion.retry` | Retry a failed conversion. Returns `202` |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions/{operationId}/outputs/{artifactId}/content` | `conversion.content` | Get the content of a conversion output |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/conversions/{operationId}/screenshots` | `conversion.screenshots` | List the screenshots a conversion produced |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/artifacts` | `artifact.list` | List artifacts of a revision |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/artifacts/{artifactId}` | `artifact.detail` | Get an artifact |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/artifacts/{artifactId}/items` | `artifact.items` | List the items inside an artifact |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/artifacts/{artifactId}/content` | `artifact.content` | Get the content of an artifact |
+| `DELETE` | `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}/artifacts/{artifactId}` | `artifact.remove` | Delete an artifact. Returns `202` |
+
+{/* TODO: add request and response fields for each endpoint. */}

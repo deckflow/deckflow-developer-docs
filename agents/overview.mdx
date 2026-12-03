@@ -1,0 +1,35 @@
+---
+title: "DeckFlow for agents"
+sidebarTitle: "Overview"
+description: "Four ways a coding agent can work with DeckFlow: read the docs, search your library, run local tools, and call hosted tools."
+---
+
+Agents can use DeckFlow without a custom integration. Start with the [agent quickstart](/agents/quickstart), or pick the surface that fits the task.
+
+<Columns cols={2}>
+  <Card title="Read the docs" icon="file-text" href="/agents/ai-ready-docs">
+    `llms.txt`, a Markdown version of every page, and a docs MCP server.
+  </Card>
+  <Card title="Search your library" icon="search" href="/quickstart">
+    Give the agent a read-only API key. It can search and read, and change nothing.
+  </Card>
+  <Card title="CLI" icon="square-terminal" href="/agents/cli">
+    Probe, convert, and edit local documents from the terminal.
+  </Card>
+  <Card title="MCP" icon="network" href="/agents/mcp">
+    Connect an MCP client to hosted DeckFlow document tools.
+  </Card>
+  <Card title="Skills" icon="book-open" href="/agents/skills">
+    Teach your agent to edit presentations and Word documents with DeckUse.
+  </Card>
+</Columns>
+
+## Which one to use
+
+| The agent needs to | Use |
+| --- | --- |
+| Find passages in your team's documents, with page locations | The [HTTP API](/api-reference/overview) or [SDK](/sdk/typescript) with a read-only key |
+| Inspect or convert a file on disk | The [DeckOps CLI](/agents/cli) |
+| Edit a presentation or Word document on disk | The [DeckUse skill and CLI](/agents/skills) |
+| Call hosted document tools from a chat client | The [DeckFlow MCP server](/agents/mcp) |
+| Look up how DeckFlow works | [AI-ready documentation](/agents/ai-ready-docs) |

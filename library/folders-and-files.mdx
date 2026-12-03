@@ -1,0 +1,37 @@
+---
+title: "Folders and files"
+description: "Organize a space with a folder tree and files that keep a stable identity."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Folders form a tree inside a space. A file has a name, a parent folder, and a current revision. Its ID stays the same when you rename it, move it, or replace its content.
+
+## Naming rules
+
+- Names are case-sensitive and normalized to Unicode NFC.
+- Two folders in the same parent cannot share a name, and neither can two files. A file and a folder can.
+- The root of a space has no folder ID. Pass `null` where a parent folder is expected.
+
+## Common operations
+
+| Task | Method | Route |
+| --- | --- | --- |
+| List folders | `folder.list` | `GET /spaces/{spaceId}/folders` |
+| Create a folder | `folder.add` | `POST /spaces/{spaceId}/folders` |
+| Move a folder | `folder.move` | `PUT /spaces/{spaceId}/folders/{folderId}/parent` |
+| List files | `file.list` | `GET /spaces/{spaceId}/files` |
+| Create a file from an upload | `file.add` | `POST /spaces/{spaceId}/files` |
+| Rename a file | `file.modify` | `PUT /spaces/{spaceId}/files/{fileId}` |
+| Move a file | `file.move` | `PUT /spaces/{spaceId}/files/{fileId}/folder` |
+
+To create a file you first [upload its bytes](/library/uploads), then call `file.add` with the upload as the source.
+
+## Safe updates
+
+Metadata updates take `expectedRowVersion`. If someone else changed the resource first, the call returns `409` and you can read the latest state before retrying. See [Conventions](/platform/conventions).
+
+{/* TODO: request and response examples for folder.add and file.list. */}
+{/* TODO: document attachments, forks, and quotes (file relations). */}

@@ -1,0 +1,24 @@
+---
+title: "Retention"
+description: "Give a file an expiry time, and understand what happens when files and folders are deleted."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+## Expiry
+
+Set `ttlSeconds` when you create a file to have DeckFlow delete it automatically.
+
+- The minimum is `10800` seconds (3 hours). Files without an expiry are kept until you delete them.
+- The clock starts when the first revision is committed.
+- You set the expiry at creation only. Adding a revision does not extend it.
+
+## Deletion
+
+There is no recycle bin. Deleting a file removes all of its revisions, and deleting a folder requires an explicit recursive flag when it is not empty.
+
+Delete calls take `expectedRowVersion` and return `202` with a deletion job. API access to the resource stops at once, and the stored bytes are cleaned up in the background. Poll `GET /spaces/{spaceId}/deletion-jobs/{id}` to follow the job.
+
+{/* TODO: request example for file.add with ttlSeconds, and a deletion job response. */}

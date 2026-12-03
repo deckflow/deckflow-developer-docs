@@ -1,20 +1,88 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "DeckFlow developer docs"
+sidebarTitle: "Introduction"
+description: "Store documents, search every page, and give your apps and agents the same library."
+mode: "wide"
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+DeckFlow is a document library for teams. It reads every page of the files you upload, so you can search by meaning or by exact text and land on the slide, page, or paragraph that matches. The web app, the HTTP API, and the SDK call the same methods under the same permissions.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<Columns cols={2}>
+  <Card title="DeckFlow quickstart" icon="rocket" href="/quickstart">
+    Create an API key, list your spaces, and run your first search.
+  </Card>
+  <Card title="Agent quickstart" icon="bot" href="/agents/quickstart">
+    Hand a coding agent a read-only key and a document task.
+  </Card>
+</Columns>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## Products
+
+<Columns cols={3}>
+  <Card title="Library" icon="folder-tree" href="/library/overview">
+    Spaces, folders, files, and immutable revisions.
+  </Card>
+  <Card title="Search" icon="search" href="/search/overview">
+    Exact and semantic search with page-level locations.
+  </Card>
+  <Card title="Conversions" icon="images" href="/library/conversions">
+    Turn a revision into an HTML package or page screenshots.
+  </Card>
+  <Card title="Share pages" icon="link" href="/share-pages/overview">
+    Send a set of files as one link, with four ways to unlock.
+  </Card>
+  <Card title="Albums" icon="library" href="/albums/overview">
+    Publish a folder as a free or paid subscription.
+  </Card>
+  <Card title="Document tools" icon="boxes" href="/deckops/overview">
+    Probe, render, extract, and convert files without a library.
+  </Card>
+</Columns>
+
+## For developers
+
+<Columns cols={2}>
+  <Card title="API reference" icon="braces" href="/api-reference/overview" horizontal>
+    Every endpoint, grouped by resource.
+  </Card>
+  <Card title="SDK" icon="box" href="/sdk/typescript" horizontal>
+    The typed TypeScript client for Node.js and the browser.
+  </Card>
+  <Card title="DeckOps quickstart" icon="square-terminal" href="/deckops/quickstart" horizontal>
+    Install the CLI and inspect your first document.
+  </Card>
+  <Card title="Authentication" icon="key-round" href="/authentication" horizontal>
+    API keys, scopes, expiry, and revocation.
+  </Card>
+</Columns>
+
+## For agents
+
+<Columns cols={2}>
+  <Card title="CLI" icon="square-terminal" href="/agents/cli" horizontal>
+    Command-line tools an agent can run on local files.
+  </Card>
+  <Card title="MCP" icon="network" href="/agents/mcp" horizontal>
+    Connect an MCP client to hosted DeckFlow tools.
+  </Card>
+  <Card title="Skills" icon="book-open" href="/agents/skills" horizontal>
+    Install the DeckUse skill for your coding agent.
+  </Card>
+  <Card title="AI-ready documentation" icon="file-text" href="/agents/ai-ready-docs" horizontal>
+    `llms.txt`, Markdown pages, and a docs MCP server.
+  </Card>
+</Columns>
+
+## Open source
+
+<Columns cols={3}>
+  <Card title="DeckUse" icon="github" href="https://github.com/deckflow/deckuse">
+    Local Office document automation for coding agents.
+  </Card>
+  <Card title="DeckProbe" icon="github" href="https://github.com/deckflow/deckprobe">
+    Structured JSON metadata for any document.
+  </Card>
+  <Card title="DeckRender" icon="github" href="https://github.com/deckflow/deckrender">
+    Render documents to images, PDF, or video.
+  </Card>
+</Columns>

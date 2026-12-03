@@ -1,0 +1,29 @@
+---
+title: "Search"
+description: "Exact search, semantic search, answers, and index management."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/search/overview).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `POST` | `/spaces/{spaceId}/search/find` | `search.find` | Find literal text or a regular expression |
+| `POST` | `/spaces/{spaceId}/search/query` | `search.query` | Search by meaning |
+| `POST` | `/spaces/{spaceId}/search/answer` | `search.answer` | Get an answer with citations |
+| `GET` | `/spaces/{spaceId}/search/segments/{segmentId}` | `search.segment` | Get one indexed segment |
+| `GET` | `/spaces/{spaceId}/search/capabilities` | `search.capabilities` | See what search can do in this space |
+| `GET` | `/spaces/{spaceId}/search/coverage` | `search.coverage` | See how much of the space is indexed |
+| `GET` | `/spaces/{spaceId}/search/usage` | `search.usage` | Get the storage the index uses |
+| `GET` | `/spaces/{spaceId}/search/largest` | `search.largest` | List the files with the largest indexes |
+| `GET` | `/spaces/{spaceId}/search/settings` | `searchSetting.detail` | Get the index switches of the space |
+| `PUT` | `/spaces/{spaceId}/search/settings` | `searchSetting.modify` | Change the index switches of the space |
+| `GET` | `/spaces/{spaceId}/search/index` | `searchIndex.list` | List the index state of files |
+| `GET` | `/spaces/{spaceId}/files/{fileId}/search/index` | `searchIndex.detail` | Get the index state of one file |
+| `POST` | `/spaces/{spaceId}/files/{fileId}/search/index/rebuild` | `searchIndex.rebuild` | Rebuild the index of a file. Returns `202` |
+
+{/* TODO: add request and response fields for each endpoint. */}

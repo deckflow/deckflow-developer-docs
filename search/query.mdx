@@ -1,0 +1,77 @@
+---
+title: "Semantic search"
+description: "Search by meaning. A question in one language can match a passage written in another."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Semantic search matches what a passage means. Ask "which market grew fastest" and it finds the page that says "Japan remains the fastest-growing market in the region". It needs the semantic index layer, which starts at the Pro plan. A read-only key can call it.
+
+<CodeGroup>
+```bash cURL
+curl "{{apiBaseUrl}}/spaces/$SPACE_ID/search/query" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "Which market grew fastest last year?", "limit": 5}'
+```
+
+```ts TypeScript
+const result = await client.call("search.query", {
+  spaceId,
+  query: "Which market grew fastest last year?",
+  limit: 5,
+});
+```
+</CodeGroup>
+
+## Parameters
+
+<ParamField body="query" type="string" required>
+  The question or description. Up to 512 characters.
+</ParamField>
+
+<ParamField body="scope" type="object">
+  Limit the search to the space, a folder, or a file.
+</ParamField>
+
+<ParamField body="filters" type="object">
+  Narrow by `kinds`, `createdAfter`, `createdBefore`, `createdBy`, and up to 8 `excludeTerms`.
+</ParamField>
+
+<ParamField body="indexPolicy" type="string" default="allow_partial">
+  `allow_partial` returns what is indexed so far. `require_ready` fails with `409` when the index is not ready.
+</ParamField>
+
+<ParamField body="options.perFile" type="integer" default="3">
+  Maximum hits per file, from 1 to 10.
+</ParamField>
+
+<ParamField body="rewrite" type="boolean | object">
+  Let DeckFlow turn time words and file-type words in the query into filters. Pass `{ "timeZone": "...", "locale": "..." }` to control how dates are read.
+</ParamField>
+
+<ParamField body="limit" type="integer" default="20">
+  Maximum number of hits, from 1 to 100.
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  The cursor from the previous page of results.
+</ParamField>
+
+## What comes back
+
+The response carries `hits`, plus `coverage` that tells you how much of the scope was indexed when the search ran. When nothing matches well, `remediation` suggests a changed request to try.
+
+## Errors
+
+| Status | Code | Meaning |
+| --- | --- | --- |
+| `403` | | Search is not turned on. |
+| `404` | | The space, folder, or file does not exist or is not visible to you. |
+| `409` | `INDEX_NOT_READY` | You asked for `require_ready` and the index is still building. |
+| `503` | `EMBEDDING_UNAVAILABLE` | The query could not be encoded. The request is fine. Retry it. |
+
+{/* TODO: response example with hits, location.headingPath, evidence.marks, ranking, and coverage. */}
+{/* TODO: explain ranking (ranking.weak, ranking.reasons) and the rescore options. */}

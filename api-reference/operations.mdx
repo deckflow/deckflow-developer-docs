@@ -1,0 +1,18 @@
+---
+title: "Jobs and audit events"
+description: "Follow deletion jobs and read the audit trail of a space."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/platform/audit-events).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `GET` | `/spaces/{spaceId}/deletion-jobs/{id}` | `deletionJob.detail` | Get a deletion job and its state |
+| `GET` | `/spaces/{spaceId}/audit-events` | `auditEvent.list` | List audit events |
+
+{/* TODO: add request and response fields for each endpoint. */}

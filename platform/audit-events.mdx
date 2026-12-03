@@ -1,0 +1,24 @@
+---
+title: "Audit events"
+description: "Read a record of what changed in a space: uploads, edits, moves, restores, and failed conversions."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+DeckFlow records an audit event when something changes in a space. Read them with `GET /spaces/{spaceId}/audit-events`.
+
+## Event names
+
+| Area | Events |
+| --- | --- |
+| Files | `file.created`, `file.modified`, `file.moved` |
+| Revisions | `revision.committed`, `revision.restored` |
+| Uploads | `upload.created`, `upload.aborted` |
+| Conversions | `conversion.failed` |
+
+Folders and quotes have events of their own.
+
+{/* TODO: complete the event list and document the event object and the list filters. */}
+{/* TODO: state who can read audit events and how long they are kept. */}

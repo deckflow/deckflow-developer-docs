@@ -1,0 +1,27 @@
+---
+title: "DeckOps"
+sidebarTitle: "Overview"
+description: "Four document operations from one CLI and Node.js SDK: probe, render, extract, and convert."
+---
+
+DeckOps works on files directly, without a DeckFlow library. Use it in scripts, build pipelines, and agent sessions.
+
+| Operation | What it does | Example |
+| --- | --- | --- |
+| Probe | Reports metadata and structure as JSON. Runs locally with no sign-in. | `deckops probe deck.pptx` |
+| Render | Turns pages or slides into images or video. | `deckops render deck.pptx --to image` |
+| Extract | Produces a structured document model and its assets. | `deckops extract report.pdf --to json` |
+| Convert | Converts a document to Markdown. | `deckops convert report.pdf -o report.md` |
+
+<Columns cols={2}>
+  <Card title="DeckOps quickstart" icon="rocket" href="/deckops/quickstart">
+    Install the CLI and read a PDF's page count.
+  </Card>
+  <Card title="Node.js SDK" icon="box" href="/deckops/node-sdk">
+    Call the same operations from code.
+  </Card>
+</Columns>
+
+Run `deckops formats --json` to list the input and output formats your version supports. The source is on [GitHub](https://github.com/deckflow/deckops).
+
+{/* TODO: which operations run locally and which call the cloud, and how to sign in for cloud operations. */}

@@ -1,0 +1,67 @@
+---
+title: "Agent quickstart"
+description: "Give a coding agent its first DeckFlow task: search your library, or inspect a local presentation."
+---
+
+Pick the task that matches where your documents are.
+
+<Tabs>
+  <Tab title="Search your library">
+    Your documents are in DeckFlow, and the agent should find answers in them. This example uses semantic search, which starts at the Pro plan.
+
+    <Steps>
+      <Step title="Create a read-only API key">
+        Create a key on the API keys page of your DeckFlow account and leave it read-only. See [Authentication](/authentication).
+
+        ```bash
+        export DECKFLOW_API_KEY="dbk_..."
+        export DECKFLOW_API_URL="{{apiBaseUrl}}"
+        ```
+      </Step>
+      <Step title="Start your agent in the same shell">
+        The agent reads the key from the environment. Do not paste the secret into the chat.
+      </Step>
+      <Step title="Ask a question">
+        <Prompt description="Search a DeckFlow library from a coding agent" actions={["copy", "cursor"]}>
+        Read the DeckFlow quickstart and the semantic search page from the DeckFlow developer docs. Using DECKFLOW_API_URL and DECKFLOW_API_KEY from the environment, list my spaces, then search the first one for "Which market grew fastest last year?". For each hit, report the file name and its location.
+        </Prompt>
+      </Step>
+    </Steps>
+
+    Open one of the reported files in DeckFlow and check that the location matches.
+  </Tab>
+
+  <Tab title="Inspect a local presentation">
+    Your documents are on disk, and the agent should read or edit them with DeckUse.
+
+    <Steps>
+      <Step title="Install DeckUse">
+        Install the [DeckUse CLI and skill](/agents/skills) in the project where you run your coding agent.
+      </Step>
+      <Step title="Add a presentation">
+        Put a presentation named `sample.pptx` in the project.
+      </Step>
+      <Step title="Ask for the slide list">
+        <Prompt description="List slides with DeckUse" actions={["copy", "cursor"]}>
+        Use DeckUse to list the slides in sample.pptx and report their titles.
+        </Prompt>
+      </Step>
+    </Steps>
+
+    Compare the returned slide count and titles with the presentation.
+  </Tab>
+</Tabs>
+
+## Next steps
+
+<Columns cols={3}>
+  <Card title="CLI" icon="square-terminal" href="/agents/cli">
+    Commands an agent can run on local files.
+  </Card>
+  <Card title="MCP" icon="network" href="/agents/mcp">
+    Hosted tools for MCP clients.
+  </Card>
+  <Card title="AI-ready documentation" icon="file-text" href="/agents/ai-ready-docs">
+    Point your agent at these docs.
+  </Card>
+</Columns>

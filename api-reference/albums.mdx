@@ -1,0 +1,31 @@
+---
+title: "Albums"
+description: "Create albums, manage subscriptions and vouchers, and read metrics."
+mode: "wide"
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+For concepts and examples, see the [guide](/albums/overview).
+
+| Method | Path | SDK method | Description |
+| --- | --- | --- | --- |
+| `POST` | `/spaces/{spaceId}/albums` | `album.add` | Create an album |
+| `GET` | `/spaces/{spaceId}/albums` | `album.list` | List albums |
+| `GET` | `/spaces/{spaceId}/albums/{albumId}` | `album.detail` | Get an album |
+| `PUT` | `/spaces/{spaceId}/albums/{albumId}` | `album.modify` | Change an album |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/pause` | `album.pause` | Pause an album |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/resume` | `album.resume` | Resume a paused album |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/stop` | `album.stop` | Stop public access to an album |
+| `DELETE` | `/spaces/{spaceId}/albums/{albumId}` | `album.remove` | Delete an album |
+| `GET` | `/spaces/{spaceId}/albums/{albumId}/subscriptions` | `album.subscriptions` | List subscriptions |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/subscriptions/{subscriptionId}/revoke` | `album.revoke` | Revoke a subscription |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/voucher-batches` | `album.batch` | Create a batch of vouchers |
+| `GET` | `/spaces/{spaceId}/albums/{albumId}/vouchers` | `album.vouchers` | List vouchers |
+| `POST` | `/spaces/{spaceId}/albums/{albumId}/vouchers/{voucherId}/revoke` | `album.revokeVoucher` | Revoke a voucher |
+| `GET` | `/spaces/{spaceId}/albums/{albumId}/metrics` | `album.metrics` | Get album metrics |
+| `GET` | `/spaces/{spaceId}/albums/{albumId}/events` | `album.events` | List album events |
+
+{/* TODO: add request and response fields for each endpoint. */}

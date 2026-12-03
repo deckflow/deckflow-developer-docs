@@ -1,0 +1,22 @@
+---
+title: "DeckOps Node.js SDK"
+sidebarTitle: "Node.js SDK"
+description: "Use the DeckOps Node.js SDK to inspect a document from code."
+---
+
+Install the package in a Node.js 22.18+ project:
+
+```bash
+npm install @deckflow/deckops
+```
+
+Save the following as `inspect.mjs`, put `report.pdf` beside it, and run `node inspect.mjs` from that directory.
+
+```js
+import { probe } from "@deckflow/deckops";
+
+const report = await probe("report.pdf", { targets: ["page_count"] });
+console.log(report);
+```
+
+For cloud conversion or extraction, see [DeckOps Node SDK](https://github.com/deckflow/deckops#node-sdk). To work with the files in your DeckFlow library, use the [TypeScript SDK](/sdk/typescript).
