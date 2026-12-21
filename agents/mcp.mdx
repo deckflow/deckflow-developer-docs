@@ -21,7 +21,9 @@ For example, register the presentation endpoint in Claude Code. No npm package i
 claude mcp add --transport http deckflow-pptx {{mcpUrl}}/v1/pptx
 ```
 
-Open `/mcp`, authorize the connection and check for `inspect_pptx`. Existing clients can also use the combined endpoint at `{{mcpUrl}}/mcp`. See the [DeckFlow MCP server](https://github.com/deckflow/deckflow/tree/main/packages/mcp) for details.
+Open `/mcp` in Claude Code and complete OAuth. Call `tools/list` and check for `inspect_pptx` before sending a document. See [DeckFlow remote MCP setup](https://github.com/deckflow/deckflow#remote-mcp) for other tool checks.
+
+For DeckOps, use the [CLI](/deckops/quickstart) or [Node.js SDK](/deckops/node-sdk). DeckOps has no separate public MCP endpoint.
 
 ## Local DeckProbe server
 
