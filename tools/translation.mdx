@@ -4,34 +4,46 @@ sidebarTitle: "Translation"
 description: "Submit a presentation for translation through the hosted tools API and retrieve the translated file."
 ---
 
-The hosted tools API runs document jobs for you. It has its own base URL, `https://app.deckflow.com/api`, and its own API key.
+The hosted tools API runs document jobs for you. It has its own base URL, `{{appUrl}}/api`, and its own API key.
 
-Get a [DeckFlow API key](https://deckflow.com/docs/en/guide/authentication.html). Set `DECKFLOW_TOOLS_API_KEY` to the key value, without a Bearer prefix. Put a Chinese-language presentation named `sample.pptx` in your working directory.
+Get a DeckFlow API key using the authentication guide at `{{docsUrl}}/platform/api/authentication-and-task-model`. Set `DECKFLOW_TOOLS_API_KEY` to the key value, without a Bearer prefix. Use a Simplified Chinese presentation called `sample.pptx`. Confirm permission to upload it and check your cloud quota before submitting.
 
 ## Submit a translation
 
 ```bash
-curl --fail-with-body https://app.deckflow.com/api/tools/tasks \
+curl --fail-with-body {{appUrl}}/api/tools/tasks \
   -H "Authorization: Bearer ${DECKFLOW_TOOLS_API_KEY}" \
   -F 'files=@sample.pptx' \
   -F 'type=translation' \
-  --form-string 'params={"from":"zh","to":"en"}'
+  --form-string 'params={"from":"zh-CN","to":"en"}'
 ```
 
 Copy the task ID from the response into `TASK_ID`.
 
-## Retrieve the result
+## Check task status
 
 ```bash
-curl --fail-with-body "https://app.deckflow.com/api/tools/tasks/${TASK_ID}" \
+curl --fail-with-body "{{appUrl}}/api/tools/tasks/${TASK_ID}" \
   -H "Authorization: Bearer ${DECKFLOW_TOOLS_API_KEY}"
 ```
 
-Check again after a few seconds while the task is pending or running. When the status is `completed`, download the translated presentation from `result.url`. If the status is `failed`, inspect the returned error before submitting another job.
+Check again after a few seconds while the task is pending or running. If the status is `failed`, inspect the returned error before submitting another job.
+
+## Retrieve the result
+
+When the status is `completed`, request the result metadata.
+
+```bash
+curl --fail-with-body "{{appUrl}}/api/tools/tasks/${TASK_ID}/download" \
+  -H "Authorization: Bearer ${DECKFLOW_TOOLS_API_KEY}"
+```
+
+Download the presentation from `target[0]`. Keep the signed URL private and send no API key to the download host.
 
 ## Reference
 
 | Operation | HTTP method and path | Reference |
 | --- | --- | --- |
-| Submit a translation | `POST /tools/tasks` | [Multipart fields and translation parameters](https://deckflow.com/docs/en/api/translate.html) |
-| Read task status and get the result | `GET /tools/tasks/{taskId}` | [Status and result fields](https://deckflow.com/docs/en/api/get-translation-task.html) |
+| Submit a translation | `POST /tools/tasks` | `{{docsUrl}}/platform/api/translation-scenarios` |
+| Read task status | `GET /tools/tasks/{id}` | `{{docsUrl}}/platform/api/query-task-status` |
+| Get result metadata | `GET /tools/tasks/{id}/download` | `{{docsUrl}}/platform/api/download-task-result` |

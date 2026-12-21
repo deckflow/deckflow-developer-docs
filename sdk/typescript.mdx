@@ -3,22 +3,22 @@ title: "TypeScript SDK"
 description: "A typed client for the DeckFlow API that runs in Node.js and the browser, with no runtime dependencies."
 ---
 
-`@deckflow/deckbase-sdk` is a thin, fully typed client. You create a client with one function and reach every endpoint through `call`, using the method names from the [API reference](/api-reference/overview). It needs Node.js 22.12 or later.
+`@deckflow/sdk` is a thin, fully typed client. You create a client with one function and reach every endpoint through `call`, using the method names from the [API reference](/api-reference/overview). It needs Node.js 22.12 or later.
 
 ## Install
 
 ```bash
-npm install @deckflow/deckbase-sdk --registry=https://npm.pkg.github.com
+npm install @deckflow/sdk
 ```
 
 <Note>
-  The package is published to GitHub Packages, so npm needs a GitHub token with permission to read packages.
+  If your npm settings route the `@deckflow` scope to GitHub Packages, run `npm install @deckflow/sdk --@deckflow:registry=https://registry.npmjs.org/` to select public npm for this install.
 </Note>
 
 ## Create a client
 
 ```ts
-import { createClient } from "@deckflow/deckbase-sdk";
+import { createClient } from "@deckflow/sdk";
 
 const client = createClient(
   process.env.DECKFLOW_API_URL!,
@@ -26,7 +26,7 @@ const client = createClient(
 );
 ```
 
-The first argument is the API base URL. The second is an [API key](/authentication).
+Use the library API address from your workspace administrator, including its path prefix. Pass the [API key](/authentication) without the `Bearer` prefix. Keep both settings in your server environment.
 
 ## Call a method
 
@@ -44,7 +44,7 @@ const result = await client.call("search.query", {
 `Params` and `Result` give you the input and output type of any method, so your editor completes parameters and catches mistakes before you run the code.
 
 ```ts
-import { type Params, type Result } from "@deckflow/deckbase-sdk";
+import { type Params, type Result } from "@deckflow/sdk";
 
 const params: Params<"file.add"> = {
   spaceId: "space_id",
