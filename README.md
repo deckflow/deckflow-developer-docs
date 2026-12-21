@@ -8,7 +8,7 @@ This repository contains English MDX guides and a Mintlify configuration. Use th
 | --- | --- | --- | --- |
 | [DeckFlow](https://github.com/deckflow/deckflow) | Manage files, revisions and searches in a shared library | `deckflow` | Hosted library |
 | [DeckOps](https://github.com/deckflow/deckops) | Convert files to Markdown, extract content or render previews | `deckops` | Local probe. Cloud processing for the other three operations |
-| [DeckUse](https://github.com/deckflow/deckuse) | Edit and export a presentation or Word document | `@deckflow/deckuse` | Local workspace |
+| [DeckUse](https://github.com/deckflow/deckuse) | Edit and export a presentation or Word document | `deckuse` | Local workspace |
 | [DeckProbe](https://github.com/deckflow/deckprobe) | Read metadata, counts and file structure as JSON | `deckprobe` | Local inspection |
 | [DeckRender](https://github.com/deckflow/deckrender) | Render supported documents to images, PDF or video | `deckrender` | Cloud by default. Select `--engine local` for supported local routes |
 
@@ -17,6 +17,7 @@ This repository contains English MDX guides and a Mintlify configuration. Use th
 - [Agents](agents/overview.mdx) links to the [CLI](agents/cli.mdx), [MCP servers](agents/mcp.mdx), [skills](agents/skills.mdx) and [Markdown exports](agents/ai-ready-docs.mdx).
 - [DeckFlow quickstart](quickstart.mdx) covers library authentication and search. See the [HTTP reference](api-reference/overview.mdx) and [TypeScript SDK](sdk/typescript.mdx) for integration details.
 - [DeckOps quickstart](deckops/quickstart.mdx) starts with local inspection. The [Node.js SDK](deckops/node-sdk.mdx) exposes the same operations in code.
+- [DeckUse](agents/cli.mdx#list-slides-with-deckuse) provides both the CLI and the JavaScript API in the `deckuse` package.
 
 ## Preview and check changes
 
