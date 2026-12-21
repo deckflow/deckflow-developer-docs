@@ -1,6 +1,6 @@
 # DeckFlow developer documentation
 
-[Published documentation](https://docs.deckflow.com/) · [Documentation index for agents](https://docs.deckflow.com/llms.txt) · [GitHub organization](https://github.com/deckflow) · [Contributing](CONTRIBUTING.md)
+[Published documentation](https://docs.deckflow.com/) · [Documentation index for agents](https://docs.deckflow.com/llms.txt) · [Source](https://github.com/deckflow/docs) · [Report a documentation problem](https://github.com/deckflow/docs/issues) · [Contributing](CONTRIBUTING.md)
 
 This repository contains English MDX guides and a Mintlify configuration. Use the [product guide](choose-a-product.mdx) to pick a tool for your task. For published URLs, follow the documentation index. Source paths can differ from the live site.
 

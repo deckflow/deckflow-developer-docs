@@ -267,7 +267,8 @@
             "pages": [
               "platform/plans-and-limits",
               "changelog",
-              "resources/open-source"
+              "resources/open-source",
+              "resources/deck2html"
             ]
           }
         ]
