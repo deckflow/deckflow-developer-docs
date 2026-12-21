@@ -1,28 +1,40 @@
 ---
 title: "MCP"
-description: "Connect an MCP client to the hosted DeckFlow document tools."
+description: "Connect a hosted DeckFlow tool, search the documentation or inspect a local file with DeckProbe."
 ---
 
-DeckFlow runs two MCP servers with different jobs.
+Use your MCP client's tool list to confirm that the connected server supports your task. The [documentation server](/agents/ai-ready-docs#docs-mcp-server) searches guides. Use a product server to work with files.
 
-| Server | What it does | Address |
+## Hosted DeckFlow tools
+
+Add only the HTTP endpoint you need. These tools process data remotely. Confirm permission to upload before sharing a file or its URL.
+
+| Task | Server URL | Example tools |
 | --- | --- | --- |
-| DeckFlow MCP | Runs document tools on your files | `https://mcp.deckflow.com/mcp` |
-| Docs MCP | Searches and reads this documentation | See [AI-ready documentation](/agents/ai-ready-docs#docs-mcp-server) |
+| Turn HTML into slides or previews | `{{mcpUrl}}/v1/html2pptx` | `html_to_pptx`, `html_to_image` |
+| Split, merge or inspect presentations | `{{mcpUrl}}/v1/pptx` | `split_pptx`, `inspect_pptx` |
+| Convert, compress or recognize text | `{{mcpUrl}}/v1/tools` | `convert_file`, `ocr_image` |
 
-## Connect the DeckFlow MCP server
-
-In a remote HTTP MCP client, add `https://mcp.deckflow.com/mcp` to access the DeckFlow product tools.
-
-For Claude Code, register the server from your terminal:
+For example, register the presentation endpoint in Claude Code. No npm package is required for the hosted server.
 
 ```bash
-claude mcp add --transport http deckflow https://mcp.deckflow.com/mcp
+claude mcp add --transport http deckflow-pptx {{mcpUrl}}/v1/pptx
 ```
 
-In Claude Code, open `/mcp`, select the DeckFlow server, and complete the authorization flow. Check the available tools before choosing a document operation.
+Open `/mcp`, authorize the connection and check for `inspect_pptx`. Existing clients can also use the combined endpoint at `{{mcpUrl}}/mcp`. See the [DeckFlow MCP server](https://github.com/deckflow/deckflow-mcp-server) for details.
 
-For task-specific endpoints and other clients, see the [DeckFlow MCP server](https://github.com/deckflow/deckflow-mcp-server).
+## Local DeckProbe server
 
-{/* TODO: add setup tabs for Cursor, VS Code, Codex, and Claude on the web. */}
-{/* TODO: list the tools each endpoint exposes. */}
+Use Node.js 20 or later. This command registers a local stdio server. The first run downloads the npm package.
+
+```bash
+claude mcp add deckprobe -- npx -y @deckprobe/mcp
+```
+
+Check for `probe` in the tool list. For a permitted file in the server's working directory, call it with these arguments.
+
+```json
+{ "path": "report.pdf", "targets": ["page_count"], "view": "values" }
+```
+
+For a readable PDF, check `values["pdf.page_count"]`. The [DeckProbe server](https://github.com/deckflow/deckprobe-mcp-server) reads the file locally. Check your MCP client's data policy before sharing the returned metadata with a remote model.

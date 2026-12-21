@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "DeckFlow Docs",
-  "description": "Developer documentation for DeckFlow: store documents, search every page, and give your apps and agents the same library through the HTTP API, SDK, CLI, and MCP.",
+  "description": "Choose DeckFlow for a shared library, DeckOps for document processing, DeckUse for editing, DeckProbe for local inspection or DeckRender for visual output.",
   "colors": {
     "primary": "#AC4D3C",
     "light": "#EC8776",
@@ -29,9 +29,10 @@
     "eyebrows": "section"
   },
   "variables": {
-    "apiBaseUrl": "https://api.example.com",
+    "apiBaseUrl": "$DECKFLOW_API_URL",
     "appUrl": "https://app.deckflow.com",
-    "docsUrl": "https://docs.example.com"
+    "docsUrl": "https://docs.deckflow.com",
+    "mcpUrl": "https://mcp.deckflow.com"
   },
   "navigation": {
     "tabs": [
@@ -43,6 +44,7 @@
             "group": "Get started",
             "pages": [
               "index",
+              "choose-a-product",
               "quickstart",
               "deckops/quickstart",
               "agents/quickstart"
@@ -382,7 +384,7 @@
     ]
   },
   "markdown": {
-    "instructions": "DeckFlow is a document library with page-level search. When a task only needs to search or read documents, use a read-only API key. Prefer the TypeScript SDK (@deckflow/deckbase-sdk) in Node.js and browser examples, and plain HTTP elsewhere. Pages marked as stubs are outlines: do not infer request or response fields that a page does not show."
+    "instructions": "Choose the tool by output and upload policy. For local files, prefer DeckProbe for inspection and DeckUse for editing. DeckRender requires an explicit local engine to prevent cloud fallback. Only DeckOps probe runs locally. Read the library API address from DECKFLOW_API_URL and use a read-only key for search. Use @deckflow/sdk in Node.js. Do not infer missing request or response fields from stub pages."
   },
   "errors": {
     "404": {

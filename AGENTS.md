@@ -12,13 +12,13 @@
 - This is the developer documentation for DeckFlow, built on [Mintlify](https://mintlify.com)
 - Pages are MDX files with YAML frontmatter, written in English
 - Configuration lives in `docs.json`; site-wide styling lives in `style.css`
-- `README.md` describes the structure, the open launch items, and how to preview
+- `README.md` describes the structure and how to preview and validate the site
 - Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
 - Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
 
 ## Terminology
 
-- The product is **DeckFlow**. Never write "DeckBase" in prose. The name appears only inside real identifiers: the package `@deckflow/deckbase-sdk` and the key prefix `dbk_`.
+- The product is **DeckFlow**. Never write "DeckBase" in prose. Use the published package `@deckflow/sdk` and preserve the key prefix `dbk_`.
 - Use "library" for the place where documents live, "space" for the tenant container, "folder", "file", and "revision" (not "version" when you mean the resource).
 - Use "exact search" for `search.find`, "semantic search" for `search.query`, and "answers" for `search.answer`.
 - Use "share page" and "album" (lowercase in prose).
@@ -36,7 +36,7 @@
 - Icons come from Lucide (`icons.library` in `docs.json`)
 - Start each product section with an `overview` page that links to its guides
 - Show HTTP examples as cURL first and the TypeScript SDK second, inside `<CodeGroup>`
-- Never hard-code the API or docs address. Use `{{apiBaseUrl}}`, `{{docsUrl}}`, and `{{appUrl}}`, defined under `variables` in `docs.json`
+- Never hard-code the API or docs address. Use `{{apiBaseUrl}}`, `{{docsUrl}}`, `{{mcpUrl}}`, and `{{appUrl}}`, defined under `variables` in `docs.json`
 
 ## Stub pages
 
