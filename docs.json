@@ -413,6 +413,14 @@
     {
       "source": "/agents/mcp-setup",
       "destination": "/agents/mcp"
+    },
+    {
+      "source": "/platform/mcp/overview",
+      "destination": "/agents/mcp"
+    },
+    {
+      "source": "/deckprobe/agent-integrations/mcp-server",
+      "destination": "/agents/mcp"
     }
   ]
 }
