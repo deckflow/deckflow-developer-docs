@@ -9,7 +9,7 @@ Install only the CLI you need. The checks below run on your machine. For the Dec
 | --- | --- | --- |
 | [DeckFlow](https://github.com/deckflow/deckflow) | `npm install -g deckflow` | `deckflow --no-input --json config get lang` |
 | [DeckOps](/deckops/quickstart) | `npm install -g deckops` | `deckops formats --json` |
-| [DeckUse](https://github.com/deckflow/deckuse) | `npm install -g @deckflow/deckuse` | `deckuse --version` |
+| [DeckUse](https://github.com/deckflow/deckuse) | `npm install -g deckuse` | `deckuse --version` |
 | [DeckProbe](https://github.com/deckflow/deckprobe) | `npm install -g deckprobe` | `deckprobe -t page_count --view values report.pdf` |
 | [DeckRender](https://github.com/deckflow/deckrender) | `npm install -g deckrender` | `deckrender formats --engine local --json` |
 
@@ -22,6 +22,13 @@ Use a presentation called `sample.pptx` and a new workspace directory. The first
 ```bash
 deckuse init sample.pptx ./workspace --json
 deckuse list slides --workspace ./workspace --json
+```
+
+For a Node.js project, install `deckuse` locally. The same package includes the CLI and the JavaScript API. Run this check from the project directory and expect `function` on stdout.
+
+```bash
+npm install deckuse
+node --input-type=module -e "import { runCommand } from 'deckuse'; console.log(typeof runCommand)"
 ```
 
 ## Check upload behavior
