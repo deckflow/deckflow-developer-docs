@@ -25,16 +25,18 @@ Open `/mcp`, authorize the connection and check for `inspect_pptx`. Existing cli
 
 ## Local DeckProbe server
 
-Use Node.js 20 or later. This command registers a local stdio server. The first run downloads the npm package.
+Use Node.js 20 or later. Set `DECKPROBE_MCP_ROOTS` in the server environment to the absolute path of a directory the agent may read. If unset, the server can read any file its process can access. See the [client configuration](https://github.com/deckflow/deckprobe/tree/main/packages/mcp#install).
+
+This command registers a local stdio server. The first run downloads the npm package.
 
 ```bash
 claude mcp add deckprobe -- npx -y @deckprobe/mcp
 ```
 
-Check for `probe` in the tool list. For a permitted file in the server's working directory, call it with these arguments.
+Call `tools/list` and check for `probe`, `probe_batch`, `list_formats` and `list_targets`. To check the connection without opening a file, call `list_targets` with `{"format":"pptx"}`. To count pages, replace the sample path below with an absolute path inside the allowed directory and call `probe`.
 
 ```json
-{ "path": "report.pdf", "targets": ["page_count"], "view": "values" }
+{ "path": "/path/to/allowed/report.pdf", "targets": ["page_count"], "view": "values" }
 ```
 
 For a readable PDF, check `values["pdf.page_count"]`. The [DeckProbe server](https://github.com/deckflow/deckprobe/tree/main/packages/mcp) reads the file locally. Check your MCP client's data policy before sharing the returned metadata with a remote model.
