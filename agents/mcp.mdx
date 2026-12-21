@@ -21,7 +21,7 @@ For example, register the presentation endpoint in Claude Code. No npm package i
 claude mcp add --transport http deckflow-pptx {{mcpUrl}}/v1/pptx
 ```
 
-Open `/mcp`, authorize the connection and check for `inspect_pptx`. Existing clients can also use the combined endpoint at `{{mcpUrl}}/mcp`. See the [DeckFlow MCP server](https://github.com/deckflow/deckflow-mcp-server) for details.
+Open `/mcp`, authorize the connection and check for `inspect_pptx`. Existing clients can also use the combined endpoint at `{{mcpUrl}}/mcp`. See the [DeckFlow MCP server](https://github.com/deckflow/deckflow/tree/main/packages/mcp) for details.
 
 ## Local DeckProbe server
 
@@ -37,4 +37,4 @@ Check for `probe` in the tool list. For a permitted file in the server's working
 { "path": "report.pdf", "targets": ["page_count"], "view": "values" }
 ```
 
-For a readable PDF, check `values["pdf.page_count"]`. The [DeckProbe server](https://github.com/deckflow/deckprobe-mcp-server) reads the file locally. Check your MCP client's data policy before sharing the returned metadata with a remote model.
+For a readable PDF, check `values["pdf.page_count"]`. The [DeckProbe server](https://github.com/deckflow/deckprobe/tree/main/packages/mcp) reads the file locally. Check your MCP client's data policy before sharing the returned metadata with a remote model.
