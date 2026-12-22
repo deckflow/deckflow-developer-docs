@@ -32,10 +32,10 @@ Decide this before the agent opens the file, and say it in the task.
 | The agent needs | Local route |
 | --- | --- |
 | A page count, a title, or other metadata | [Probe](/deckops/office/probe), or [DeckProbe](https://github.com/deckflow/deckprobe) directly |
-| Changes to a presentation or Word document | [DeckUse](https://github.com/deckflow/deckuse) |
+| Changes to a presentation or Word document | [DeckUse](https://github.com/deckflow/deckuse), without its `find` command |
 | Page images or a PDF | [DeckRender](https://github.com/deckflow/deckrender) with `--engine local`, for the formats that `deckrender formats --engine local` lists |
 
-Render, extract, and convert in DeckOps, and every hosted MCP tool, send the file to the cloud. If the local route does not support the file, the agent should stop and report it. It should not switch to a cloud operation on its own.
+Render, extract, and convert in DeckOps, and every hosted MCP tool, send the file to the cloud. `deckuse find` sends text excerpts from the document to a third-party service, so use `deckuse search` or `deckuse list` instead. If the local route does not support the file, the agent should stop and report it. It should not switch to a cloud operation on its own.
 
 ## Keep the agent's access small
 

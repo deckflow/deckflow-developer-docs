@@ -491,6 +491,14 @@
       "destination": "/mcp-guide"
     },
     {
+      "source": "/platform/mcp/overview",
+      "destination": "/mcp-guide"
+    },
+    {
+      "source": "/deckprobe/agent-integrations/mcp-server",
+      "destination": "/mcp-guide"
+    },
+    {
       "source": "/agents/skills",
       "destination": "/skills"
     }
