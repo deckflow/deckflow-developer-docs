@@ -1,0 +1,71 @@
+---
+title: "DeckOps quickstart"
+sidebarTitle: "Quickstart"
+description: "Install DeckOps, inspect a document on your machine, and convert it to Markdown in the cloud."
+---
+
+DeckOps is a set of document processing tools: probe, render, extract, and convert. It works on files directly, so you do not need a DeckFlow library to use it.
+
+| Capability | What it does | Runs |
+| --- | --- | --- |
+| [Probe](/deckops/office/probe) | Reports a document's metadata as JSON | On your machine |
+| [Render](/deckops/office/render) | Turns pages or slides into images or a video | In the cloud |
+| [Extract](/deckops/office/extract) | Returns the structured document and its images | In the cloud |
+| [Convert](/deckops/office/convert) | Converts a document to Markdown | In the cloud |
+
+<Note>
+  Render, extract, and convert upload the source file to the DeckOps cloud. Probe never uploads anything.
+</Note>
+
+## Your first run
+
+<Steps>
+  <Step title="Install the CLI">
+    DeckOps needs Node.js 22.18 or later.
+
+    ```bash
+    npm install -g @deckflow/deckops
+    ```
+  </Step>
+  <Step title="Probe a document">
+    Probe reads the file on your machine. It needs no account and sends no request.
+
+    ```bash
+    deckops probe report.pdf --targets page_count --level metadata --json
+    ```
+
+    Read the page count in the JSON output.
+  </Step>
+  <Step title="Log in">
+    Cloud capabilities need an identity. Log in once:
+
+    ```bash
+    deckops auth login
+    deckops auth status
+    ```
+  </Step>
+  <Step title="Convert the document">
+    ```bash
+    deckops convert report.pdf -o report.md
+    ```
+
+    DeckOps uploads the file, waits for the task, and writes `report.md` with its images in `report.assets/`.
+  </Step>
+</Steps>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Supported formats" icon="table" href="/deckops/supported-formats">
+    Which inputs each capability accepts.
+  </Card>
+  <Card title="DeckOps CLI" icon="square-terminal" href="/cli/deckops/installation">
+    Commands, options, and structured output.
+  </Card>
+  <Card title="DeckOps SDK" icon="box" href="/sdk/deckops/installation">
+    Call the same capabilities from Node.js or the browser.
+  </Card>
+  <Card title="Skills" icon="book-open" href="/skills">
+    Teach a coding agent to combine the capabilities.
+  </Card>
+</Columns>

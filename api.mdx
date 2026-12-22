@@ -1,0 +1,61 @@
+---
+title: "API reference"
+sidebarTitle: "Overview"
+description: "The HTTP API: base URL, authentication, and every endpoint grouped by resource."
+---
+
+The API is a JSON API over HTTPS. The web app and the SDK call the same endpoints. This reference is organized by resource. Account, membership, and billing actions stay in the web app.
+
+## Base URL
+
+```text
+{{apiBaseUrl}}
+```
+
+## Authentication
+
+Send an [API key](/common/authentication) as a bearer token:
+
+```bash
+curl "{{apiBaseUrl}}/my/spaces" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY"
+```
+
+## Methods and routes
+
+Every endpoint has a method name, such as `file.add`, and an HTTP route, such as `POST /spaces/{spaceId}/files`. The [DeckFlow SDK](/sdk/deckflow/typescript) calls endpoints by method name:
+
+```ts
+await client.call("file.list", { spaceId });
+```
+
+Path parameters and body fields go in one object.
+
+## Resources
+
+<Columns cols={2}>
+  <Card title="Spaces and regions" icon="building-2" href="/api/spaces" horizontal />
+  <Card title="Folders" icon="folder" href="/api/folders" horizontal />
+  <Card title="Files" icon="file" href="/api/files" horizontal />
+  <Card title="Upload sessions" icon="upload" href="/api/upload-sessions" horizontal />
+  <Card title="Revisions" icon="history" href="/api/revisions" horizontal />
+  <Card title="Conversions and artifacts" icon="images" href="/api/conversions" horizontal />
+  <Card title="Attachments and links" icon="paperclip" href="/api/relations" horizontal />
+  <Card title="Access grants" icon="shield-check" href="/api/access" horizontal />
+  <Card title="Search" icon="search" href="/api/search" horizontal />
+  <Card title="Share pages" icon="link" href="/api/share-pages" horizontal />
+  <Card title="Albums" icon="library" href="/api/albums" horizontal />
+  <Card title="API keys" icon="key-round" href="/api/api-keys" horizontal />
+  <Card title="Jobs and audit events" icon="list-checks" href="/api/operations" horizontal />
+</Columns>
+
+## Shared behavior
+
+<Columns cols={2}>
+  <Card title="Conventions" icon="ruler" href="/api/conventions">
+    Request format, paging, and safe updates.
+  </Card>
+  <Card title="Errors" icon="triangle-alert" href="/common/errors">
+    Status codes and the error body.
+  </Card>
+</Columns>

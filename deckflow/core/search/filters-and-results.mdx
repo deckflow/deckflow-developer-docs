@@ -1,0 +1,32 @@
+---
+title: "Filters and results"
+description: "Limit a search to part of a space, narrow it with filters, and read the locations in each hit."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Exact search, semantic search, and answers take the same two controls.
+
+## Scope
+
+`scope` limits the search to the whole space, one folder, or one file:
+
+```json
+{ "type": "folder", "folderId": "..." }
+```
+
+## Filters
+
+`filters` narrows results by file kind, creation time, creator, and terms to exclude.
+
+## Results
+
+Each hit names the file, the location inside it, and the passage that matched. A location is a slide number, a PDF page, or a heading path, depending on the file.
+
+Results only include files the caller can read. Permissions are checked again just before results are returned.
+
+{/* TODO: list every filter field with its type and an example. */}
+{/* TODO: add a response example showing a hit, its location, and its evidence. */}
+{/* TODO: document the cursor and how to page through results. */}

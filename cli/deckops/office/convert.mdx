@@ -1,0 +1,32 @@
+---
+title: "deckops convert"
+sidebarTitle: "convert"
+description: "Convert a document or a web page to Markdown."
+---
+
+```bash
+deckops convert <source> [options]
+```
+
+```bash
+deckops convert report.pdf -o report.md
+deckops convert slides.pptx --split-pages -o slides.md
+deckops convert https://example.com/article -o article.md
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--to <format>` | The target format. The default is `markdown`. |
+| `--split-pages` | Also write one Markdown file per slide (PPTX, Keynote) |
+| `--anchors` | Add a comment to each element that records where it came from (PDF) |
+| `--strict` | Fail when rendering degrades, where the default is a warning |
+| `--profile fast` / `balanced` / `quality` | How thoroughly to parse |
+| `--password <password>` | The password of a protected PDF |
+| `--no-images` | Skip images (PDF) |
+| `--stay-image-area-rate <rate>` | How much of the image area to keep, from 0 to 1 (Keynote) |
+| `--keep-remote-images` | Link images by their signed URLs and do not download them |
+| `-o <path>` | The output file. `-` prints Markdown to standard output. |
+
+`deckops <source>` with no command is the same as `deckops convert <source> -o -`.
+
+For what this capability does and which inputs it accepts, see [Convert](/deckops/office/convert). Options shared with the other cloud commands are in [Output and jobs](/cli/deckops/output-and-jobs#shared-options).

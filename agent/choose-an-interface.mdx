@@ -1,0 +1,30 @@
+---
+title: "Choose an interface"
+description: "Pick the interface an agent should use for a task: the HTTP API, an SDK, the CLI, a skill, or the docs."
+---
+
+An agent can reach DeckFlow and DeckOps in several ways. Pick by the task.
+
+| The agent needs to | Use |
+| --- | --- |
+| Find passages in your team's documents, with page locations | The [HTTP API](/api) with a read-only key |
+| Do the same from a TypeScript project | The [DeckFlow SDK](/sdk/deckflow/installation) |
+| Inspect, render, extract, or convert a file on disk | The [DeckOps CLI](/cli/deckops/installation), with the [DeckOps skill](/skills) |
+| Create or edit a presentation or Word document on disk | [DeckUse](https://github.com/deckflow/deckuse), an open-source project |
+| Look up how DeckFlow and DeckOps work | [AI-ready documentation](/agent/ai-ready-documentation) |
+
+## What each interface is good for
+
+| Interface | Good for | Keep in mind |
+| --- | --- | --- |
+| HTTP API | Any language, any runtime | The agent builds requests from the [API reference](/api) |
+| SDK | TypeScript projects that want typed calls | Two SDKs, one per product. See [SDK](/sdk). |
+| CLI | Local files and shell-based agents | Only DeckOps has a CLI. See [CLI](/cli). |
+| Skill | Teaching an agent when to use which command | See [Skills](/skills). |
+| MCP | Searching these docs from a chat client | There is no MCP server for DeckFlow or DeckOps operations. See [MCP](/mcp-guide). |
+
+## Keep the agent's access small
+
+- Give the agent a [read-only API key](/common/api-keys-and-scopes) unless the task needs to change something.
+- [Answers](/deckflow/core/search/ask) use [credits](/common/credits) and need a write key. Exact search and semantic search work with a read-only key.
+- Set an expiry on keys you create for a single job.

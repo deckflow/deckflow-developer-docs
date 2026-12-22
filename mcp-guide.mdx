@@ -1,0 +1,42 @@
+---
+title: "MCP"
+sidebarTitle: "Overview"
+description: "Which MCP servers exist for DeckFlow and DeckOps, and what each one can reach."
+---
+
+Two kinds of MCP server are relevant here, and they do different jobs.
+
+| Server | What it reaches | Status |
+| --- | --- | --- |
+| Documentation MCP | These docs: search pages and read them | Available |
+| DeckFlow MCP | The files in your DeckFlow library | Not available |
+| DeckOps MCP | DeckOps document processing | Not available |
+
+## Documentation MCP
+
+This site hosts an MCP server that searches and reads the documentation. It cannot see your account or your documents.
+
+```bash
+claude mcp add --transport http deckflow-docs {{docsUrl}}/mcp
+```
+
+Setup for other clients is in [AI-ready documentation](/agent/ai-ready-documentation#documentation-mcp-server).
+
+## Working with your documents
+
+There is no MCP server for DeckFlow or DeckOps operations. To let an agent work with your documents, use one of these:
+
+<Columns cols={2}>
+  <Card title="HTTP API" icon="braces" href="/api">
+    Search and read your DeckFlow library with a read-only API key.
+  </Card>
+  <Card title="DeckOps CLI" icon="square-terminal" href="/cli/deckops/installation">
+    Probe, render, extract, and convert files from the terminal.
+  </Card>
+  <Card title="Skills" icon="book-open" href="/skills">
+    Teach a coding agent which command fits a task.
+  </Card>
+  <Card title="Agent quickstart" icon="bot" href="/agent">
+    Give an agent its first task.
+  </Card>
+</Columns>

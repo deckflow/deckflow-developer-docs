@@ -1,0 +1,34 @@
+---
+title: "Install the DeckOps SDK"
+sidebarTitle: "Installation"
+description: "Install the DeckOps package for Node.js or the browser, and give it credentials."
+---
+
+The DeckOps SDK and the [DeckOps CLI](/cli/deckops/installation) are the same package. The Node.js entry needs Node.js 22.18 or later.
+
+```bash
+npm install @deckflow/deckops
+```
+
+| Entry | Import | Probe |
+| --- | --- | --- |
+| Node.js | `@deckflow/deckops` | Yes |
+| Browser | `@deckflow/deckops/browser` | No |
+
+## Credentials
+
+In Node.js, `createClient()` reads the same credentials as the CLI: options you pass, then environment variables, then the credential file that `deckops auth login` writes. See [Configuration](/cli/deckops/configuration).
+
+```ts
+import { createClient } from "@deckflow/deckops";
+
+const ops = createClient();
+```
+
+You can also pass `apiKey`, `token`, `spaceId`, and `apiBase` to `createClient`.
+
+<Warning>
+  Never put an API key in browser code. The browser client has no `apiKey` option. Send requests through a backend that you control, or connect with a short-lived token that belongs to the signed-in user.
+</Warning>
+
+Next, [call a capability](/sdk/deckops/typescript).

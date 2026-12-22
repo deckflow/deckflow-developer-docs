@@ -1,0 +1,21 @@
+---
+title: "Supported formats"
+description: "The inputs and outputs of each DeckOps capability."
+---
+
+| Capability | Produces | Inputs | Runs |
+| --- | --- | --- | --- |
+| Probe | A metadata report | `.pdf` `.pptx` `.docx` `.xlsx` `.key` `.ppt` `.doc` `.pages` `.numbers` | On your machine |
+| Render to image | One image per page or slide | `.pptx` `.ppt` `.pdf` `.key` `.docx` `.html` `.md` | In the cloud |
+| Render to video | A video | `.pptx` `.ppt` | In the cloud |
+| Extract to JSON | The structured document | `.pdf` `.pptx` `.docx` `.key`, URL | In the cloud |
+| Extract to assets | The document's images | `.pdf` `.pptx` `.docx` `.key`, URL | In the cloud |
+| Convert to Markdown | Markdown | `.pdf` `.pptx` `.docx` `.key`, URL | In the cloud |
+
+The CLI prints the matrix your version supports:
+
+```bash
+deckops formats --json
+```
+
+A combination that is not in the matrix fails with `unsupported` and names the nearest ones that are.

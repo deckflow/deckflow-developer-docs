@@ -1,0 +1,70 @@
+---
+title: "DeckOps SDK for TypeScript"
+sidebarTitle: "TypeScript"
+description: "Probe, convert, extract, and render documents from Node.js or the browser."
+---
+
+[Install the package](/sdk/deckops/installation) first.
+
+## Probe a document
+
+Probe runs on your machine. It needs no client and sends no request.
+
+```ts
+import { probe } from "@deckflow/deckops";
+
+const report = await probe("report.pdf", { targets: ["page_count"] });
+console.log(report);
+```
+
+## Call a cloud capability
+
+```ts
+import { createClient } from "@deckflow/deckops";
+
+const ops = createClient();
+
+const markdown = await ops.convert("report.pdf");
+const json = await ops.extract("report.pdf", { to: "json" });
+const frames = await ops.render("deck.pptx", { to: "image", pages: [1, 2], imageFormat: "webp" });
+
+await frames.outputs[0].blob();
+```
+
+The SDK returns results with signed URLs and writes no files. In Node.js an input is a path, `{ file, name }`, or `{ url }`.
+
+Every call takes `signal`, `spaceId`, `timeout` (seconds for the whole call, default 300), and `onProgress`. An option the client does not know is a `usage_error`.
+
+## In the browser
+
+```ts
+import { createClient } from "@deckflow/deckops/browser";
+
+const ops = createClient({ apiBase: "/api/deckops" });
+
+const markdown = await ops.convert(file);
+console.log(markdown.content);
+```
+
+`file` is a `File` from a file input. Here `apiBase` points at a same-origin backend route that adds the credential and forwards the request.
+
+## Errors
+
+Failures are `DeckOpsError` objects with `code`, `message`, `hint`, and `taskId`. The codes are the same as in the [CLI](/cli/deckops/output-and-jobs#exit-codes).
+
+```ts
+import { isDeckOpsError } from "@deckflow/deckops";
+
+try {
+  await ops.convert("report.pdf");
+} catch (error) {
+  if (isDeckOpsError(error, "quota_error")) {
+    console.error(error.message);
+  }
+}
+```
+
+To work with the files in your DeckFlow library, use the [DeckFlow SDK](/sdk/deckflow/installation).
+
+{/* TODO: document the result object of each capability. */}
+{/* TODO: document the low-level task and file methods. */}

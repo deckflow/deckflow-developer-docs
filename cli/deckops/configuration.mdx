@@ -1,0 +1,42 @@
+---
+title: "Configure the DeckOps CLI"
+sidebarTitle: "Configuration"
+description: "Log in, and control where the DeckOps CLI reads its credentials and settings from."
+---
+
+`render`, `extract`, and `convert` need an identity. `probe` never does.
+
+## Log in
+
+```bash
+deckops auth login
+deckops auth status
+deckops config list
+```
+
+`deckops config list` shows every credential and where it came from. `deckops auth logout` removes the stored login.
+
+## Where credentials come from
+
+Each credential resolves on its own, in this order: command-line flag, environment variable, then the credential file.
+
+| Credential | Flag | Environment variable |
+| --- | --- | --- |
+| API key | `--api-key` | `DECKOPS_API_KEY`, then `DECKFLOW_API_KEY` |
+| Access token | `--token` | `DECKOPS_TOKEN`, then `DECKFLOW_TOKEN` |
+| Space | `--space` | `DECKOPS_SPACE_ID`, then `DECKFLOW_SPACE_ID` |
+| API base URL | `--api-base` | `DECKOPS_API_BASE`, then `DECKFLOW_API_BASE` |
+
+The credential file is `~/.deckflow/credentials`. Set `DECKFLOW_CONFIG_DIR` to move that directory.
+
+## Without a credential
+
+A cloud call with no credential runs as a guest with a small daily quota, and ends with `quota_error` when the quota is used up. A credential that the server rejects is an `auth_error`. DeckOps does not fall back to a guest.
+
+## Settings
+
+```bash
+deckops config set timeout 600
+```
+
+`timeout` is the number of seconds one run may take, uploads and downloads included. The default is 300. Set `DECKOPS_CONFIG_DIR` to move the settings file.

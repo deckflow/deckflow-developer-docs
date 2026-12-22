@@ -1,0 +1,28 @@
+---
+title: "deckops extract"
+sidebarTitle: "extract"
+description: "Extract the structured content of a document as JSON, or extract its images."
+---
+
+```bash
+deckops extract <source> --to json|assets [options]
+```
+
+```bash
+deckops extract report.pdf --to json
+deckops extract report.pdf --to json -o -
+deckops extract slides.key --to assets -o images/
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--to json` or `--to assets` | The structured document, or only its images |
+| `--profile fast` / `balanced` / `quality` | How thoroughly to parse |
+| `--password <password>` | The password of a protected PDF |
+| `--no-images` | Skip images (PDF) |
+| `--stay-image-area-rate <rate>` | How much of the image area to keep, from 0 to 1 (Keynote) |
+| `-o <path>` | The output file or directory. `-` prints JSON to standard output. |
+
+An option that cannot apply to the input is a `usage_error`, raised before anything is uploaded.
+
+For what this capability does and which inputs it accepts, see [Extract](/deckops/office/extract). Options shared with the other cloud commands are in [Output and jobs](/cli/deckops/output-and-jobs#shared-options).

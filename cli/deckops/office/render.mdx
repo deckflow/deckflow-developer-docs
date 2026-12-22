@@ -1,0 +1,31 @@
+---
+title: "deckops render"
+sidebarTitle: "render"
+description: "Render the pages or slides of a document to images or a video."
+---
+
+```bash
+deckops render <source> --to image|video [options]
+```
+
+```bash
+deckops render deck.pptx --to image
+deckops render deck.pptx --to image --pages 1-3,7 --quality high --image-format webp -o frames/
+deckops render deck.pptx --to video -o deck.mp4
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--to image` or `--to video` | The output |
+| `--pages <list>` | The pages to keep, such as `1-3,7` |
+| `--quality low` / `medium` / `high` | The output quality |
+| `--width <pixels>` | The long edge of each image, in pixels |
+| `--scale <factor>` | A multiple of the default size |
+| `--image-format <format>` | `png`, `jpg`, or `webp` |
+| `-o <path>` | The output directory or file |
+
+Images are written as `deck/001.png` and so on. See [File input and output](/deckops/file-input-and-output).
+
+{/* TODO: list which options each input format accepts, and the sizes each one renders at. */}
+
+For what this capability does and which inputs it accepts, see [Render](/deckops/office/render). Options shared with the other cloud commands are in [Output and jobs](/cli/deckops/output-and-jobs#shared-options).

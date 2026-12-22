@@ -1,0 +1,22 @@
+---
+title: "File lifecycle"
+description: "What DeckOps uploads, what it reuses, and how interrupted runs continue."
+---
+
+## Uploads
+
+Render, extract, and convert upload the source once. The server verifies an upload before a task uses it.
+
+The CLI remembers the digest of each uploaded file for three days, so repeated runs on the same bytes upload nothing.
+
+## Reused parses
+
+The cloud parses a document once and reuses that parse for 7 days. Converting and then extracting the same file in the same space is one parse and one charge, from any machine.
+
+A password-protected source is never reused by the server and never remembered on disk.
+
+## Interrupted runs
+
+If a task was created but its result never arrived, because of a timeout, a lost connection, or a failed download, the next identical run waits for that task. It does not submit and pay again.
+
+If the request left but no task ID came back, DeckOps does not guess. Pass `--force` to submit a new task.

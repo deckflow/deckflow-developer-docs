@@ -1,0 +1,34 @@
+---
+title: "Skills"
+sidebarTitle: "Overview"
+description: "Agent skills for document tasks, organized by what the agent needs to do."
+---
+
+A skill is a set of instructions that teaches a coding agent how to do a task: which tool to use, in what order, and how to check the result. Skills here are organized by task.
+
+| Task | Skill | Where it comes from |
+| --- | --- | --- |
+| Inspect, render, extract, or convert a document | DeckOps skill | Ships with the [DeckOps CLI](/cli/deckops/installation) |
+| Create or edit a presentation or Word document on disk | DeckUse skill | [DeckUse](https://github.com/deckflow/deckuse), an open-source project |
+| Search or organize the files in your DeckFlow library | No skill | Use the [HTTP API](/api). See the [agent quickstart](/agent). |
+
+## Processing
+
+The DeckOps skill teaches an agent to combine the DeckOps capabilities: probe a file first, then extract, convert, or render it. It also tells the agent that only probe stays on your machine.
+
+| The agent needs to | Capability |
+| --- | --- |
+| Learn what a file is and how long it is | [Probe](/deckops/office/probe) |
+| Turn slides or pages into images | [Render](/deckops/office/render) |
+| Read a document's structure and images | [Extract](/deckops/office/extract) |
+| Read a document as Markdown | [Convert](/deckops/office/convert) |
+
+[Install the DeckOps skill](/skills/installation).
+
+## Editing
+
+DeckUse is a separate open-source project for creating and editing Office documents on your machine. Its skill and its documentation are in the [DeckUse repository](https://github.com/deckflow/deckuse).
+
+## The skill for these docs
+
+Mintlify generates a skill file for a public documentation site at `/skill.md`. That file describes how to use this documentation. It is not one of the task skills above.

@@ -1,0 +1,30 @@
+---
+title: "Install skills"
+sidebarTitle: "Installation"
+description: "Install the DeckOps skill into your coding agent."
+---
+
+## DeckOps skill
+
+The skill ships with the DeckOps CLI. [Install the CLI](/cli/deckops/installation), then run:
+
+```bash
+deckops install --skills
+```
+
+This installs the skill into the agent directories it finds in the current project.
+
+| Command | What it does |
+| --- | --- |
+| `deckops install --skills` | Install into the agent directories found in the project |
+| `deckops install --skills --agent claude -g` | Install for one agent, at user level |
+| `deckops install --skills --dir <directory>` | Install into `<directory>/deckops` |
+| `deckops install --skills --dry-run --json` | Show what would be installed, and change nothing |
+
+`--agent` takes `auto`, `codex`, `claude`, or `agents`, and you can repeat it.
+
+If you edited a skill file after installation, an upgrade stops and changes nothing. Pass `--force` to replace your edits.
+
+## DeckUse skill
+
+Follow the [DeckUse installation guide](https://github.com/deckflow/deckuse#installation).

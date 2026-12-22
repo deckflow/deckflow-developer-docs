@@ -1,0 +1,32 @@
+---
+title: "Output artifacts"
+description: "Read, list, and delete the artifacts that conversions produce from a revision."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+An artifact is the stored output of a [conversion](/deckflow/ops/stored-documents). It belongs to the revision it was made from, so every artifact route sits under `/spaces/{spaceId}/files/{fileId}/revisions/{revisionId}`.
+
+## Fetch the output of a conversion
+
+| Target | Call |
+| --- | --- |
+| `screenshots` | `GET .../conversions/{operationId}/screenshots` lists the images. |
+| `htmlPackage` | `GET .../conversions/{operationId}/outputs/{artifactId}/content` returns a link to the archive in `url`, with its size in `bytes` and its `sha256` digest. |
+
+## Work with artifacts
+
+| Task | SDK method |
+| --- | --- |
+| List the artifacts of a revision | `artifact.list` |
+| Get one artifact | `artifact.detail` |
+| List the items inside an artifact | `artifact.items` |
+| Get the content of an artifact | `artifact.content` |
+| Delete an artifact | `artifact.remove` |
+
+A successful conversion is reused: asking for the same target with the same options returns the existing artifact. Routes are in the [conversions reference](/api/conversions).
+
+{/* TODO: response examples for conversion.screenshots, artifact.list, and artifact.items. */}
+{/* TODO: explain what happens to artifacts when their revision or file is deleted. */}

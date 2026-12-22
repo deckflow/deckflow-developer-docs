@@ -1,0 +1,23 @@
+---
+title: "Probe"
+description: "Report a document's metadata as JSON, on your machine."
+---
+
+Probe reads a document and reports facts about it, such as its format, page count, title, encryption, fonts, and media. It runs on your machine with the open-source [DeckProbe](https://github.com/deckflow/deckprobe) engine. It needs no account and sends no request.
+
+| | |
+| --- | --- |
+| Inputs | `.pdf` `.pptx` `.docx` `.xlsx` `.key` `.ppt` `.doc` `.pages` `.numbers` |
+| Output | A JSON report |
+| Runs | On your machine |
+
+```bash
+deckops probe report.pdf --targets page_count,title --level metadata
+```
+
+Probe is independent of the other capabilities. Render, extract, and convert do not call it first.
+
+<Columns cols={2}>
+  <Card title="CLI" icon="square-terminal" href="/cli/deckops/office/probe" horizontal />
+  <Card title="SDK" icon="box" href="/sdk/deckops/typescript" horizontal />
+</Columns>

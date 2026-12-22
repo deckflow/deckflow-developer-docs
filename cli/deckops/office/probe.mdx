@@ -1,0 +1,30 @@
+---
+title: "deckops probe"
+sidebarTitle: "probe"
+description: "Report a document's metadata as JSON, without an account or a network request."
+---
+
+```bash
+deckops probe <source> [options]
+```
+
+```bash
+deckops probe deck.pptx
+deckops probe report.pdf --targets page_count,title --level metadata
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--targets <list>` | The facts to report, separated by commas, such as `page_count,title` |
+| `--level <level>` | How deep to read: `header`, `metadata`, or `deep` |
+| `--minimum-confidence <level>` | The least confidence a reported fact may have: `none`, `low`, `medium`, `high`, or `exact` |
+| `--from <ext>` | The format of a source read from standard input |
+| `--timeout <seconds>` | How long the probe may run. The default is 300. |
+| `--json` | Print the report as JSON |
+| `--quiet` | Print only errors |
+
+`probe` runs on your machine and prints the DeckProbe report unchanged. It has its own options and does not take `-o` or `--space`.
+
+For what this capability does and which inputs it accepts, see [Probe](/deckops/office/probe).
+
+{/* TODO: list every value of --targets. */}

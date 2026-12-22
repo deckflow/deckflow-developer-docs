@@ -1,0 +1,72 @@
+---
+title: "Output and jobs"
+description: "The JSON envelope, error codes, and exit codes of the DeckOps CLI, and how a run follows its cloud task."
+---
+
+## JSON output
+
+Add `--json` to get one JSON object on standard output.
+
+```json
+{
+  "ok": true,
+  "op": "render",
+  "input": "deck.pptx",
+  "to": "image",
+  "tasks": [{ "type": "convertor.ppt2image", "id": "t_1" }],
+  "outputs": [{ "file": "deck/001.png", "bytes": 1, "page": 1, "width": 1920, "height": 1080 }],
+  "pages": 12,
+  "warnings": [],
+  "durationMs": 1
+}
+```
+
+A failure has the same shape for every command:
+
+```json
+{
+  "ok": false,
+  "op": "convert",
+  "error": { "code": "quota_error", "message": "...", "hint": "...", "taskId": "..." }
+}
+```
+
+`deckops probe --json` prints the probe report itself, and the error envelope only on failure.
+
+## Exit codes
+
+| Exit | `error.code` | Meaning |
+| --- | --- | --- |
+| 1 | | An unexpected error |
+| 2 | `usage_error` | A bad flag, or an option that cannot apply to this input |
+| 3 | `unsupported` | An input, target, or combination that is not supported |
+| 4 | `auth_error` | The credential is missing, rejected, or expired |
+| 5 | `input_error`, `asset_error`, `ir_*` | A problem the caller can fix. Each carries a hint. |
+| 6 | `backend_error` | The task failed or timed out, or the API was unreachable |
+| 7 | `not_implemented` | A reserved command |
+| 8 | `quota_error` | The quota or balance is used up |
+
+## Jobs
+
+Each cloud command creates a task and waits for it. The `tasks` array in the JSON output lists the task type and ID.
+
+- `--timeout <seconds>` limits the whole run, uploads and downloads included. The default is 300.
+- If a run is interrupted after its task was created, the next identical run waits for that task and does not submit again.
+- `--force` submits a new task.
+
+See [File lifecycle](/deckops/file-lifecycle) for what DeckOps reuses between runs.
+
+## Shared options
+
+`render`, `extract`, and `convert` share these options. [`probe`](/cli/deckops/office/probe) has its own.
+
+| Option | Meaning |
+| --- | --- |
+| `-o`, `--output` | Where to write. `-` means standard output, where the command allows it. |
+| `--from <ext>` | The format of a source read from standard input |
+| `--space <id>` | The space to run in |
+| `--timeout <seconds>` | The limit for the whole run. The default is 300. |
+| `--force` | Submit a new task even if an interrupted run left one to continue |
+| `--api-key <key>`, `--token <token>`, `--api-base <url>` | Override the stored [credentials](/cli/deckops/configuration) |
+| `--json` | Print the JSON envelope |
+| `--quiet` | Print only errors |

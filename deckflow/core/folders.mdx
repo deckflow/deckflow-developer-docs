@@ -1,0 +1,30 @@
+---
+title: "Folders"
+description: "Organize the files of a space in a folder tree."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Folders form a tree inside a space. Every file sits in one folder or at the root of the space.
+
+## Naming rules
+
+- Names are case-sensitive and normalized to Unicode NFC.
+- Two folders in the same parent cannot share a name. A folder and a file can.
+- The root of a space has no folder ID. Pass `null` where a parent folder is expected.
+
+## Common tasks
+
+| Task | SDK method |
+| --- | --- |
+| List folders | `folder.list` |
+| Create a folder | `folder.add` |
+| Rename a folder | `folder.modify` |
+| Move a folder | `folder.move` |
+| Delete a folder | `folder.remove` |
+
+Routes are in the [folders reference](/api/folders). Renaming and moving take `expectedRowVersion`, as described in [Conventions](/api/conventions#safe-updates). Deleting a folder that is not empty needs an explicit recursive flag. See [Data retention](/common/data-retention).
+
+{/* TODO: request and response examples for folder.add and folder.list. */}

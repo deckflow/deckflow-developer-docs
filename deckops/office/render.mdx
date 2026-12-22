@@ -1,0 +1,27 @@
+---
+title: "Render"
+description: "Turn the pages or slides of a document into images or a video."
+---
+
+Render produces one image per page or slide, or a video of a presentation. It runs in the cloud and uploads the source file.
+
+| | |
+| --- | --- |
+| Inputs for images | `.pptx` `.ppt` `.pdf` `.key` `.docx` `.html` `.md` |
+| Inputs for video | `.pptx` `.ppt` |
+| Output | Images, or one video |
+| Runs | In the cloud |
+
+```bash
+deckops render deck.pptx --to image
+deckops render deck.pptx --to video -o deck.mp4
+```
+
+The cloud renders every page. A page selection decides which images are kept. Word documents are laid out as PDF first.
+
+To render a file that is stored in your DeckFlow library, see [Process stored documents](/deckflow/ops/stored-documents).
+
+<Columns cols={2}>
+  <Card title="CLI" icon="square-terminal" href="/cli/deckops/office/render" horizontal />
+  <Card title="SDK" icon="box" href="/sdk/deckops/typescript" horizontal />
+</Columns>

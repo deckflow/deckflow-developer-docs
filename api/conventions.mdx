@@ -1,0 +1,60 @@
+---
+title: "API conventions"
+sidebarTitle: "Conventions"
+description: "The rules every endpoint follows: request format, lists, paging, and safe updates."
+---
+
+## Requests
+
+Send JSON bodies with `Content-Type: application/json` and authenticate with a [bearer API key](/common/authentication). Write calls reject fields they do not know with `422`, so a typo in a field name fails loudly.
+
+## Lists and paging
+
+Most list endpoints return a count and the rows for the current page:
+
+```json
+{
+  "count": 128,
+  "rows": []
+}
+```
+
+Folder, file, and revision lists page with `_startIndex` and `_maxResults` (default 50, maximum 1000). Share page and album lists page with `offset` and `limit`, up to 100 per page. Share page lists default to 50 and album lists to 30. Search endpoints use a `cursor`.
+
+A few endpoints differ. `GET /my/spaces` returns a plain array.
+
+Permissions are applied before counting, so `count` covers only what you can see.
+
+{/* TODO: add the list shape and paging parameters to each reference page. */}
+
+## Safe updates
+
+DeckFlow uses optimistic concurrency so that two writers cannot silently overwrite each other.
+
+| Operation | Send | On conflict |
+| --- | --- | --- |
+| Change metadata (rename, move) or delete a file or folder | `expectedRowVersion` | `409` |
+| Add or restore a revision | `expectedCurrentRevisionId` (`null` for the first revision) | `409` |
+
+On `409`, read the resource again and decide whether to retry.
+
+## Identifiers and time
+
+IDs are opaque, case-sensitive strings. Timestamps are ISO 8601.
+
+## Shared mechanisms
+
+<Columns cols={2}>
+  <Card title="Idempotency" icon="repeat" href="/common/idempotency">
+    Retry a write safely with an idempotency key.
+  </Card>
+  <Card title="Jobs" icon="list-checks" href="/common/jobs">
+    Calls that return `202`, and what to poll.
+  </Card>
+  <Card title="Errors" icon="triangle-alert" href="/common/errors">
+    Status codes and the error body.
+  </Card>
+  <Card title="Quotas and limits" icon="gauge" href="/common/quotas">
+    Limits by plan and fixed limits.
+  </Card>
+</Columns>

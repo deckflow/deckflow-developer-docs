@@ -1,0 +1,43 @@
+---
+title: "Indexing"
+description: "Check what is indexed, choose which index layers a space uses, and rebuild the index of a file."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+DeckFlow indexes a file after each new revision. Indexing runs in the background, so a file you just uploaded can take a moment to appear in results.
+
+## Check coverage
+
+| Task | Method | Route |
+| --- | --- | --- |
+| See what search can do in this space | `search.capabilities` | `GET /spaces/{spaceId}/search/capabilities` |
+| See how much of the space is indexed | `search.coverage` | `GET /spaces/{spaceId}/search/coverage` |
+| List the index state of every file | `searchIndex.list` | `GET /spaces/{spaceId}/search/index` |
+| Get the index state of one file | `searchIndex.detail` | `GET /spaces/{spaceId}/files/{fileId}/search/index` |
+| See how much storage the index uses | `search.usage` | `GET /spaces/{spaceId}/search/usage` |
+
+`search.capabilities` always answers, even when search is off. Read `enabled` before you show a search box.
+
+## Index layers
+
+What search can see depends on which index layers are turned on for a space, and each layer starts at a plan.
+
+| Layer | What it adds | Starts at |
+| --- | --- | --- |
+| Text | Body text, headings, and speaker notes, matched exactly | Free |
+| Image text | Text recognized in screenshots, scans, and charts | Basic |
+| Semantic | Matching by meaning, across wording and language | Pro |
+| Image semantic | Finding charts, maps, and photos by what they show | Max |
+
+Each layer is a switch. Read the switches of a space with `GET /spaces/{spaceId}/search/settings` and change them with `PUT /spaces/{spaceId}/search/settings`. A layer only takes effect when the space's plan includes it.
+
+## Rebuild a file
+
+`POST /spaces/{spaceId}/files/{fileId}/search/index/rebuild` queues a rebuild and returns `202`.
+
+{/* TODO: response examples for search.capabilities and search.coverage. */}
+{/* TODO: publish the list of file kinds each layer covers, and the kinds that are not searchable yet. */}
+{/* TODO: document the settings object and its switch names. */}

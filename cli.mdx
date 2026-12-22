@@ -1,0 +1,37 @@
+---
+title: "CLI"
+sidebarTitle: "Overview"
+description: "Command-line tools for DeckFlow and DeckOps, and what each one covers."
+---
+
+Each product has its own command-line tool.
+
+| Tool | What it does | Install |
+| --- | --- | --- |
+| DeckOps CLI | Probe, render, extract, and convert documents | [`@deckflow/deckops`](/cli/deckops/installation) |
+| DeckFlow CLI | Work with the files in your DeckFlow library | Not available |
+
+## DeckFlow library from the terminal
+
+DeckFlow does not have a command-line tool for the library. To list, search, upload, or download files from a script, call the [HTTP API](/api) or use the [DeckFlow SDK](/sdk/deckflow/installation).
+
+## DeckOps CLI
+
+<Columns cols={2}>
+  <Card title="Installation" icon="download" href="/cli/deckops/installation">
+    Install the CLI and run your first command.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/cli/deckops/configuration">
+    Log in, and choose where credentials come from.
+  </Card>
+  <Card title="Output and jobs" icon="braces" href="/cli/deckops/output-and-jobs">
+    JSON envelopes, exit codes, and interrupted runs.
+  </Card>
+  <Card title="Commands" icon="square-terminal" href="/cli/deckops/office/probe">
+    `probe`, `render`, `extract`, and `convert`.
+  </Card>
+</Columns>
+
+## Open-source tools
+
+DeckUse, DeckProbe, and DeckRender are separate open-source projects that run on your machine. Their documentation is in their repositories: [DeckUse](https://github.com/deckflow/deckuse), [DeckProbe](https://github.com/deckflow/deckprobe), [DeckRender](https://github.com/deckflow/deckrender).

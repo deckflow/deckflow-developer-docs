@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "DeckFlow Docs",
-  "description": "Choose DeckFlow for a shared library, DeckOps for document processing, DeckUse for editing, DeckProbe for local inspection or DeckRender for visual output.",
+  "description": "Developer documentation for DeckFlow and DeckOps: store documents, search every page, and process files through the HTTP API, SDKs, and CLI.",
   "colors": {
     "primary": "#AC4D3C",
     "light": "#EC8776",
@@ -29,246 +29,264 @@
     "eyebrows": "section"
   },
   "variables": {
-    "apiBaseUrl": "$DECKFLOW_API_URL",
+    "apiBaseUrl": "https://api.example.com",
     "appUrl": "https://app.deckflow.com",
-    "docsUrl": "https://docs.deckflow.com",
-    "mcpUrl": "https://mcp.deckflow.com"
+    "docsUrl": "https://developers.deckflow.com"
   },
   "navigation": {
     "tabs": [
       {
-        "tab": "Start",
-        "icon": "play",
+        "tab": "DeckFlow",
         "groups": [
           {
             "group": "Get started",
             "pages": [
-              "index",
-              "choose-a-product",
-              "quickstart",
-              "deckops/quickstart",
-              "agents/quickstart"
+              "deckflow",
+              "deckflow/concepts"
             ]
           },
           {
-            "group": "Fundamentals",
+            "group": "Core",
             "pages": [
-              "concepts",
-              "authentication",
-              "platform/conventions",
-              "platform/errors"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Products",
-        "icon": "layout-grid",
-        "menu": [
-          {
-            "item": "Library",
-            "icon": "folder-tree",
-            "description": "Spaces, folders, files, and revisions",
-            "groups": [
-              {
-                "group": "Library",
-                "pages": [
-                  "library/overview",
-                  "library/spaces",
-                  "library/folders-and-files"
-                ]
-              },
-              {
-                "group": "Content",
-                "pages": [
-                  "library/uploads",
-                  "library/revisions",
-                  "library/downloads",
-                  "library/conversions"
-                ]
-              },
-              {
-                "group": "Access and lifecycle",
-                "pages": [
-                  "library/permissions",
-                  "library/retention",
-                  "platform/audit-events"
-                ]
-              }
-            ]
-          },
-          {
-            "item": "Search",
-            "icon": "search",
-            "description": "Exact and semantic search, down to the page",
-            "groups": [
+              "deckflow/core/workspaces",
+              "deckflow/core/documents",
+              "deckflow/core/folders",
+              "deckflow/core/supported-formats",
+              "deckflow/core/upload-and-download",
+              "deckflow/core/revisions",
+              "deckflow/core/indexing",
               {
                 "group": "Search",
+                "root": "deckflow/core/search",
                 "pages": [
-                  "search/overview"
+                  "deckflow/core/search/find",
+                  "deckflow/core/search/search",
+                  "deckflow/core/search/ask",
+                  "deckflow/core/search/filters-and-results"
                 ]
               },
-              {
-                "group": "Ways to search",
-                "pages": [
-                  "search/find",
-                  "search/query",
-                  "search/answer"
-                ]
-              },
-              {
-                "group": "Index",
-                "pages": [
-                  "search/indexing"
-                ]
-              }
+              "deckflow/core/audit-events"
             ]
           },
           {
-            "item": "Share pages",
-            "icon": "link",
-            "description": "One link for a set of files",
-            "groups": [
-              {
-                "group": "Share pages",
-                "pages": [
-                  "share-pages/overview"
-                ]
-              }
+            "group": "Ops",
+            "pages": [
+              "deckflow/ops/stored-documents",
+              "deckflow/ops/output-artifacts"
             ]
           },
           {
-            "item": "Albums",
-            "icon": "library",
-            "description": "Publish a folder as a subscription",
-            "groups": [
-              {
-                "group": "Albums",
-                "pages": [
-                  "albums/overview"
-                ]
-              }
+            "group": "Share",
+            "pages": [
+              "deckflow/share/share-pages"
             ]
           },
           {
-            "item": "Document tools",
-            "icon": "boxes",
-            "description": "Probe, render, extract, convert, translate",
-            "groups": [
-              {
-                "group": "DeckOps",
-                "pages": [
-                  "deckops/overview",
-                  "deckops/node-sdk"
-                ]
-              },
-              {
-                "group": "Hosted tools",
-                "pages": [
-                  "tools/translation"
-                ]
-              }
+            "group": "Album",
+            "pages": [
+              "deckflow/album/albums-and-folders"
             ]
           }
         ]
       },
       {
-        "tab": "Agents",
-        "icon": "bot",
+        "tab": "DeckOps",
         "groups": [
           {
-            "group": "For agents",
+            "group": "Get started",
             "pages": [
-              "agents/overview",
-              "agents/ai-ready-docs"
+              "deckops",
+              "deckops/supported-formats",
+              "deckops/file-input-and-output",
+              "deckops/file-lifecycle"
             ]
           },
           {
-            "group": "Agent tools",
+            "group": "Office & PDF",
             "pages": [
-              "agents/cli",
-              "agents/mcp",
-              "agents/skills"
+              "deckops/office/probe",
+              "deckops/office/render",
+              "deckops/office/extract",
+              "deckops/office/convert"
             ]
           }
         ]
       },
       {
-        "tab": "Reference",
-        "icon": "braces",
-        "menu": [
-          {
-            "item": "API reference",
-            "icon": "braces",
-            "description": "HTTP endpoints, grouped by resource",
-            "groups": [
-              {
-                "group": "Overview",
-                "pages": [
-                  "api-reference/overview"
-                ]
-              },
-              {
-                "group": "Library",
-                "pages": [
-                  "api-reference/spaces",
-                  "api-reference/folders",
-                  "api-reference/files",
-                  "api-reference/upload-sessions",
-                  "api-reference/revisions",
-                  "api-reference/conversions",
-                  "api-reference/relations",
-                  "api-reference/access"
-                ]
-              },
-              {
-                "group": "Search",
-                "pages": [
-                  "api-reference/search"
-                ]
-              },
-              {
-                "group": "Publish",
-                "pages": [
-                  "api-reference/share-pages",
-                  "api-reference/albums"
-                ]
-              },
-              {
-                "group": "Account and operations",
-                "pages": [
-                  "api-reference/api-keys",
-                  "api-reference/operations"
-                ]
-              }
-            ]
-          },
-          {
-            "item": "TypeScript SDK",
-            "icon": "box",
-            "description": "Typed client for Node.js and the browser",
-            "groups": [
-              {
-                "group": "TypeScript SDK",
-                "pages": [
-                  "sdk/typescript"
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Resources",
-        "icon": "life-buoy",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "Resources",
+            "group": "General",
             "pages": [
-              "platform/plans-and-limits",
-              "changelog",
-              "resources/open-source",
-              "resources/deck2html"
+              "api",
+              "api/conventions"
+            ]
+          },
+          {
+            "group": "Common",
+            "pages": [
+              "common/authentication",
+              "common/api-keys-and-scopes",
+              "common/permissions",
+              "common/credits",
+              "common/quotas",
+              "common/jobs",
+              "common/errors",
+              "common/idempotency",
+              "common/data-retention"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "api/api-keys"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "api/spaces",
+              "api/access"
+            ]
+          },
+          {
+            "group": "Documents",
+            "pages": [
+              "api/folders",
+              "api/files",
+              "api/upload-sessions",
+              "api/revisions",
+              "api/relations"
+            ]
+          },
+          {
+            "group": "Search",
+            "pages": [
+              "api/search"
+            ]
+          },
+          {
+            "group": "Processing",
+            "pages": [
+              "api/conversions"
+            ]
+          },
+          {
+            "group": "Jobs",
+            "pages": [
+              "api/operations"
+            ]
+          },
+          {
+            "group": "Share",
+            "pages": [
+              "api/share-pages"
+            ]
+          },
+          {
+            "group": "Album",
+            "pages": [
+              "api/albums"
+            ]
+          },
+          {
+            "group": "Changelog",
+            "pages": [
+              "changelog"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SDK",
+        "groups": [
+          {
+            "group": "SDK",
+            "pages": [
+              "sdk"
+            ]
+          },
+          {
+            "group": "DeckFlow SDK",
+            "pages": [
+              "sdk/deckflow/installation",
+              "sdk/deckflow/typescript"
+            ]
+          },
+          {
+            "group": "DeckOps SDK",
+            "pages": [
+              "sdk/deckops/installation",
+              "sdk/deckops/typescript"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agent",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "agent"
+            ]
+          },
+          {
+            "group": "Interface selection",
+            "pages": [
+              "agent/choose-an-interface",
+              "agent/ai-ready-documentation"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI",
+        "groups": [
+          {
+            "group": "CLI",
+            "pages": [
+              "cli"
+            ]
+          },
+          {
+            "group": "DeckOps CLI",
+            "pages": [
+              "cli/deckops/installation",
+              "cli/deckops/configuration",
+              "cli/deckops/output-and-jobs",
+              {
+                "group": "Office & PDF",
+                "pages": [
+                  "cli/deckops/office/probe",
+                  "cli/deckops/office/render",
+                  "cli/deckops/office/extract",
+                  "cli/deckops/office/convert"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "MCP",
+        "groups": [
+          {
+            "group": "MCP",
+            "pages": [
+              "mcp-guide"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Skills",
+        "groups": [
+          {
+            "group": "Skills",
+            "pages": [
+              "skills",
+              "skills/installation"
             ]
           }
         ]
@@ -278,17 +296,21 @@
   "navbar": {
     "links": [
       {
-        "label": "DeckFlow",
-        "href": "https://deckflow.com"
+        "label": "Changelog",
+        "href": "/changelog"
       },
       {
-        "label": "Sign in",
-        "href": "https://app.deckflow.com"
+        "label": "GitHub",
+        "href": "https://github.com/deckflow"
+      },
+      {
+        "label": "deckflow.com",
+        "href": "https://deckflow.com"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Start for free",
+      "label": "Get API key",
       "href": "https://app.deckflow.com"
     }
   },
@@ -303,19 +325,19 @@
         "items": [
           {
             "label": "DeckFlow quickstart",
-            "href": "/quickstart"
+            "href": "/deckflow"
           },
           {
             "label": "DeckOps quickstart",
-            "href": "/deckops/quickstart"
+            "href": "/deckops"
           },
           {
             "label": "API reference",
-            "href": "/api-reference/overview"
+            "href": "/api"
           },
           {
             "label": "SDK",
-            "href": "/sdk/typescript"
+            "href": "/sdk"
           }
         ]
       },
@@ -324,19 +346,19 @@
         "items": [
           {
             "label": "Agent quickstart",
-            "href": "/agents/quickstart"
+            "href": "/agent"
           },
           {
             "label": "CLI",
-            "href": "/agents/cli"
+            "href": "/cli"
           },
           {
             "label": "MCP",
-            "href": "/agents/mcp"
+            "href": "/mcp-guide"
           },
           {
             "label": "Skills",
-            "href": "/agents/skills"
+            "href": "/skills"
           }
         ]
       },
@@ -385,43 +407,91 @@
     ]
   },
   "markdown": {
-    "instructions": "Choose the tool by output and upload policy. For local files, prefer DeckProbe for inspection and DeckUse for editing. DeckRender requires an explicit local engine to prevent cloud fallback. Only DeckOps probe runs locally. Read the library API address from DECKFLOW_API_URL and use a read-only key for search. Use @deckflow/sdk in Node.js. Do not infer missing request or response fields from stub pages."
+    "instructions": "DeckFlow is a document platform with page-level search. DeckOps is a separate product that probes, renders, extracts, and converts files. When a task only needs to search or read documents, use a read-only API key. Use plain HTTP in examples unless the reader asks for the TypeScript SDK. Pages marked as stubs are outlines: do not infer request or response fields that a page does not show."
   },
   "errors": {
     "404": {
       "redirect": false,
       "title": "Page not found",
-      "description": "This page does not exist or has moved. Start from the [introduction](/) or the [quickstart](/quickstart)."
+      "description": "This page does not exist or has moved. Start from the [DeckFlow quickstart](/deckflow)."
     }
   },
   "redirects": [
     {
       "source": "/developers/deckflow-quickstart",
-      "destination": "/quickstart"
+      "destination": "/deckflow"
     },
     {
       "source": "/developers/deckops-quickstart",
-      "destination": "/deckops/quickstart"
+      "destination": "/deckops"
     },
     {
       "source": "/developers/sdk",
-      "destination": "/sdk/typescript"
+      "destination": "/sdk"
     },
     {
       "source": "/api/overview",
-      "destination": "/api-reference/overview"
+      "destination": "/api"
     },
     {
       "source": "/agents/mcp-setup",
-      "destination": "/agents/mcp"
+      "destination": "/mcp-guide"
     },
     {
-      "source": "/platform/mcp/overview",
-      "destination": "/agents/mcp"
+      "source": "/quickstart",
+      "destination": "/deckflow"
     },
     {
-      "source": "/deckprobe/agent-integrations/mcp-server",
-      "destination": "/agents/mcp"
+      "source": "/concepts",
+      "destination": "/deckflow/concepts"
+    },
+    {
+      "source": "/authentication",
+      "destination": "/common/authentication"
+    },
+    {
+      "source": "/deckops/quickstart",
+      "destination": "/deckops"
+    },
+    {
+      "source": "/deckops/overview",
+      "destination": "/deckops"
+    },
+    {
+      "source": "/api-reference/overview",
+      "destination": "/api"
+    },
+    {
+      "source": "/api-reference/:slug*",
+      "destination": "/api/:slug*"
+    },
+    {
+      "source": "/sdk/typescript",
+      "destination": "/sdk/deckflow/typescript"
+    },
+    {
+      "source": "/agents/quickstart",
+      "destination": "/agent"
+    },
+    {
+      "source": "/agents/overview",
+      "destination": "/agent/choose-an-interface"
+    },
+    {
+      "source": "/agents/ai-ready-docs",
+      "destination": "/agent/ai-ready-documentation"
+    },
+    {
+      "source": "/agents/cli",
+      "destination": "/cli"
+    },
+    {
+      "source": "/agents/mcp",
+      "destination": "/mcp-guide"
+    },
+    {
+      "source": "/agents/skills",
+      "destination": "/skills"
     }
   ]
 }

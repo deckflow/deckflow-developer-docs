@@ -1,0 +1,33 @@
+---
+title: "Credits"
+description: "Which calls use credits, how a charge is reported, and what happens when a space runs out."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Some calls use credits. Credits are counted in units, and 100 units make 1 credit.
+
+## What uses credits
+
+| Call | Cost |
+| --- | --- |
+| [`search.answer`](/deckflow/core/search/ask) | 100 units (1 credit) per answered request. A request that finds nothing to answer from is not charged. |
+
+Exact search and semantic search do not use credits.
+
+## DeckOps
+
+DeckOps cloud tasks report the credits they used. When the quota or balance is used up, a call fails with `quota_error`. See [Output and jobs](/cli/deckops/output-and-jobs#exit-codes).
+
+## How a charge is reported
+
+A charged `search.answer` response reports the amount in `chargedUnits`. Repeating a request with the same [idempotency key](/common/idempotency) and the same parameters returns the first result without charging again.
+
+## When a space runs out
+
+A call that needs more credits than the space has returns `402`. Add credits, then retry.
+
+{/* TODO: explain where to check the balance and how to add credits. */}
+{/* TODO: list every call that uses credits, with its cost, for DeckFlow and for DeckOps. */}

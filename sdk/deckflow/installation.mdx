@@ -1,0 +1,44 @@
+---
+title: "Install the DeckFlow SDK"
+sidebarTitle: "Installation"
+description: "Install the typed TypeScript client for the DeckFlow API and create a client."
+---
+
+`@deckflow/deckbase-sdk` is a thin, fully typed client for the [DeckFlow API](/api). It runs in Node.js 22.12 or later and in the browser, and has no runtime dependencies.
+
+## Install
+
+```bash
+npm install @deckflow/deckbase-sdk --registry=https://npm.pkg.github.com
+```
+
+<Note>
+  The package is published to GitHub Packages, so npm needs a GitHub token with permission to read packages.
+</Note>
+
+## Create a client
+
+```ts
+import { createClient } from "@deckflow/deckbase-sdk";
+
+const client = createClient(
+  process.env.DECKFLOW_API_URL!,
+  process.env.DECKFLOW_API_KEY!,
+);
+```
+
+The first argument is the API base URL. The second is an [API key](/common/api-keys-and-scopes).
+
+## Custom fetch
+
+`createClient` takes a fetch-compatible function as its third argument. Use it to add retries, logging, or a proxy.
+
+```ts
+const client = createClient(baseURL, apiKey, myFetch);
+```
+
+## Browser use
+
+The SDK works wherever `fetch` exists. In a browser, the API must allow your origin through CORS, and you should never ship an API key to end users.
+
+Next, [call a method](/sdk/deckflow/typescript).

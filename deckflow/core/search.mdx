@@ -1,0 +1,29 @@
+---
+title: "Search"
+sidebarTitle: "Overview"
+description: "Find the slide, page, or paragraph that answers a question, by exact text or by meaning."
+---
+
+DeckFlow reads the body text, speaker notes, and images of the files you upload. Search runs over that content and returns locations inside files: a slide number, a PDF page, a heading path, and the passage that matched. What search can see depends on the [index layers](/deckflow/core/indexing#index-layers) of the space.
+
+## Three ways to search
+
+<Columns cols={3}>
+  <Card title="Exact search" icon="text-search" href="/deckflow/core/search/find">
+    Match literal text or a regular expression. Use it for names, numbers, and IDs.
+  </Card>
+  <Card title="Semantic search" icon="sparkles" href="/deckflow/core/search/search">
+    Match by meaning, across wording and language.
+  </Card>
+  <Card title="Answers" icon="message-square-quote" href="/deckflow/core/search/ask">
+    Get a written answer with citations to the source passages.
+  </Card>
+</Columns>
+
+| | Exact search | Semantic search | Answers |
+| --- | --- | --- | --- |
+| Method | `search.find` | `search.query` | `search.answer` |
+| Read-only key | Yes | Yes | No |
+| Uses credits | No | No | Yes |
+
+All three take the same [scope and filters](/deckflow/core/search/filters-and-results).

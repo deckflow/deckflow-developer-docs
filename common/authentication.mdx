@@ -1,0 +1,24 @@
+---
+title: "Authentication"
+description: "Authenticate API calls with an API key sent as a bearer token."
+---
+
+Send your API key as a bearer token on every request:
+
+```bash
+curl "{{apiBaseUrl}}/my/spaces" \
+  -H "Authorization: Bearer $DECKFLOW_API_KEY"
+```
+
+Create a key while signed in to the DeckFlow web app, on the API keys page of your account. See [API keys and scopes](/common/api-keys-and-scopes) for what a key can do.
+
+## When authentication fails
+
+| Status | Meaning |
+| --- | --- |
+| `401` | The credential is missing, invalid, expired, or revoked. |
+| `403` | The key is not allowed to call this method, or a read-only key attempted a write. |
+
+The full list of status codes is in [Errors](/common/errors).
+
+{/* TODO: add screenshots of the API keys page. */}

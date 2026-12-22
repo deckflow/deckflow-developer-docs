@@ -1,0 +1,11 @@
+---
+title: "Idempotency"
+description: "Retry a write safely by sending the same idempotency key."
+---
+
+Creating a file, creating an upload session, adding or restoring a revision, and forking accept an `idempotencyKey` of up to 128 characters. [Answers](/deckflow/core/search/ask) require one, at least 8 characters long.
+
+- Repeating a call with the same key and the same parameters returns the original result.
+- The same key with different parameters returns `409`.
+
+Use a fresh key per logical operation, and reuse it when you retry after a timeout.

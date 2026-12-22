@@ -1,0 +1,24 @@
+---
+title: "Extract"
+description: "Get the structured content of a document, or just its images."
+---
+
+Extract returns a document as structured JSON, with its images as separate assets. It runs in the cloud and uploads the source file.
+
+| | |
+| --- | --- |
+| Inputs | `.pdf` `.pptx` `.docx` `.key`, or a URL |
+| Output | A JSON document with a `schemaVersion`, or the document's images |
+| Runs | In the cloud |
+
+```bash
+deckops extract report.pdf --to json
+deckops extract slides.key --to assets -o images/
+```
+
+In the JSON output, asset references are relative paths. Extracting the assets of a document you already extracted or converted does not parse it again. See [File lifecycle](/deckops/file-lifecycle).
+
+<Columns cols={2}>
+  <Card title="CLI" icon="square-terminal" href="/cli/deckops/office/extract" horizontal />
+  <Card title="SDK" icon="box" href="/sdk/deckops/typescript" horizontal />
+</Columns>

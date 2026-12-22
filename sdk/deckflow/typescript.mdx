@@ -1,0 +1,57 @@
+---
+title: "DeckFlow SDK for TypeScript"
+sidebarTitle: "TypeScript"
+description: "Call DeckFlow API methods by name, with typed parameters and results."
+---
+
+You reach every endpoint through `call`, using the method names from the [API reference](/api). [Install the SDK and create a client](/sdk/deckflow/installation) first.
+
+## Call a method
+
+Pass the method name and its parameters. Path parameters such as `spaceId` go in the same object as the body.
+
+```ts
+const result = await client.call("search.query", {
+  spaceId: "space_id",
+  query: "Which market grew fastest last year?",
+});
+```
+
+## Types
+
+`Params` and `Result` give you the input and output type of any method, so your editor completes parameters and catches mistakes before you run the code.
+
+```ts
+import { type Params, type Result } from "@deckflow/deckbase-sdk";
+
+const params: Params<"file.add"> = {
+  spaceId: "space_id",
+  name: "example.txt",
+  source: { type: "upload", uploadId: "upload_id" },
+};
+
+const file: Result<"file.add"> = await client.call("file.add", params);
+```
+
+Timestamps arrive as strings, as they do in JSON.
+
+## Request options
+
+The third argument of `call` takes extra headers and an `AbortSignal`:
+
+```ts
+const controller = new AbortController();
+
+await client.call(
+  "file.list",
+  { spaceId: "space_id" },
+  { signal: controller.signal },
+);
+```
+
+## Uploads
+
+The SDK creates upload sessions and files. You send the bytes yourself, to the signed URL the upload session returns. See [Upload and download](/deckflow/core/upload-and-download).
+
+{/* TODO: error handling (the shape of thrown errors) with an example. */}
+{/* TODO: a complete upload example. */}

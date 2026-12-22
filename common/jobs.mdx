@@ -1,0 +1,21 @@
+---
+title: "Jobs"
+description: "Calls that finish in the background, and the resource to poll for each one."
+---
+
+import Stub from "/snippets/stub.mdx";
+
+<Stub />
+
+Some calls finish later and return `202`. Poll the matching resource until it reaches a final state.
+
+| You call | Then poll | Stop polling at |
+| --- | --- | --- |
+| Complete an [upload session](/deckflow/core/upload-and-download) | `GET /spaces/{spaceId}/upload-sessions/{id}` | `verified`, `failed`, `aborted`, `expired` |
+| Start a [conversion](/deckflow/ops/stored-documents) | `GET .../conversions/{operationId}` | `succeeded`, `failed`, `cancelled` |
+| Delete a file, folder, or revision | `GET /spaces/{spaceId}/deletion-jobs/{id}` | |
+| Copy a file to another space | `GET /spaces/{spaceId}/file-creations/{operationId}` | |
+| Rebuild a [search index](/deckflow/core/indexing) | `GET /spaces/{spaceId}/files/{fileId}/search/index` | |
+
+{/* TODO: list the states of deletion jobs, file creations, and index rebuilds. */}
+{/* TODO: recommended polling intervals and timeouts. */}

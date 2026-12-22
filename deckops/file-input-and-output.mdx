@@ -1,0 +1,31 @@
+---
+title: "File input and output"
+description: "How DeckOps takes a source file and where it puts the results."
+---
+
+## Inputs
+
+A source is a local path, standard input, or, for extract and convert, a URL.
+
+```bash
+deckops convert report.pdf -o report.md
+deckops convert https://example.com/article -o article.md
+```
+
+To read from standard input, pass `-` as the source and name the format with `--from <ext>`. Sources larger than 256 MiB are refused before they are read.
+
+## Outputs
+
+The CLI writes files. The [SDK](/sdk/deckops/typescript) returns results with signed URLs and writes nothing.
+
+| Command | Writes |
+| --- | --- |
+| `convert -o report.md` | `report.md`, with its images in `report.assets/` |
+| `convert --split-pages` | `report-001.md` and so on, sharing `report.assets/` |
+| `extract --to json -o report.json` | `report.json`, with its images in `report.assets/` |
+| `extract --to assets` | `report/assets/` |
+| `render` | `deck/001.png` and so on. A single output is written as one file. |
+
+Use `-o -` to write to standard output where the capability allows it. Without `-o`, `convert` writes `<name>.md` and `extract --to json` writes `<name>.json` beside the source.
+
+Each document owns its `<name>.assets/` directory, which is replaced as a whole on every run. Every download is checked against the checksum the server reported.

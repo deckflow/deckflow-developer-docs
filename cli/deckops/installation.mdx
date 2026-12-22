@@ -1,0 +1,28 @@
+---
+title: "Install the DeckOps CLI"
+sidebarTitle: "Installation"
+description: "Install the DeckOps command-line tool with npm, or run it once with npx."
+---
+
+The DeckOps CLI needs Node.js 22.18 or later.
+
+```bash
+npm install -g @deckflow/deckops
+deckops --version
+```
+
+To run it once without installing:
+
+```bash
+npx -y @deckflow/deckops@latest report.pdf
+```
+
+With only a source file, `deckops` converts it and prints Markdown to standard output. This uploads the file to the DeckOps cloud.
+
+## Probe is optional
+
+[Probe](/cli/deckops/office/probe) uses `@deckflow/deckprobe`, an optional dependency. Installing with `--omit=optional` keeps every command except `probe`, which then reports `unsupported` and prints the install command.
+
+## Next
+
+[Log in](/cli/deckops/configuration) before you use `render`, `extract`, or `convert`. The source is on [GitHub](https://github.com/deckflow/deckops).

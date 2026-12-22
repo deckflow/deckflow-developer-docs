@@ -1,0 +1,24 @@
+---
+title: "Convert"
+description: "Convert a document or a web page to Markdown."
+---
+
+Convert returns a document as Markdown, with its images as separate assets. It runs in the cloud and uploads the source file.
+
+| | |
+| --- | --- |
+| Inputs | `.pdf` `.pptx` `.docx` `.key`, or a URL |
+| Output | Markdown and an assets directory |
+| Runs | In the cloud |
+
+```bash
+deckops convert report.pdf -o report.md
+deckops convert https://example.com/article -o article.md
+```
+
+Presentations can be split into one Markdown file per slide. For PDF, convert can add a comment to each element that records where it came from.
+
+<Columns cols={2}>
+  <Card title="CLI" icon="square-terminal" href="/cli/deckops/office/convert" horizontal />
+  <Card title="SDK" icon="box" href="/sdk/deckops/typescript" horizontal />
+</Columns>
