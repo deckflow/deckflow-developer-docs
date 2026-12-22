@@ -66,7 +66,7 @@ test -s hello.png
 npm install -g deckops --include=optional
 deckops --version
 
-curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o sample.pptx
+curl -fL https://raw.githubusercontent.com/deckflow/docs/legacy/images/deckuse-sample.pptx -o sample.pptx
 deckops probe sample.pptx --targets slide_count --level metadata --json
 ```
 
@@ -88,7 +88,7 @@ DeckOps 会写入 `sample.md`，图片放在 `sample.assets/`。完整流程见 
 ```bash
 npm install -g @deckflow/deckuse
 deckuse --version
-curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o input.pptx
+curl -fL https://raw.githubusercontent.com/deckflow/docs/legacy/images/deckuse-sample.pptx -o input.pptx
 deckuse init input.pptx ./workspace --json
 printf '%s\n' '{"type":"replaceText","find":"Presentation Title Text","replace":"DeckUse Updated Title","selector":"kind=textbox","limit":1}' \
   | deckuse apply ./workspace --json

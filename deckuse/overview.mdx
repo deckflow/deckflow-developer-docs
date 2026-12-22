@@ -4,15 +4,19 @@ sidebarTitle: Overview
 description: "Maintain an existing PPTX programmatically without launching PowerPoint, then export another editable presentation."
 ---
 
-DeckUse lets applications, scripts, and coding agents maintain an existing PPTX without launching Microsoft PowerPoint or another desktop Office application. Find the slides or elements you want to update, change content and properties, add or remove supported objects, then export another PPTX that remains editable. All processing runs locally without uploading the presentation.
+DeckUse lets applications, scripts, and coding agents maintain an existing PPTX without launching Microsoft PowerPoint or another desktop Office application. Find the slides or elements you want to update, change content and properties, add or remove supported objects, then export another PPTX that remains editable. Edits run locally and do not upload the presentation.
 
 | Item | At a glance |
 | --- | --- |
-| Input | An existing `.pptx` file |
-| Result | An updated, editable `.pptx` file |
-| Execution | Local Node.js process; documents are not uploaded |
+| Input | An existing `.pptx` or `.docx` file. These pages cover the PPTX workflow. |
+| Result | An updated, editable file in the same format |
+| Execution | Local Node.js process; edits do not upload the document |
 | Interfaces | `deckuse` CLI and Node.js `runCommand()` API |
 | Authentication | None |
+
+<Warning>
+  `deckuse find`, an optional natural-language search, is not local. It needs a `TYPESAFE_API_KEY` and sends your query, element names, excerpts of visible text, and layout context to `api.typesafe.ai`. When the content must stay on your machine, use `deckuse search` or `deckuse list`.
+</Warning>
 
 ## Use DeckUse for
 

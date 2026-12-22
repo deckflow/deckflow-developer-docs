@@ -4,15 +4,19 @@ sidebarTitle: 概览
 description: "无需启动本地 PowerPoint，即可以程序方式维护现有 PPTX，并导出另一份可编辑演示文稿。"
 ---
 
-DeckUse 让应用、脚本和 Coding Agent 无需启动 Microsoft PowerPoint 或其他本地 Office 软件，即可维护现有 PPTX。先找到需要更新的幻灯片或元素，再修改内容和属性、增删支持的对象，最后导出一份仍可继续编辑的 PPTX。整个过程在本地完成，不会上传演示文稿。
+DeckUse 让应用、脚本和 Coding Agent 无需启动 Microsoft PowerPoint 或其他本地 Office 软件，即可维护现有 PPTX。先找到需要更新的幻灯片或元素，再修改内容和属性、增删支持的对象，最后导出一份仍可继续编辑的 PPTX。修改在本地完成，不会上传演示文稿。
 
 | 项目 | 快速了解 |
 | --- | --- |
-| 输入 | 一个现有 `.pptx` 文件 |
-| 结果 | 一份修改后仍可编辑的 `.pptx` 文件 |
-| 执行位置 | 本地 Node.js 进程；不会上传文档 |
+| 输入 | 一个现有 `.pptx` 或 `.docx` 文件，本组页面介绍 PPTX 流程 |
+| 结果 | 一份修改后仍可编辑的同格式文件 |
+| 执行位置 | 本地 Node.js 进程；修改时不会上传文档 |
 | 接入方式 | `deckuse` CLI 和 Node.js `runCommand()` API |
 | 认证 | 不需要 |
+
+<Warning>
+  可选的自然语言查找命令 `deckuse find` 不在本地执行。它需要 `TYPESAFE_API_KEY`，并会把查询、元素名称、可见文字摘录和布局信息发送到 `api.typesafe.ai`。内容必须留在本机时，请使用 `deckuse search` 或 `deckuse list`。
+</Warning>
 
 ## DeckUse 适合什么
 

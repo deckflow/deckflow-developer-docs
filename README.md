@@ -2,7 +2,7 @@
 
 `legacy` 分支维护旧版文档站，中英双语，用 Mintlify 构建。新版文档在 `main` 分支。两个分支的目录结构和 URL 各自独立，不要互相合并，需要两边都改的内容分别提交。
 
-内容来自 [kobebryantwt/deckhtml](https://github.com/kobebryantwt/deckhtml) 的 `docs/` 目录（分支 `codex/docs-product-architecture`，提交 `365637d`），提交历史和作者信息已保留。
+提交历史和作者信息来自旧版文档原来的仓库。
 
 ## 结构
 

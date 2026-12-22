@@ -29,7 +29,7 @@ Translation jobs reuse the same unified async task API. The difference is that t
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `from` | `String` | Yes | Source language code, such as `"zh"`. |
+| `from` | `String` | Yes | Source language code, such as `"zh-CN"`. |
 | `to` | `String` | Yes | Target language code, such as `"en"`. |
 | `notifyURL` | `String` | No | Webhook callback URL for task status changes. |
 
@@ -70,7 +70,7 @@ The official DeckFlow docs list these values for both `from` and `to`:
 
 ```json
 {
-  "from": "zh",
+  "from": "zh-CN",
   "to": "en",
   "notifyURL": "https://your.domain/callback"
 }

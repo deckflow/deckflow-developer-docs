@@ -38,7 +38,7 @@ description: "按照输入、操作、执行位置和最终产物比较 DeckFlow
 请在打开文件之前先确定这一点。
 
 - 读取页数或元数据用 DeckProbe。统计页数不需要提取正文。
-- 修改文档用 DeckUse，完成后导出副本并校验。
+- 修改文档用 DeckUse，完成后导出副本并校验。不要使用 `deckuse find`，它会把文字摘录发送给第三方服务，请改用 `deckuse search` 或 `deckuse list`。
 - 生成预览前先运行 `deckrender formats --engine local`，渲染时再次传入 `--engine local`。`auto` 引擎可能回退到云端。
 - 缺少格式支持或本地依赖时，应停下并说明原因，未经许可不要改用云端操作。
 

@@ -90,7 +90,7 @@ description: "使用 DeckFlow 为 Agent 构建文档探测、渲染、解析、�
   </section>
 </div>
 
-DeckProbe 与 DeckUse 在本地执行。DeckRender 提供明确的本地、云端和本地优先自动选择；Browser SDK 仅接入云端。DeckOps 只有 `probe` 在本地执行，`convert`、`extract` 和 `render` 会上传文件。HTML2Deck 同时支持本地浏览器转换和云端模式。
+DeckProbe 在本地执行。DeckUse 在本地修改文件，只有可选的 `find` 命令会访问第三方服务。DeckRender 提供明确的本地、云端和本地优先自动选择；Browser SDK 仅接入云端。DeckOps 只有 `probe` 在本地执行，`convert`、`extract` 和 `render` 会上传文件。HTML2Deck 同时支持本地浏览器转换和云端模式。
 
 ## 比较执行边界
 
@@ -99,7 +99,7 @@ DeckProbe 与 DeckUse 在本地执行。DeckRender 提供明确的本地、云�
 | 验证格式、数量、元数据、结构或风险信号 | [DeckProbe](/zh/deckprobe/overview) | CLI 和 JavaScript SDK | 不需要；文件留在本地 |
 | 生成页面图片、PDF、缩略图或视频 | [DeckRender](/zh/deckrender/overview) | CLI、Node.js SDK 和 Browser SDK | 本地无需认证；云端支持游客或认证 |
 | 把内容转换为 Markdown 或结构化 JSON | [DeckOps](/zh/deckops/overview) | CLI、Node.js SDK 和 Browser SDK | `probe` 无需认证；云端支持游客或认证 |
-| 检查现有 PPTX 并执行结构化修改 | [DeckUse](/zh/deckuse/overview) | CLI 和 Node.js SDK | 不需要；文件留在本地 |
+| 检查现有 PPTX 并执行结构化修改 | [DeckUse](/zh/deckuse/overview) | CLI 和 Node.js SDK | 不需要；修改在本地完成 |
 | 从 HTML 或 SVG 生成 PPTX 或 PNG | [HTML2Deck](/zh/html2deck/overview) | CLI 和 Node.js SDK | 本地不需要；云端支持游客或认证 |
 
 <Note>

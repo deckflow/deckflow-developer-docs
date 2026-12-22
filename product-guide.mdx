@@ -38,7 +38,7 @@ Start with the artifact your application must receive—facts, pixels, structure
 Decide this before you open the file.
 
 - For page counts or metadata, use DeckProbe. A count does not require extracting the text.
-- For edits, use DeckUse, then export a copy and validate it.
+- For edits, use DeckUse, then export a copy and validate it. Do not use `deckuse find`, which sends text excerpts to a third-party service. Use `deckuse search` or `deckuse list`.
 - For previews, check `deckrender formats --engine local`, and pass `--engine local` again when you render. The `auto` engine can fall back to the cloud.
 - If a format or a local dependency is missing, stop and report it. Do not switch to a cloud operation without permission.
 

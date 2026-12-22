@@ -58,7 +58,7 @@ description: "根据 Agent 需要完成的文档任务，选择对应的 DeckFlo
     在文档事实、视觉产物、结构化内容、修改后的 PPTX 和新生成的 Deck 中选择。
   </Step>
   <Step title="确认数据边界">
-    DeckProbe 与 DeckUse 在本地执行。DeckOps 只有 `probe` 在本地执行，`convert`、`extract` 和 `render` 会上传文件。DeckRender 显式选择 `local`、`cloud` 或本地优先的 `auto`，HTML2Deck 取决于所选模式。
+    DeckProbe 在本地执行。DeckUse 在本地修改文件，只有可选的 `find` 命令会访问第三方服务。DeckOps 只有 `probe` 在本地执行，`convert`、`extract` 和 `render` 会上传文件。DeckRender 显式选择 `local`、`cloud` 或本地优先的 `auto`，HTML2Deck 取决于所选模式。
   </Step>
   <Step title="先跑通一个产品">
     确认它的输入、结果、错误和认证方式，再向工作流中增加其他产品。

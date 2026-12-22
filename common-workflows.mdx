@@ -58,7 +58,7 @@ The products do not invoke one another automatically. The application or agent d
     Choose facts, visual artifacts, structured content, an updated PPTX, or a newly generated deck.
   </Step>
   <Step title="Confirm the data boundary">
-    DeckProbe and DeckUse run locally. DeckOps runs only `probe` locally and uploads the file for `convert`, `extract`, and `render`. DeckRender explicitly selects `local`, `cloud`, or local-first `auto`; HTML2Deck depends on its selected mode.
+    DeckProbe runs locally. DeckUse edits locally; only its optional `find` command contacts a third-party service. DeckOps runs only `probe` locally and uploads the file for `convert`, `extract`, and `render`. DeckRender explicitly selects `local`, `cloud`, or local-first `auto`; HTML2Deck depends on its selected mode.
   </Step>
   <Step title="Run one product end to end">
     Verify its input, result, errors, and authentication before adding another product to the workflow.

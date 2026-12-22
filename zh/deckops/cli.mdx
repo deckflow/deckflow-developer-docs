@@ -1,7 +1,7 @@
 ---
 title: DeckOps CLI
 sidebarTitle: CLI
-description: "安装 npm CLI，并自动化执行本地优先的解析、Markdown 转换、引擎选择和机器可读结果处理。"
+description: "仅适用于 DeckOps 3 及更早版本。安装 npm CLI，并自动化执行本地优先的解析、Markdown 转换、引擎选择和机器可读结果处理。"
 ---
 
 import DeckOpsV3 from '/snippets/zh/deckops-v3.mdx';
@@ -10,13 +10,14 @@ import DeckOpsV3 from '/snippets/zh/deckops-v3.mdx';
 
 ## 安装
 
+本页需要已经安装好的 `@deckflow/deckops`，该软件包已无法从 npm 公共 Registry 安装。
+
 ```bash
-npm install -g @deckflow/deckops
 deckops --version
 deckops --help
 ```
 
-DeckOps 需要 Node.js 22.18 或更高版本。只运行一次时，可用 `npx -y @deckflow/deckops@latest` 代替全局安装。
+DeckOps 需要 Node.js 22.18 或更高版本。
 
 ## 命令
 

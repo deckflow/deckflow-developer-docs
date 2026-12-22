@@ -29,7 +29,7 @@ description: "通过统一任务接口提交翻译类任务，并查看翻译场
 
 | 字段 | 类型 | 是否必填 | 说明 |
 |---|---|---|---|
-| `from` | `String` | 是 | 源语言代码，例如 `"zh"`。 |
+| `from` | `String` | 是 | 源语言代码，例如 `"zh-CN"`。 |
 | `to` | `String` | 是 | 目标语言代码，例如 `"en"`。 |
 | `notifyURL` | `String` | 否 | 任务状态变更通知的 Webhook 回调地址。 |
 
@@ -70,7 +70,7 @@ description: "通过统一任务接口提交翻译类任务，并查看翻译场
 
 ```json
 {
-  "from": "zh",
+  "from": "zh-CN",
   "to": "en",
   "notifyURL": "https://your.domain/callback"
 }

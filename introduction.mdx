@@ -90,7 +90,7 @@ description: "Build agent workflows that inspect, render, parse, transform, upda
   </section>
 </div>
 
-DeckProbe and DeckUse execute locally. DeckRender provides explicit local, cloud, and local-first automatic engine selection; its Browser SDK is cloud-only. DeckOps runs only `probe` locally and uploads the file for `convert`, `extract`, and `render`. HTML2Deck supports local browser-based conversion and a cloud mode.
+DeckProbe runs locally. DeckUse edits locally; only its optional `find` command contacts a third-party service. DeckRender provides explicit local, cloud, and local-first automatic engine selection; its Browser SDK is cloud-only. DeckOps runs only `probe` locally and uploads the file for `convert`, `extract`, and `render`. HTML2Deck supports local browser-based conversion and a cloud mode.
 
 ## Compare the execution boundary
 
@@ -99,7 +99,7 @@ DeckProbe and DeckUse execute locally. DeckRender provides explicit local, cloud
 | Verify format, counts, metadata, structure, or risk signals | [DeckProbe](/deckprobe/overview) | CLI and JavaScript SDK | Not required; processing stays local |
 | Produce page images, PDF, thumbnails, or video | [DeckRender](/deckrender/overview) | CLI, Node.js SDK, and Browser SDK | None locally; guest or authenticated cloud access |
 | Convert content to Markdown or structured JSON | [DeckOps](/deckops/overview) | CLI, Node.js SDK, and Browser SDK | Not required for `probe`; guest or authenticated cloud access |
-| Inspect and apply structured changes to an existing PPTX | [DeckUse](/deckuse/overview) | CLI and Node.js SDK | Not required; processing stays local |
+| Inspect and apply structured changes to an existing PPTX | [DeckUse](/deckuse/overview) | CLI and Node.js SDK | Not required; edits stay local |
 | Generate PPTX or PNG from HTML or SVG | [HTML2Deck](/html2deck/overview) | CLI and Node.js SDK | Not required locally; guest or authenticated cloud mode |
 
 <Note>
