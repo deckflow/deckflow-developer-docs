@@ -26,17 +26,14 @@ On any page, the **Copy page** menu copies the page as Markdown or opens it in a
       <Step title="Create a read-only API key">
         Create a key on the API keys page of your DeckFlow account and leave it read-only. See [API keys and scopes](/common/api-keys-and-scopes).
 
-        ```bash
-        export DECKFLOW_API_KEY="dbk_..."
-        export DECKFLOW_API_URL="{{apiBaseUrl}}"
-        ```
+        Set `DECKFLOW_API_KEY` to the key and `DECKFLOW_API_URL` to your [API address](/api#base-url) in a protected environment.
       </Step>
-      <Step title="Start your agent in the same shell">
+      <Step title="Start your agent in that environment">
         The agent reads the key from the environment. Do not paste the secret into the chat.
       </Step>
       <Step title="Ask a question">
         <Prompt description="Search DeckFlow documents from a coding agent" actions={["copy", "cursor"]}>
-        Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and the semantic search page it lists (add .md to a page URL for Markdown). Using DECKFLOW_API_URL and DECKFLOW_API_KEY from the environment, list my spaces, then search the first one for "Which market grew fastest last year?". For each hit, report the file name and its location.
+        Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and the semantic search page it lists (add .md to a page URL for Markdown). Using DECKFLOW_API_URL and DECKFLOW_API_KEY from the environment, list my spaces, ask which one to search, and search only that space for "Which market grew fastest last year?". For each hit, report the file name and its location.
         </Prompt>
       </Step>
     </Steps>
@@ -50,7 +47,7 @@ On any page, the **Copy page** menu copies the page as Markdown or opens it in a
     <Steps>
       <Step title="Install DeckOps and its skill">
         ```bash
-        npm install -g @deckflow/deckops
+        npm install -g deckops --include=optional
         deckops install --skills
         ```
 

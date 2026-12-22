@@ -22,7 +22,7 @@ const result = await client.call("search.query", {
 `Params` and `Result` give you the input and output type of any method, so your editor completes parameters and catches mistakes before you run the code.
 
 ```ts
-import { type Params, type Result } from "@deckflow/deckbase-sdk";
+import { type Params, type Result } from "@deckflow/sdk";
 
 const params: Params<"file.add"> = {
   spaceId: "space_id",

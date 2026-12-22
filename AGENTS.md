@@ -18,7 +18,7 @@
 
 ## Terminology
 
-- There are two products. **DeckFlow** is the document platform. **DeckOps** is the document processing tools product. Write the platform's name as DeckFlow everywhere in prose. Other spellings appear only inside real identifiers, such as the package `@deckflow/deckbase-sdk` and the key prefix `dbk_`.
+- There are two products. **DeckFlow** is the document platform. **DeckOps** is the document processing tools product. Write the platform's name as DeckFlow everywhere in prose. Other spellings appear only inside real identifiers, such as the key prefix `dbk_`. The published packages are `@deckflow/sdk` and `deckflow` for DeckFlow, and `@deckops/sdk` and `deckops` for DeckOps.
 - Use "library" for the place where documents live, "space" for the tenant container, "folder", "file", and "revision" (not "version" when you mean the resource). These are the API's terms. The pages `deckflow/core/workspaces` and `deckflow/core/documents` introduce "workspace" and "document" once and then use "space" and "file".
 - Use "exact search" for `search.find`, "semantic search" for `search.query`, and "answers" for `search.answer`.
 - Use "share page" and "album" (lowercase in prose).
@@ -37,7 +37,7 @@
 - Icons come from Lucide (`icons.library` in `docs.json`)
 - Each of the eight tabs starts with a landing page at its root path (`/deckflow`, `/deckops`, `/api`, `/sdk`, `/agent`, `/cli`, `/mcp-guide`, `/skills`)
 - Show HTTP examples as cURL first and the TypeScript SDK second, inside `<CodeGroup>`
-- Never hard-code the API or docs address. Use `{{apiBaseUrl}}`, `{{docsUrl}}`, and `{{appUrl}}`, defined under `variables` in `docs.json`
+- Never hard-code the API or docs address. Use `{{apiBaseUrl}}`, `{{docsUrl}}`, `{{mcpUrl}}`, and `{{appUrl}}`, defined under `variables` in `docs.json`
 
 ## Stub pages
 

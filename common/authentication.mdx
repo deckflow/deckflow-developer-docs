@@ -3,7 +3,7 @@ title: "Authentication"
 description: "Authenticate API calls with an API key sent as a bearer token."
 ---
 
-Send your API key as a bearer token on every request:
+Set `DECKFLOW_API_URL` to your [API address](/api#base-url) and keep the key in `DECKFLOW_API_KEY`. Send the key as a bearer token on every request:
 
 ```bash
 curl "{{apiBaseUrl}}/my/spaces" \

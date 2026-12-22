@@ -29,9 +29,10 @@
     "eyebrows": "section"
   },
   "variables": {
-    "apiBaseUrl": "https://api.example.com",
+    "apiBaseUrl": "$DECKFLOW_API_URL",
     "appUrl": "https://app.deckflow.com",
-    "docsUrl": "https://developers.deckflow.com"
+    "docsUrl": "https://developers.deckflow.com",
+    "mcpUrl": "https://mcp.deckflow.com"
   },
   "navigation": {
     "tabs": [
@@ -407,7 +408,7 @@
     ]
   },
   "markdown": {
-    "instructions": "DeckFlow is a document platform with page-level search. DeckOps is a separate product that probes, renders, extracts, and converts files. When a task only needs to search or read documents, use a read-only API key. Use plain HTTP in examples unless the reader asks for the TypeScript SDK. Pages marked as stubs are outlines: do not infer request or response fields that a page does not show."
+    "instructions": "DeckFlow is a document platform with page-level search. DeckOps is a separate product that probes, renders, extracts, and converts files. When a task only needs to search or read documents, use a read-only API key and read the API address from DECKFLOW_API_URL. Use plain HTTP in examples unless the reader asks for the TypeScript SDK (@deckflow/sdk). Of the DeckOps operations, only probe runs locally: render, extract, and convert upload the file. When a file must stay on the machine, do not fall back to a cloud operation. Pages marked as stubs are outlines: do not infer request or response fields that a page does not show."
   },
   "errors": {
     "404": {

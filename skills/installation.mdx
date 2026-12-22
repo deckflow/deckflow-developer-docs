@@ -1,7 +1,7 @@
 ---
 title: "Install skills"
 sidebarTitle: "Installation"
-description: "Install the DeckOps skill into your coding agent."
+description: "Install the DeckOps skill, or a skill from another DeckFlow repository, into your coding agent."
 ---
 
 ## DeckOps skill
@@ -25,6 +25,15 @@ This installs the skill into the agent directories it finds in the current proje
 
 If you edited a skill file after installation, an upgrade stops and changes nothing. Pass `--force` to replace your edits.
 
-## DeckUse skill
+## Skills from the other repositories
 
-Follow the [DeckUse installation guide](https://github.com/deckflow/deckuse#installation).
+The other skills are in the repository of their product. List what a repository offers before you install:
+
+```bash
+npx skills add deckflow/deckflow --list
+npx skills add deckflow/deckuse --list
+npx skills add deckflow/deckprobe --list
+npx skills add deckflow/deckrender --list
+```
+
+Run the same command without `--list` in the project where you use your agent, and choose the agent and scope when prompted. Then start a new agent session. Each skill needs its own tool. For DeckUse, follow the [DeckUse installation guide](https://github.com/deckflow/deckuse#installation).

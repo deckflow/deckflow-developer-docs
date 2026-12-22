@@ -9,7 +9,7 @@ DeckFlow is a document platform. It stores your team's files, reads every page, 
 In this quickstart you authenticate with an API key, find the space that holds your files, and run a semantic search against it. You need a DeckFlow account with at least one uploaded file. Semantic search starts at the Pro plan. On Free and Basic, follow the same steps with [exact search](/deckflow/core/search/find).
 
 <Note>
-  The base URL in these examples is `{{apiBaseUrl}}`. Replace it with your DeckFlow API address.
+  The examples read the API address from `DECKFLOW_API_URL`. Ask your workspace administrator for the HTTPS address, including its path prefix, and check it before you send a key.
 </Note>
 
 ## Start with your agent
@@ -17,7 +17,7 @@ In this quickstart you authenticate with an API key, find the space that holds y
 Paste this prompt into Claude Code, Codex, or Cursor to have your agent run the same steps.
 
 <Prompt description="Run the DeckFlow quickstart with a coding agent" actions={["copy", "cursor"]}>
-Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and authentication pages it lists (add .md to a page URL for Markdown). Using DECKFLOW_API_URL and DECKFLOW_API_KEY from the environment, list my spaces and run one semantic search in the space I choose. If either variable is missing, stop and ask me to set it. Do not ask me to paste the key. Report the file name and location of each hit.
+Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and authentication pages it lists (add .md to a page URL for Markdown). Using DECKFLOW_API_URL and DECKFLOW_API_KEY from the environment, list my spaces and run one semantic search in the space I choose. If either variable is missing, stop and ask me to set it. Do not ask me to paste the key, and never print it. Report the file name and location of each hit.
 </Prompt>
 
 ## Your first search
@@ -26,11 +26,11 @@ Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and authentication pages
   <Step title="Create an API key">
     Sign in to DeckFlow and create a key on the API keys page of your account. Keys are read-only by default, which is enough to search and read.
 
-    Copy the secret when it appears. DeckFlow shows it once and stores only a digest.
+    Copy the secret when it appears. DeckFlow shows it once and stores only a digest. Set `DECKFLOW_API_KEY` and `DECKFLOW_API_URL` in a protected environment, then check both without printing them:
 
     ```bash
-    export DECKFLOW_API_KEY="dbk_..."
-    export DECKFLOW_API_URL="{{apiBaseUrl}}"
+    : "${DECKFLOW_API_URL:?Set the DeckFlow API address}"
+    : "${DECKFLOW_API_KEY:?Set a read-only API key}"
     ```
 
     See [API keys and scopes](/common/api-keys-and-scopes) for scopes, expiry, and revocation.
@@ -46,7 +46,7 @@ Read {{docsUrl}}/llms.txt, then the DeckFlow quickstart and authentication pages
     ```
 
     ```ts TypeScript
-    import { createClient } from "@deckflow/deckbase-sdk";
+    import { createClient } from "@deckflow/sdk";
 
     const client = createClient(
       process.env.DECKFLOW_API_URL!,

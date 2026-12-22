@@ -1,0 +1,95 @@
+---
+title: "Convert Office files to HTML"
+sidebarTitle: "Office to HTML"
+description: "Install @deckflow/deck2html from npm, convert PPTX or DOCX locally and troubleshoot rendering in DeckUse and DeckRender."
+---
+
+Use [`@deckflow/deck2html`](https://www.npmjs.com/package/@deckflow/deck2html) for a folder of HTML files that you can display in a browser. The converter is proprietary. Its npm package includes the license and selects the runtime for your system.
+
+## Get help
+
+Report an issue in the product where you saw it.
+
+- For slide images, video, PDF output or a direct converter invocation, use [DeckRender Issues](https://github.com/deckflow/deckrender/issues/new?template=deck2html.yml).
+- For editing previews, screenshots or document export inside DeckUse, use [DeckUse Issues](https://github.com/deckflow/deckuse/issues/new?template=deck2html.yml).
+
+Include the product and converter versions, operating system, CPU, file type and a reproducible command with private details removed. Never post a license, key, signed URL, private path or customer document.
+
+## Quick start
+
+Use Node.js with npm on a [supported platform](#platform-packages). The examples pin version `0.8.0` and run without a license file or cloud account. The first invocation downloads the CLI and its matching native runtime from npm.
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 --version
+npx --yes @deckflow/deck2html@0.8.0 --help
+```
+
+Expect `0.8.0` and a usage summary. Choose a command for your input file and use a fresh, writable output directory.
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 slides.pptx -o ./slides-html --mode free
+npx --yes @deckflow/deck2html@0.8.0 report.docx -o ./report-html --mode free
+```
+
+A successful conversion exits with code 0 and writes a nonempty `index.html`. Keep the whole output folder together. For PPTX, `slides-html/index.html` loads the slide player and individual slide files. For DOCX, `report-html/index.html` displays a scrolling document. Check conversion warnings for missing fonts or unsupported elements.
+
+Local conversion runs on the machine. A remote `--font-service` URL can make network requests, and opening generated HTML can load third-party scripts or stylesheets. For offline work, use locally installed dependencies and fonts, and review external references before displaying the result.
+
+## Choose a mode
+
+| Mode | Where conversion runs | Requirements and behavior |
+| --- | --- | --- |
+| `auto` (default) | Local | Uses a valid local license if found, otherwise runs in Free mode. No cloud fallback. |
+| `free` | Local | Applies Free feature limits even when a license is installed. |
+| `license` | Local | Requires a valid DeckFlow-issued `.lic` file. Fails if missing or invalid. The alias `licensed` also works. |
+| `cloud` | DeckFlow Cloud | Available through the npm CLI. Uploads the document for remote conversion. Cloud terms and quotas apply. |
+
+### Local licensing
+
+Free use is subject to the limited license shipped with the installed package. For licensed local conversion, provide a license path with `--license` or `DECK2HTML_LICENSE`. The CLI also checks `~/.deckflow/deck2html.lic` and `~/.deckflow/deckuse.lic`.
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 --check-license --license ./deck2html.lic --format json
+npx --yes @deckflow/deck2html@0.8.0 slides.pptx -o ./licensed-html --mode license --license ./deck2html.lic
+```
+
+The license check returns JSON and exits with 0 for a valid license or 1 for a missing or invalid one. The `fingerprint` subcommand prints the machine identifier for a machine-bound license. Keep license files, machine identifiers and credentials out of issue reports.
+
+### Cloud access
+
+Only select `--mode cloud` after confirming permission to upload the document and use any applicable quota or credits. The npm CLI supports guest access, `auth login` and `DECK2HTML_API_KEY`. The credentials directory defaults to `~/.deckflow` and can be set with `DECK2HTML_CONFIG_DIR`. The native executable returned by `getBinaryPath()` supports local conversion only.
+
+## Install in a project
+
+Install the parent package with optional dependencies enabled. npm selects the matching runtime for the current OS and CPU.
+
+```sh
+npm install --save-exact --include=optional @deckflow/deck2html@0.8.0
+npx --offline --yes @deckflow/deck2html@0.8.0 --version
+```
+
+To call the local converter from Node.js, save this CommonJS example as `convert.cjs` and run `node convert.cjs` alongside `slides.pptx`.
+
+```js
+const { execFileSync } = require('node:child_process');
+const { getBinaryPath } = require('@deckflow/deck2html');
+
+execFileSync(getBinaryPath(), ['slides.pptx', '-o', './node-html', '--mode', 'free'], {
+  stdio: 'inherit',
+});
+```
+
+Expect `node-html/index.html`. A failed conversion raises an error in the caller.
+
+## Platform packages
+
+Start with [`@deckflow/deck2html`](https://www.npmjs.com/package/@deckflow/deck2html) on all four platforms. Its optional dependencies supply the executable for each target. The links below help diagnose an installation or check a lockfile.
+
+| Platform | Node.js OS / CPU | Runtime selected by the parent package |
+| --- | --- | --- |
+| macOS on Apple silicon | `darwin` / `arm64` | [`@deckflow/deck2html-darwin-arm64`](https://www.npmjs.com/package/@deckflow/deck2html-darwin-arm64) |
+| macOS on Intel | `darwin` / `x64` | [`@deckflow/deck2html-darwin-x64`](https://www.npmjs.com/package/@deckflow/deck2html-darwin-x64) |
+| Linux x64 | `linux` / `x64` | [`@deckflow/deck2html-linux-x64`](https://www.npmjs.com/package/@deckflow/deck2html-linux-x64) |
+| Windows x64 | `win32` / `x64` | [`@deckflow/deck2html-win32-x64`](https://www.npmjs.com/package/@deckflow/deck2html-win32-x64) |
+
+If the native runtime is missing, run `node -p "process.platform + ' ' + process.arch"` and compare the result with the table. Reinstall the parent package on the target machine using `--include=optional`. If the platform is unsupported, stop and report the limitation. Never switch to cloud conversion automatically.

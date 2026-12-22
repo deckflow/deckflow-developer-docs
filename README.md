@@ -58,7 +58,7 @@ DeckFlow 的开发者文档站。Mintlify 托管和构建，从仓库根目录�
 
 ## 全站变量
 
-API 地址、文档域名和应用地址定义在 `docs.json` 的 `variables` 里，页面里写 `{{apiBaseUrl}}`、`{{docsUrl}}`、`{{appUrl}}`。改一处，全站示例跟着变。
+API 地址、文档域名、MCP 域名和应用地址定义在 `docs.json` 的 `variables` 里，页面里写 `{{apiBaseUrl}}`、`{{docsUrl}}`、`{{mcpUrl}}`、`{{appUrl}}`。`apiBaseUrl` 的值是环境变量 `$DECKFLOW_API_URL`，所以只能用在 shell 示例里。改一处，全站示例跟着变。
 
 ## 页面状态
 
@@ -75,10 +75,12 @@ grep -rn "TODO" --include="*.mdx" .
 在仓库根目录执行（已在 Node.js 24 下验证）：
 
 ```sh
-npx mint dev            # http://localhost:3000
-npx mint validate       # 构建检查，提交前必跑
-npx mint broken-links   # 站内链接检查
+npx --yes mint@4.3.204 dev        # http://localhost:3000
+npx --yes mint@4.3.204 validate   # 构建检查，提交前必跑
+npx --yes mint@4.3.204 broken-links --check-anchors --check-redirects --check-snippets
 ```
+
+PR 会自动跑后两项检查，见 `.github/workflows/docs.yml`。检查只做校验，不发布站点。贡献流程见 `CONTRIBUTING.md`。
 
 ## 约定
 

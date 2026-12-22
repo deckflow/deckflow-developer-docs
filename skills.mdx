@@ -4,13 +4,15 @@ sidebarTitle: "Overview"
 description: "Agent skills for document tasks, organized by what the agent needs to do."
 ---
 
-A skill is a set of instructions that teaches a coding agent how to do a task: which tool to use, in what order, and how to check the result. Skills here are organized by task.
+A skill is a set of instructions that teaches a coding agent how to do a task: which tool to use, in what order, and how to check the result. Skills here are organized by task. A skill does not include the tool it uses. Install the [CLI](/cli) separately and check it first.
 
 | Task | Skill | Where it comes from |
 | --- | --- | --- |
-| Inspect, render, extract, or convert a document | DeckOps skill | Ships with the [DeckOps CLI](/cli/deckops/installation) |
-| Create or edit a presentation or Word document on disk | DeckUse skill | [DeckUse](https://github.com/deckflow/deckuse), an open-source project |
-| Search or organize the files in your DeckFlow library | No skill | Use the [HTTP API](/api). See the [agent quickstart](/agent). |
+| Inspect, render, extract, or convert a document | [DeckOps skill](https://github.com/deckflow/deckops/blob/main/skills/deckops/SKILL.md) | Ships with the [DeckOps CLI](/cli/deckops/installation) |
+| Create or edit a presentation or Word document on disk | [DeckUse skill](https://github.com/deckflow/deckuse/blob/main/skills/deckuse/SKILL.md) | [DeckUse](https://github.com/deckflow/deckuse), an open-source project |
+| Find a file in your DeckFlow library | [Find a file](https://github.com/deckflow/deckflow/blob/main/skills/deckflow-find-file/SKILL.md) | The [DeckFlow repository](https://github.com/deckflow/deckflow/tree/main/skills). It uses the [DeckFlow CLI](/cli#deckflow-cli). |
+| Check a document's metadata or page count on your machine | [DeckProbe skill](https://github.com/deckflow/deckprobe/blob/main/skills/deckprobe/SKILL.md) | [DeckProbe](https://github.com/deckflow/deckprobe), an open-source project |
+| Preview pages on your machine | [Preview pages](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) | [DeckRender](https://github.com/deckflow/deckrender), an open-source project |
 
 ## Processing
 

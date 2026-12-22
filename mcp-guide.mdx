@@ -4,12 +4,13 @@ sidebarTitle: "Overview"
 description: "Which MCP servers exist for DeckFlow and DeckOps, and what each one can reach."
 ---
 
-Two kinds of MCP server are relevant here, and they do different jobs.
+These MCP servers do different jobs. Check the tool list in your client before you rely on one.
 
 | Server | What it reaches | Status |
 | --- | --- | --- |
-| Documentation MCP | These docs: search pages and read them | Available |
-| DeckFlow MCP | The files in your DeckFlow library | Not available |
+| [Documentation MCP](#documentation-mcp) | These docs: search pages and read them | Available |
+| [Hosted document tools](#hosted-document-tools) | The files and URLs you send to a tool | Available |
+| DeckFlow library MCP | The files in your DeckFlow library | Not available |
 | DeckOps MCP | DeckOps document processing | Not available |
 
 ## Documentation MCP
@@ -22,9 +23,33 @@ claude mcp add --transport http deckflow-docs {{docsUrl}}/mcp
 
 Setup for other clients is in [AI-ready documentation](/agent/ai-ready-documentation#documentation-mcp-server).
 
-## Working with your documents
+## Hosted document tools
 
-There is no MCP server for DeckFlow or DeckOps operations. To let an agent work with your documents, use one of these:
+DeckFlow hosts three MCP servers over HTTP. Add only the one you need. No npm package is required.
+
+| Task | Server URL | Example tools |
+| --- | --- | --- |
+| Turn HTML into slides or images | `{{mcpUrl}}/v1/html2pptx` | `html_to_pptx`, `html_to_image` |
+| Split, merge, or inspect presentations | `{{mcpUrl}}/v1/pptx` | `split_pptx`, `inspect_pptx` |
+| Convert, compress, or recognize text | `{{mcpUrl}}/v1/tools` | `convert_file`, `ocr_image` |
+
+<Warning>
+  These tools process files in the cloud and may use credits. Confirm that you may upload a file before you share it or its URL.
+</Warning>
+
+For example, add the presentation server to Claude Code:
+
+```bash
+claude mcp add --transport http deckflow-pptx {{mcpUrl}}/v1/pptx
+```
+
+Open `/mcp` in Claude Code and complete the authorization. Then check that the tool list contains `inspect_pptx`. For the other servers, see [Remote MCP](https://github.com/deckflow/deckflow#remote-mcp).
+
+To inspect files without uploading them, DeckProbe has its own [local MCP server](https://github.com/deckflow/deckprobe/tree/main/packages/mcp#install). Limit the directories it can read before you connect it.
+
+## Working with your library
+
+No MCP server reaches your DeckFlow library or runs DeckOps operations. Use one of these:
 
 <Columns cols={2}>
   <Card title="HTTP API" icon="braces" href="/api">

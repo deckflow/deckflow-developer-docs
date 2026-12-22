@@ -14,18 +14,22 @@ DeckOps is a set of document processing tools: probe, render, extract, and conve
 | [Convert](/deckops/office/convert) | Converts a document to Markdown | In the cloud |
 
 <Note>
-  Render, extract, and convert upload the source file to the DeckOps cloud. Probe never uploads anything.
+  Render, extract, and convert upload the source file to the DeckOps cloud and may use credits. So does `deckops report.pdf`, which is short for convert. Probe never uploads anything.
 </Note>
 
 ## Your first run
 
 <Steps>
   <Step title="Install the CLI">
-    DeckOps needs Node.js 22.18 or later.
+    DeckOps needs Node.js 22.18 or later. Keep optional dependencies enabled, because probe uses one.
 
     ```bash
-    npm install -g @deckflow/deckops
+    npm install -g deckops --include=optional
+    deckops --version
+    deckops formats --json
     ```
+
+    The `runs` field of each entry says whether an operation is `local` or `cloud`.
   </Step>
   <Step title="Probe a document">
     Probe reads the file on your machine. It needs no account and sends no request.
@@ -34,7 +38,7 @@ DeckOps is a set of document processing tools: probe, render, extract, and conve
     deckops probe report.pdf --targets page_count --level metadata --json
     ```
 
-    Read the page count in the JSON output.
+    Check that `results["pdf.page_count"].status` is `resolved`, then read `results["pdf.page_count"].value`. A missing value does not mean zero pages. If version 5.0.0 reports `unsupported`, upgrade to 5.0.1 or later.
   </Step>
   <Step title="Log in">
     Cloud capabilities need an identity. Log in once:
