@@ -4,12 +4,12 @@ sidebarTitle: Browser SDK
 description: "Install the DeckProbe npm package and probe local browser files through WebAssembly on the main thread or in a Worker."
 ---
 
-The `@deckflow/deckprobe` package runs the same target-driven Rust engine in WebAssembly. It accepts `File`, `Blob`, `ArrayBuffer`, and `Uint8Array`; document bytes remain in the browser.
+The `deckprobe` package runs the same target-driven Rust engine in WebAssembly. It accepts `File`, `Blob`, `ArrayBuffer`, and `Uint8Array`; document bytes remain in the browser.
 
 ## Install
 
 ```bash
-npm install @deckflow/deckprobe
+npm install deckprobe
 ```
 
 The package includes the JavaScript entry points, TypeScript definitions, and WebAssembly runtime used below.
@@ -19,7 +19,7 @@ The package includes the JavaScript entry points, TypeScript definitions, and We
 `probe()` initializes WebAssembly lazily. Call `initDeckProbe()` during startup or idle time to prepare the first interaction:
 
 ```ts
-import { initDeckProbe, probe } from "@deckflow/deckprobe";
+import { initDeckProbe, probe } from "deckprobe";
 
 await initDeckProbe();
 
@@ -49,7 +49,7 @@ const report = await probe(bytes, {
 Use the Worker entry for user-provided files, large inputs, or deep probes that should not occupy the UI thread:
 
 ```ts
-import { createDeckProbeWorker } from "@deckflow/deckprobe/worker";
+import { createDeckProbeWorker } from "deckprobe/worker";
 
 const worker = createDeckProbeWorker();
 try {
@@ -69,7 +69,7 @@ Reuse one Worker for a batch, then terminate it when the owning screen or job en
 The main SDK entry exports `formats()`, `targets(format)`, `schema()`, and `version()`:
 
 ```ts
-import { formats, schema, targets, version } from "@deckflow/deckprobe";
+import { formats, schema, targets, version } from "deckprobe";
 
 const engineVersion = await version();
 const supportedFormats = await formats();
@@ -89,7 +89,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   optimizeDeps: {
-    exclude: ['@deckflow/deckprobe'],
+    exclude: ['deckprobe'],
   },
 });
 ```

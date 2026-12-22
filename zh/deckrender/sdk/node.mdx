@@ -7,13 +7,13 @@ description: "在 Node.js 中明确选择本地、云端或自动引擎并渲染
 包根入口提供 Node.js API，需要 Node.js 18 或更高版本。正常安装会包含本地渲染可选依赖；只使用云端的服务可以添加 `--omit=optional`。
 
 ```bash
-npm install @deckflow/deckrender
+npm install @deckrender/sdk
 ```
 
 ## 在本地渲染
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: './deck.pptx',
@@ -26,7 +26,7 @@ const result = await render({
 });
 
 console.log(result.engine); // local
-console.log(result.route);  // local.office2html, local.capture
+console.log(result.route);  // local.deck2html, local.capture
 ```
 
 本地 PPTX 和 PDF 路线不会读取凭证、访问 DeckFlow 或上传文档字节。执行机器需要满足[本地与云端引擎](/zh/deckrender/engines)列出的依赖。显式 `local` 执行不会转为云端。
@@ -34,7 +34,7 @@ console.log(result.route);  // local.office2html, local.capture
 ## 通过 DeckFlow 云端渲染
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: './deck.pptx',
@@ -52,7 +52,7 @@ const result = await render({
 ## 复用 Renderer
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender';
+import { createRenderer } from '@deckrender/sdk';
 
 const renderer = createRenderer({
   apiKey: process.env.DECKFLOW_API_KEY,
@@ -91,7 +91,7 @@ SDK 不会自动应用 CLI Profile 或已保存的 CLI 渲染默认值。请显�
 应用展示某条路线前，可以使用引擎对应的发现函数：
 
 ```ts
-import { findLocalRoute, findRoute, localSupportedTargets, supportedTargets } from '@deckflow/deckrender';
+import { findLocalRoute, findRoute, localSupportedTargets, supportedTargets } from '@deckrender/sdk';
 
 console.log(localSupportedTargets('pptx')); // ['image', 'pdf']
 console.log(supportedTargets('docx'));      // 云端：['image', 'pdf']
@@ -117,7 +117,7 @@ console.log(findRoute('docx', 'image')?.tasks);
 ## 处理类型化错误
 
 ```ts
-import { DeckRenderError, render } from '@deckflow/deckrender';
+import { DeckRenderError, render } from '@deckrender/sdk';
 
 try {
   await render({ input: './deck.pptx', engine: 'local', format: 'image' });

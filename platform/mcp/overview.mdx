@@ -18,6 +18,12 @@ DeckFlow MCP currently provides three hosted MCP servers. You can register only 
 | `https://mcp.deckflow.com/v1/pptx` | PPTX file utilities | `split_pptx`, `merge_pptx`, `embed_pptx_fonts`, `inspect_pptx` |
 | `https://mcp.deckflow.com/v1/tools` | General file tools | `convert_file`, `ocr_image`, `transform_image`, `compress_file` |
 
+<Warning>
+  These servers process files in the cloud and may use credits. Confirm that you may upload a file before you share it or its URL.
+</Warning>
+
+These servers do not run DeckOps. For DeckOps, use its [CLI or SDK](/deckops/overview). To inspect files without uploading them, use the [local DeckProbe MCP Server](/deckprobe/agent-integrations/mcp-server).
+
 ## Add DeckFlow to Your Agent
 
 <Steps>
@@ -34,7 +40,7 @@ DeckFlow MCP currently provides three hosted MCP servers. You can register only 
     Some clients open a browser-based authorization flow after the server is added. Others let you store the connection and then complete auth from the MCP manager.
   </Step>
   <Step title="Verify the servers and start using tools">
-    After setup, confirm the DeckFlow servers are connected, then try a small task such as converting HTML to PPTX or splitting a PPTX file.
+    After setup, check the tool list for the tool you need, such as `inspect_pptx`. This needs no document. Then try a small task such as converting HTML to PPTX or splitting a PPTX file.
   </Step>
 </Steps>
 
@@ -58,9 +64,9 @@ If your client supports custom MCP servers, these hosted endpoints usually work 
 
 Once connected, your agent can use DeckFlow for:
 
-- [Turn HTML into editable PPTX or preview images](/platform/mcp/tools#html-to-pptx-pipeline): use the `html2pptx` server for HTML rendering and publishing workflows.
-- [Process PPTX files after generation](/platform/mcp/tools#pptx-file-utilities): split, merge, inspect, and embed fonts through the `pptx` server.
-- [Run general file utilities](/platform/mcp/tools#general-file-tools): convert files, run OCR, resize images, and compress outputs through the `tools` server.
+- [Turn HTML into editable PPTX or preview images](/platform/mcp/tools#deckflow-html2pptx): use the `html2pptx` server for HTML rendering and publishing workflows.
+- [Process PPTX files after generation](/platform/mcp/tools#deckflow-pptx): split, merge, inspect, and embed fonts through the `pptx` server.
+- [Run general file utilities](/platform/mcp/tools#deckflow-tools): convert files, run OCR, resize images, and compress outputs through the `tools` server.
 
 ## Authentication and Transport
 

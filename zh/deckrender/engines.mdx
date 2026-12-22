@@ -49,47 +49,47 @@ deckrender formats --engine auto --json
 
 ## 本地运行依赖
 
-默认 npm 安装会把 JavaScript 库和当前平台对应的 `office2html` 包作为可选依赖一并安装：
+默认 npm 安装会把 JavaScript 库和`@deckflow/deck2html` 包作为可选依赖一并安装：
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 ```
 
 执行机器还需要安装 Chrome、Chromium 或 Edge。`playwright-core` 负责控制已有浏览器，不会自动下载浏览器本体。
 
 | 本地任务 | 浏览器 | 其他依赖 |
 | --- | --- | --- |
-| PPTX→图片 | Chrome/Chromium/Edge | `playwright-core`、当前平台的 `office2html` 包 |
-| PPTX→PDF | Chrome/Chromium/Edge | `playwright-core`、当前平台的 `office2html` 包、`pdf-lib` |
+| PPTX→图片 | Chrome/Chromium/Edge | `playwright-core`、`@deckflow/deck2html` 包 |
+| PPTX→PDF | Chrome/Chromium/Edge | `playwright-core`、`@deckflow/deck2html` 包、`pdf-lib` |
 | PDF→图片 | Chrome/Chromium/Edge | `playwright-core`、`pdfjs-dist` |
 | PDF→PDF | 不需要 | 不需要；原文件直接透传 |
 | HTML/URL→图片 | Chrome/Chromium/Edge | `playwright-core` |
 
 DeckRender 会依次查找 `--executable-path`、`DECKRENDER_CHROMIUM_EXECUTABLE_PATH`、已有 Playwright 浏览器缓存、系统常见浏览器安装位置和 `PATH`。
 
-`office2html` 平台包覆盖 macOS arm64/x64、Linux x64 和 Windows x64，也可以显式指定可执行文件：
+`@deckflow/deck2html`覆盖 macOS arm64/x64、Linux x64 和 Windows x64，也可以显式指定可执行文件：
 
 ```bash
-deckrender config set office2html-path /opt/deckflow/office2html
+deckrender config set deck2html-path /opt/deckflow/deck2html
 ```
 
 如果安装时省略了可选依赖，在使用本地路线前重新启用：
 
 ```bash
-npm install -g --include=optional @deckflow/deckrender
+npm install -g --include=optional deckrender
 ```
 
 如果只使用云端 CLI 或前端 Browser SDK，可以选择轻量安装：
 
 ```bash
-npm install -g --omit=optional @deckflow/deckrender
+npm install -g --omit=optional deckrender
 ```
 
 ## 数据与保真边界
 
 - 本地 PPTX 和 PDF 路线不会读取云端凭证、访问 DeckFlow 或上传文档字节。
 - 本地 HTML 不访问 DeckFlow API，但页面可能按自身定义加载远程资源。
-- 本地 PPTX 渲染会阻止 `office2html` 产生的 CDN 请求，并使用系统已安装字体；缺失字体、图标和复杂 Office 效果可能与云端结果不同。
+- 本地 PPTX 渲染会阻止 `deck2html` 产生的 CDN 请求，并使用系统已安装字体；缺失字体、图标和复杂 Office 效果可能与云端结果不同。
 - 云端路线会上传源文件和中间产物。例如 DOCX→图片会下载中间 PDF，再上传给下一项任务。
 - PDF→PDF 是文件透传，不是重新渲染。
 

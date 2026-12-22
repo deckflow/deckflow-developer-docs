@@ -54,7 +54,7 @@ deckrender formats --engine auto --json
 
 <AccordionGroup>
   <Accordion title="本地 PPTX 渲染">
-    DeckRender 使用 `office2html` 把 PPTX 转为 HTML，再由 Chromium 捕获幻灯片；请求 PDF 时会逐页打印并合并。转换器产生的外部 CDN 请求会被阻止，系统字体、图标和复杂 Office 效果可能与托管云端结果不同。
+    DeckRender 使用 `deck2html` 把 PPTX 转为 HTML，再由 Chromium 捕获幻灯片；请求 PDF 时会逐页打印并合并。转换器产生的外部 CDN 请求会被阻止，系统字体、图标和复杂 Office 效果可能与托管云端结果不同。
   </Accordion>
   <Accordion title="本地 PDF 渲染">
     PDF 图片通过 Chromium 中的 PDF.js 栅格化。PDF→PDF 直接复制原文件，不重新渲染，也不上传。

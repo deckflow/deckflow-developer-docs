@@ -1,72 +1,50 @@
 ---
 title: Quickstart
 sidebarTitle: Quickstart
-description: "Install DeckOps from npm, parse a document locally, and generate Markdown from the resulting artifact."
+description: "Install the DeckOps CLI, count the slides of a presentation locally, and convert it to Markdown in the cloud."
 ---
 
-This quickstart uses the CLI because it exposes the complete local workflow with no account or API key. DeckOps requires Node.js 22.18 or newer.
+You need Node.js 22.18 or later. The first three steps run on your machine without an account.
 
 <Steps>
   <Step title="Install and verify the CLI">
     ```bash
-    npm install -g @deckflow/deckops
+    npm install -g deckops --include=optional
     deckops --version
-    deckops --help
+    deckops formats --json
     ```
 
-    If global installation is not appropriate, replace `deckops` with `npx -y @deckflow/deckops@latest` in the following commands.
+    Keep optional dependencies enabled, because `probe` uses one. If you have the old `@deckflow/deckops` package, uninstall it first: both provide the `deckops` command.
   </Step>
   <Step title="Download the sample document">
     ```bash
     curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o sample.pptx
-    ```
-
-    The sample contains editable presentation text and is served with this documentation. You can replace it with your own PDF, PPTX, or DOCX after completing the workflow once.
-
-    ```bash
     test -s sample.pptx
     ```
 
-    Verify the download. On PowerShell, use the second form:
+    On PowerShell, check the download with:
 
     ```powershell
     if (!(Test-Path sample.pptx) -or (Get-Item sample.pptx).Length -eq 0) { exit 1 }
     ```
   </Step>
-  <Step title="Parse the source into an artifact">
+  <Step title="Probe it locally">
     ```bash
-    deckops parse sample.pptx --json
+    deckops probe sample.pptx --targets slide_count --level metadata --json
     ```
 
-    A successful run reports `"op": "parse"`, `"engine": "local"`, `"irSchemaVersion": "deckir.v1"`, and an artifact path. The default path is `sample/`:
-
-    ```text
-    sample/
-    ├── ir.json
-    ├── manifest.json
-    ├── probe.json
-    └── assets/
-    ```
-
-    The sample can also produce an advisory preflight warning about embedded objects. Use `ok` and `quality` to determine parse success; keep `warnings` visible to the application separately.
+    Check that `results["powerpoint.slide_count"].status` is `resolved`, then read its `value`. A missing value does not mean zero slides. If version 5.0.0 reports `unsupported`, upgrade to 5.0.1 or later.
   </Step>
-  <Step title="Generate Markdown from the artifact">
-    ```bash
-    deckops convert sample/ --json
-    ```
-
-    The result reports `"reusedParse": true` and writes `sample/views/markdown/index.md`. The source PPTX is not parsed again.
+  <Step title="Convert it in the cloud">
+    This step uploads the file and may use credits. Confirm that you may upload it, then log in:
 
     ```bash
-    test -s sample/views/markdown/index.md
+    deckops auth login
+    deckops convert sample.pptx -o sample.md --json
     ```
+
+    Check `ok` and `warnings` in the result. DeckOps writes `sample.md` and puts its images in `sample.assets/`.
   </Step>
 </Steps>
 
-For a portable Markdown file outside the artifact, use the one-shot form:
-
-```bash
-deckops convert sample.pptx -o sample.md
-```
-
-This parses the document when needed and localizes referenced assets next to the output. Continue with [Parse documents](/deckops/parse) for format-specific options or [CLI](/deckops/cli) for automation and error handling.
+Continue with the [Node.js SDK](/deckops/sdk/typescript), or see the [DeckOps repository](https://github.com/deckflow/deckops#commands-and-formats) for every command and option.

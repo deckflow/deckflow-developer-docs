@@ -7,17 +7,17 @@ description: "Build agent workflows that inspect, render, parse, transform, upda
 <div className="deckflow-hero">
   <span className="deckflow-hero-eyebrow">The Document Runtime for Agents</span>
   <h2 className="deckflow-hero-title">Give agents a reliable way to work with documents</h2>
-  <p className="deckflow-hero-copy">Inspect a file locally, produce visual artifacts, parse it into durable document state, update an existing PPTX, or generate a new deck from HTML.</p>
+  <p className="deckflow-hero-copy">Inspect a file locally, produce visual artifacts, convert it to Markdown or structured JSON, update an existing PPTX, or generate a new deck from HTML.</p>
   <div className="deckflow-pills">
     <span className="deckflow-pill">Local inspection and rendering</span>
-    <span className="deckflow-pill">Reusable document IR</span>
+    <span className="deckflow-pill">Structured document content</span>
     <span className="deckflow-pill">Editable PPTX workflows</span>
   </div>
 </div>
 
 <div className="playground-cta">
   <Card title="Try Deck Playground — no setup required" icon="flask" iconType="solid" href="https://deckflow.github.io/playground/" cta="Open Playground ↗" arrow>
-    Choose a supported document in the browser to review DeckProbe facts, DeckRender previews, and DeckOps parse results before installing a CLI or SDK.
+    Choose a supported document in the browser to review DeckProbe facts, DeckRender previews, and DeckOps results before installing a CLI or SDK.
   </Card>
 </div>
 
@@ -30,8 +30,8 @@ description: "Build agent workflows that inspect, render, parse, transform, upda
   <Card title="Render a document" icon="images" iconType="solid" color="#3b82f6" href="/deckrender/overview" cta="Explore DeckRender" arrow>
     <strong>DeckRender</strong> produces images, PDF, or video through a private local engine or DeckFlow cloud, with Node.js and Browser SDK access.
   </Card>
-  <Card title="Parse into reusable document state" icon="cube" iconType="solid" color="#8b5cf6" href="/deckops/overview" cta="Explore DeckOps" arrow>
-    <strong>DeckOps</strong> creates durable DeckIR artifacts for search, reasoning, and repeatable Markdown generation, locally by default with explicit cloud routes.
+  <Card title="Convert and extract content" icon="cube" iconType="solid" color="#8b5cf6" href="/deckops/overview" cta="Explore DeckOps" arrow>
+    <strong>DeckOps</strong> turns documents into Markdown, structured JSON, and images in the DeckFlow cloud, for search and reasoning. Its probe runs locally.
   </Card>
   <Card title="Update an existing PPTX" icon="pen-to-square" iconType="solid" color="#f59e0b" href="/deckuse/overview" cta="Explore DeckUse" arrow>
     <strong>DeckUse</strong> lets agents update text, pictures, slides, and element properties locally without launching PowerPoint, then export another editable PPTX.
@@ -62,9 +62,9 @@ description: "Build agent workflows that inspect, render, parse, transform, upda
         <span>Images, PDF, thumbnails, or video</span>
       </a>
       <a className="product-map-card" href="/deckops/overview">
-        <span className="product-map-label">Parse reusable content</span>
+        <span className="product-map-label">Read the content</span>
         <strong>DeckOps</strong>
-        <span>DeckIR, assets, quality, and Markdown views</span>
+        <span>Markdown, structured JSON, and images</span>
       </a>
       <a className="product-map-card" href="/deckuse/overview">
         <span className="product-map-label">Update an existing PPTX</span>
@@ -90,7 +90,7 @@ description: "Build agent workflows that inspect, render, parse, transform, upda
   </section>
 </div>
 
-DeckProbe and DeckUse execute locally. DeckRender provides explicit local, cloud, and local-first automatic engine selection; its Browser SDK is cloud-only. DeckOps parses PDF, PPTX, DOCX, and static web source locally by default, with explicit cloud routes and a cloud-only Browser SDK. HTML2Deck supports local browser-based conversion and a cloud mode.
+DeckProbe and DeckUse execute locally. DeckRender provides explicit local, cloud, and local-first automatic engine selection; its Browser SDK is cloud-only. DeckOps runs only `probe` locally and uploads the file for `convert`, `extract`, and `render`. HTML2Deck supports local browser-based conversion and a cloud mode.
 
 ## Compare the execution boundary
 
@@ -98,7 +98,7 @@ DeckProbe and DeckUse execute locally. DeckRender provides explicit local, cloud
 | --- | --- | --- | --- |
 | Verify format, counts, metadata, structure, or risk signals | [DeckProbe](/deckprobe/overview) | CLI and JavaScript SDK | Not required; processing stays local |
 | Produce page images, PDF, thumbnails, or video | [DeckRender](/deckrender/overview) | CLI, Node.js SDK, and Browser SDK | None locally; guest or authenticated cloud access |
-| Parse content into reusable DeckIR and Markdown | [DeckOps](/deckops/overview) | CLI, Node.js SDK, and Browser SDK | Not required locally; cloud access for cloud routes |
+| Convert content to Markdown or structured JSON | [DeckOps](/deckops/overview) | CLI, Node.js SDK, and Browser SDK | Not required for `probe`; guest or authenticated cloud access |
 | Inspect and apply structured changes to an existing PPTX | [DeckUse](/deckuse/overview) | CLI and Node.js SDK | Not required; processing stays local |
 | Generate PPTX or PNG from HTML or SVG | [HTML2Deck](/html2deck/overview) | CLI and Node.js SDK | Not required locally; guest or authenticated cloud mode |
 

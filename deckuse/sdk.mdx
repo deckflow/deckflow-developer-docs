@@ -99,6 +99,6 @@ if (!committed.ok) throw new Error(committed.error.message);
 
 ## Lower-level packages
 
-The published `@deckflow/deckuse-core`, `@deckflow/deckuse-opc`, and `@deckflow/deckuse-pptx` packages provide the command schema, `Executor`, adapter registry, OPC archive primitives, PPTX capabilities, index builder, and format adapter. Prefer the aggregate API unless you are implementing an adapter or integrating the protocol at a lower level.
+Use the aggregate `@deckflow/deckuse` package. It also exports the command schema as `@deckflow/deckuse/schema/command.json`.
 
 Use [Command Reference](/deckuse/commands) for every command shape and [Selectors](/deckuse/selectors) for query behavior.

@@ -4,7 +4,7 @@ sidebarTitle: Authentication
 description: "Authenticate only the DeckOps routes that explicitly use DeckFlow cloud."
 ---
 
-Local parsing and conversion need no DeckFlow account. Authentication is resolved only when DeckOps actually selects the cloud engine, such as for Keynote, runtime URL parsing, or an explicit `--engine cloud` request.
+`probe` runs locally and needs no DeckFlow account. `convert`, `extract`, and `render` run in the cloud and use the credentials described here.
 
 ## Get an API key
 
@@ -12,7 +12,7 @@ Sign in to DeckFlow, then open **Integrations → [API Key Settings](https://app
 
 ```bash
 export DECKOPS_API_KEY="<api-key>"
-deckops parse slides.key --engine cloud
+deckops convert slides.key -o slides.md
 ```
 
 `DECKOPS_API_KEY` takes priority over the shared `DECKFLOW_API_KEY`. Never embed either value in frontend JavaScript.
@@ -32,14 +32,14 @@ Credentials are stored under `~/.deckflow/credentials`; product defaults use `~/
 ## Node.js
 
 ```ts
-import { createClient } from '@deckflow/deckops';
+import { createClient } from '@deckops/sdk';
 
 const client = createClient({
   apiKey: process.env.DECKOPS_API_KEY,
   spaceId: process.env.DECKOPS_SPACE_ID,
 });
 
-const document = await client.parse('slides.key', { engine: 'cloud' });
+const markdown = await client.convert('slides.key');
 ```
 
 Client options can also provide a user `token` and `apiBase`. Environment variables are convenient for the CLI; explicit client options are easier to isolate in multi-tenant server applications.
@@ -49,7 +49,7 @@ Client options can also provide a user `token` and `apiBase`. Environment variab
 The Browser SDK deliberately has no `apiKey` option. Pass a user-scoped token that is safe for the browser, or route requests through an authenticated backend proxy that keeps the server API key private.
 
 ```ts
-import { createClient } from '@deckflow/deckops/browser';
+import { createClient } from '@deckops/sdk/browser';
 
 const client = createClient({
   apiBase: '/api/deckops',

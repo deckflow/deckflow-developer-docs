@@ -33,7 +33,7 @@ interface RenderOutputEntry {
 | `input` | Original display path, URL, or `-` |
 | `format` | Requested output family |
 | `engine` | Built-in executor selected: `cloud`, `local`, or `passthrough` |
-| `route` | Ordered steps such as `local.office2html`, `local.capture`, cloud task names, or `passthrough` |
+| `route` | Ordered steps such as `local.deck2html`, `local.capture`, cloud task names, or `passthrough` |
 | `pages` | Total pages produced before page filtering |
 | `outputs` | Files or stream entries actually written after filtering |
 | `durationMs` | End-to-end time including input resolution and artifact writing |
@@ -46,7 +46,7 @@ Local PPTX image output, for example, reports:
 ```json
 {
   "engine": "local",
-  "route": ["local.office2html", "local.capture"]
+  "route": ["local.deck2html", "local.capture"]
 }
 ```
 

@@ -11,27 +11,49 @@ Start with the artifact your application must receive—facts, pixels, structure
 | Product | Start with | Produces | Runs | Does not replace |
 | --- | --- | --- | --- | --- |
 | DeckProbe | Existing PDF, Office, or modern iWork document | Schema v2 target evidence and measured probe cost | Native Rust CLI or local WebAssembly | Full content parsing, rendering, or editing |
-| DeckRender | Supported document, URL, stdin, or browser-selected file | Images, PDF, or video | Explicit local or cloud engine; Browser SDK is cloud-only | Structured content extraction or source editing |
-| DeckOps | PDF, PPTX, DOCX, Keynote, URL, or existing artifact | Durable `deckir.v1` artifact and Markdown views | Local-first CLI/Node.js; explicit cloud routes; cloud-only Browser SDK | Visual rendering or editable source mutation |
-| DeckUse | Existing PPTX | Versioned workspace and updated PPTX | Local Node.js command workflow | DOCX/XLSX/Keynote editing, rendering, or visual review |
+| DeckRender | Supported document, URL, stdin, or browser-selected file | Images, PDF, or video | Cloud by default. Pass `--engine local` for supported local routes. Browser SDK is cloud-only. | Structured content extraction or source editing |
+| DeckOps | PDF, PPTX, DOCX, Keynote, or URL | Markdown, structured JSON, images, or video | Cloud for `convert`, `extract`, and `render`. Only `probe` runs locally. | Editable source mutation |
+| DeckUse | Existing PPTX or DOCX | Versioned workspace and updated file | Local Node.js command workflow | XLSX or Keynote editing |
 | HTML2Deck | Local HTML/SVG, ordered files, stdin, or HTML URL | PPTX or PNG; PPTX mapping diagnostics | Local browser or cloud task through the CLI; local Node.js API | General-purpose conversion of existing Office files |
 
 ## Common decisions
 
 <AccordionGroup>
   <Accordion title="DeckProbe or DeckOps?">
-    Use <strong>DeckProbe</strong> when verified document-level facts are the final result or are needed before accepting and routing a file. Use <strong>DeckOps</strong> when the application needs page and element content in a reusable IR or a Markdown view. A deeper DeckProbe level still returns target evidence, not a DeckOps parse result.
+    Use <strong>DeckProbe</strong> when verified document-level facts are the final result or are needed before accepting and routing a file. Use <strong>DeckOps</strong> when the application needs the content itself, as structured JSON or Markdown. `deckops probe` runs the same DeckProbe engine locally.
   </Accordion>
   <Accordion title="DeckRender or DeckOps?">
-    Use <strong>DeckRender</strong> when your application needs visual output such as images, PDF, or video. Use <strong>DeckOps</strong> when it needs structured document state, source traceability, or Markdown that can be regenerated without reparsing.
+    Use <strong>DeckRender</strong> when your application needs visual output such as images, PDF, or video. Use <strong>DeckOps</strong> when it needs Markdown or structured JSON. DeckOps can also render, but only in the cloud. For local previews, use DeckRender with `--engine local`.
   </Accordion>
   <Accordion title="DeckUse or HTML2Deck?">
     Use <strong>DeckUse</strong> when an existing PPTX is the source of truth and you need to change its current content. Use <strong>HTML2Deck</strong> when HTML or SVG is the authoring source and a new PPTX or PNG is the result.
   </Accordion>
   <Accordion title="Can products be combined?">
-    Yes. A typical ingestion flow can use DeckProbe to validate a file, DeckOps to parse it, and DeckRender to produce previews. These are separate calls with separate result contracts; DeckFlow does not require every workflow to use all products.
+    Yes. A typical ingestion flow can use DeckProbe to validate a file, DeckOps to extract its content, and DeckRender to produce previews. These are separate calls with separate result contracts; DeckFlow does not require every workflow to use all products.
   </Accordion>
 </AccordionGroup>
+
+## When files must stay on the machine
+
+Decide this before you open the file.
+
+- For page counts or metadata, use DeckProbe. A count does not require extracting the text.
+- For edits, use DeckUse, then export a copy and validate it.
+- For previews, check `deckrender formats --engine local`, and pass `--engine local` again when you render. The `auto` engine can fall back to the cloud.
+- If a format or a local dependency is missing, stop and report it. Do not switch to a cloud operation without permission.
+
+Before you upload a file, confirm permission and check your plan or quota.
+
+## Agent skills
+
+A skill gives a coding agent instructions for a task. Install the matching CLI separately.
+
+| Task | Instructions | List the skills |
+| --- | --- | --- |
+| Check metadata or page counts locally | [DeckProbe](https://github.com/deckflow/deckprobe/blob/main/skills/deckprobe/SKILL.md) | `npx skills add deckflow/deckprobe --list` |
+| Render page previews locally | [DeckRender](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) | `npx skills add deckflow/deckrender --list` |
+| Inspect a file and choose an operation | [DeckOps](https://github.com/deckflow/deckops/blob/main/skills/deckops/SKILL.md) | `npx skills add deckflow/deckops --list` |
+| Edit a presentation or Word document | [DeckUse](https://github.com/deckflow/deckuse/blob/main/skills/deckuse/SKILL.md) | `npx skills add deckflow/deckuse --list` |
 
 ## Move from selection to implementation
 

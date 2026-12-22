@@ -18,6 +18,12 @@ DeckFlow MCP 当前分别提供 3 个托管的 MCP Server。你可以按工作�
 | `https://mcp.deckflow.com/v1/pptx` | PPTX 文件处理 | `split_pptx`, `merge_pptx`, `embed_pptx_fonts`, `inspect_pptx` |
 | `https://mcp.deckflow.com/v1/tools` | 通用文件小工具 | `convert_file`, `ocr_image`, `transform_image`, `compress_file` |
 
+<Warning>
+  这些 Server 在云端处理文件，并可能消耗额度。发送文件或文件 URL 之前，请确认可以上传。
+</Warning>
+
+这些 Server 不提供 DeckOps 操作。DeckOps 请使用它的 [CLI 或 SDK](/zh/deckops/overview)。如果要在不上传的情况下检查文件，请使用[本地 DeckProbe MCP Server](/zh/deckprobe/agent-integrations/mcp-server)。
+
 ## 将 DeckFlow 添加到你的智能体
 
 <Steps>
@@ -34,7 +40,7 @@ DeckFlow MCP 当前分别提供 3 个托管的 MCP Server。你可以按工作�
     有些客户端会自动拉起浏览器授权；有些客户端则通过配置文件、连接器面板或 MCP 管理界面完成授权。
   </Step>
   <Step title="确认连接成功并开始调用工具">
-    配置完成后，先确认你添加的 DeckFlow Server 已可用，再开始执行 HTML 转 PPTX、PPTX 处理或文件工具任务。
+    配置完成后，先在工具列表中确认所需工具已出现，例如 `inspect_pptx`，这一步不需要文档。然后再开始执行 HTML 转 PPTX、PPTX 处理或文件工具任务。
   </Step>
 </Steps>
 

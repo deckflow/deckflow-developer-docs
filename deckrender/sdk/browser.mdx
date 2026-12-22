@@ -4,10 +4,10 @@ sidebarTitle: Browser SDK
 description: "Upload a browser-selected document to DeckFlow cloud rendering and display the returned artifacts without Node.js polyfills."
 ---
 
-Use `@deckflow/deckrender/browser` in browser applications. The API runs in the browser, while document conversion runs in the DeckFlow cloud. It does not contain the Node.js local engine.
+Use `@deckrender/sdk/browser` in browser applications. The API runs in the browser, while document conversion runs in the DeckFlow cloud. It does not contain the Node.js local engine.
 
 ```bash
-npm install --omit=optional @deckflow/deckrender
+npm install --omit=optional @deckrender/sdk
 ```
 
 The browser entry requires a modern secure context: HTTPS or localhost. Importing it during server-side rendering is safe, but call `render()` only on the client.
@@ -15,7 +15,7 @@ The browser entry requires a modern secure context: HTTPS or localhost. Importin
 ## Render a selected file
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender/browser';
+import { createRenderer } from '@deckrender/sdk/browser';
 
 const renderer = createRenderer({
   guest: true,

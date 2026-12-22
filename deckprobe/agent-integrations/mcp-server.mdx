@@ -21,7 +21,7 @@ The DeckProbe MCP Server runs locally over stdio and exposes DeckProbe as typed,
 Claude Code can register it from the command line:
 
 ```bash
-claude mcp add deckprobe -- npx -y @deckflow/deckprobe-mcp
+claude mcp add deckprobe -- npx -y @deckprobe/mcp
 ```
 
 For clients that read an `mcpServers` configuration, add:
@@ -31,13 +31,13 @@ For clients that read an `mcpServers` configuration, add:
   "mcpServers": {
     "deckprobe": {
       "command": "npx",
-      "args": ["-y", "@deckflow/deckprobe-mcp"]
+      "args": ["-y", "@deckprobe/mcp"]
     }
   }
 }
 ```
 
-The first start may download the npm package. To pin and manage the command separately, install `@deckflow/deckprobe-mcp` globally and use `deckprobe-mcp` as the configured command.
+The first start may download the npm package. To pin and manage the command separately, install `@deckprobe/mcp` globally and use `deckprobe-mcp` as the configured command.
 
 ## Verify the tools
 
@@ -88,7 +88,7 @@ By default, the MCP process can read any file that its operating-system user can
   "mcpServers": {
     "deckprobe": {
       "command": "npx",
-      "args": ["-y", "@deckflow/deckprobe-mcp"],
+      "args": ["-y", "@deckprobe/mcp"],
       "env": {
         "DECKPROBE_MCP_ROOTS": "/Users/me/Documents:/Users/me/Downloads"
       }
@@ -112,4 +112,4 @@ The server prefers a native DeckProbe executable and falls back to the bundled W
 
 See the [Output Model](/deckprobe/output-model) for the report contract and [Formats and Targets](/deckprobe/formats-and-targets) for the facts that can be requested.
 
-The MCP Server is open source. Visit the [deckprobe-mcp-server repository](https://github.com/deckflow/deckprobe-mcp-server) to inspect its implementation, follow releases, or report an issue.
+The MCP Server is open source. Visit the [DeckProbe repository](https://github.com/deckflow/deckprobe/tree/main/packages/mcp) to inspect its implementation, follow releases, or report an issue.

@@ -7,13 +7,13 @@ description: "Render documents from Node.js with an explicit local, cloud, or au
 The package root provides the Node.js API and requires Node.js 18 or later. A normal installation includes optional local-rendering dependencies; use `--omit=optional` for a cloud-only service.
 
 ```bash
-npm install @deckflow/deckrender
+npm install @deckrender/sdk
 ```
 
 ## Render locally
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: './deck.pptx',
@@ -26,7 +26,7 @@ const result = await render({
 });
 
 console.log(result.engine); // local
-console.log(result.route);  // local.office2html, local.capture
+console.log(result.route);  // local.deck2html, local.capture
 ```
 
 Local PPTX and PDF routes do not resolve credentials, contact DeckFlow, or upload document bytes. The execution machine needs the dependencies described in [Local and Cloud Engines](/deckrender/engines). Explicit `local` execution never falls back to cloud.
@@ -34,7 +34,7 @@ Local PPTX and PDF routes do not resolve credentials, contact DeckFlow, or uploa
 ## Render through DeckFlow cloud
 
 ```ts
-import { render } from '@deckflow/deckrender';
+import { render } from '@deckrender/sdk';
 
 const result = await render({
   input: './deck.pptx',
@@ -52,7 +52,7 @@ Use `engine: 'auto'` for local-first selection. If the exact local route is unav
 ## Reuse a renderer
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender';
+import { createRenderer } from '@deckrender/sdk';
 
 const renderer = createRenderer({
   apiKey: process.env.DECKFLOW_API_KEY,
@@ -91,7 +91,7 @@ The SDK does not apply CLI profiles or saved CLI render defaults automatically. 
 Use the engine-specific helpers before presenting a route in an application:
 
 ```ts
-import { findLocalRoute, findRoute, localSupportedTargets, supportedTargets } from '@deckflow/deckrender';
+import { findLocalRoute, findRoute, localSupportedTargets, supportedTargets } from '@deckrender/sdk';
 
 console.log(localSupportedTargets('pptx')); // ['image', 'pdf']
 console.log(supportedTargets('docx'));      // cloud: ['image', 'pdf']
@@ -117,7 +117,7 @@ For frontend applications, use the separate [Browser SDK](/deckrender/sdk/browse
 ## Handle typed errors
 
 ```ts
-import { DeckRenderError, render } from '@deckflow/deckrender';
+import { DeckRenderError, render } from '@deckrender/sdk';
 
 try {
   await render({ input: './deck.pptx', engine: 'local', format: 'image' });

@@ -4,12 +4,12 @@ sidebarTitle: Browser SDK
 description: "安装 DeckProbe npm 包，并通过主线程或 Worker 在浏览器本地运行 WebAssembly 文档嗅探。"
 ---
 
-`@deckflow/deckprobe` 包通过 WebAssembly 运行同一套目标驱动 Rust 引擎，接受 `File`、`Blob`、`ArrayBuffer` 和 `Uint8Array`，文档字节始终留在浏览器中。
+`deckprobe` 包通过 WebAssembly 运行同一套目标驱动 Rust 引擎，接受 `File`、`Blob`、`ArrayBuffer` 和 `Uint8Array`，文档字节始终留在浏览器中。
 
 ## 安装
 
 ```bash
-npm install @deckflow/deckprobe
+npm install deckprobe
 ```
 
 软件包已经包含下文使用的 JavaScript 入口、TypeScript 类型定义和 WebAssembly 运行文件。
@@ -19,7 +19,7 @@ npm install @deckflow/deckprobe
 `probe()` 会延迟初始化 WebAssembly。可以在应用启动或空闲时调用 `initDeckProbe()`，提前准备第一次交互：
 
 ```ts
-import { initDeckProbe, probe } from "@deckflow/deckprobe";
+import { initDeckProbe, probe } from "deckprobe";
 
 await initDeckProbe();
 
@@ -49,7 +49,7 @@ const report = await probe(bytes, {
 用户文件、大文件或不应占用 UI 线程的 Deep Probe 使用 Worker 入口：
 
 ```ts
-import { createDeckProbeWorker } from "@deckflow/deckprobe/worker";
+import { createDeckProbeWorker } from "deckprobe/worker";
 
 const worker = createDeckProbeWorker();
 try {
@@ -69,7 +69,7 @@ try {
 主 SDK 入口导出 `formats()`、`targets(format)`、`schema()` 和 `version()`：
 
 ```ts
-import { formats, schema, targets, version } from "@deckflow/deckprobe";
+import { formats, schema, targets, version } from "deckprobe";
 
 const engineVersion = await version();
 const supportedFormats = await formats();
@@ -89,7 +89,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   optimizeDeps: {
-    exclude: ['@deckflow/deckprobe'],
+    exclude: ['deckprobe'],
   },
 });
 ```

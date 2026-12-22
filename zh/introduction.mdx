@@ -7,17 +7,17 @@ description: "使用 DeckFlow 为 Agent 构建文档探测、渲染、解析、�
 <div className="deckflow-hero">
   <span className="deckflow-hero-eyebrow">面向 AI Agent 的文档运行时</span>
   <h2 className="deckflow-hero-title">让 Agent 以可靠方式处理文档</h2>
-  <p className="deckflow-hero-copy">在本地探测文件，生成视觉产物，把文档解析成可持久保存的状态，修改现有 PPTX，或从 HTML 生成新的演示文稿。</p>
+  <p className="deckflow-hero-copy">在本地探测文件，生成视觉产物，把文档转换为 Markdown 或结构化 JSON，修改现有 PPTX，或从 HTML 生成新的演示文稿。</p>
   <div className="deckflow-pills">
     <span className="deckflow-pill">本地检查与渲染</span>
-    <span className="deckflow-pill">可复用文档 IR</span>
+    <span className="deckflow-pill">结构化文档内容</span>
     <span className="deckflow-pill">可编辑 PPTX 工作流</span>
   </div>
 </div>
 
 <div className="playground-cta">
   <Card title="无需安装，直接体验 Deck Playground" icon="flask" iconType="solid" href="https://deckflow.github.io/playground/" cta="打开 Playground ↗" arrow>
-    在浏览器中选择受支持的文档，即可查看 DeckProbe 文档事实、DeckRender 预览和 DeckOps 解析结果，无需先安装 CLI 或 SDK。
+    在浏览器中选择受支持的文档，即可查看 DeckProbe 文档事实、DeckRender 预览和 DeckOps 处理结果，无需先安装 CLI 或 SDK。
   </Card>
 </div>
 
@@ -30,8 +30,8 @@ description: "使用 DeckFlow 为 Agent 构建文档探测、渲染、解析、�
   <Card title="渲染文档" icon="images" iconType="solid" color="#3b82f6" href="/zh/deckrender/overview" cta="了解 DeckRender" arrow>
     <strong>DeckRender</strong> 通过私有本地引擎或 DeckFlow 云端生成图片、PDF 或视频，并提供 Node.js 与 Browser SDK。
   </Card>
-  <Card title="解析成可复用文档状态" icon="cube" iconType="solid" color="#8b5cf6" href="/zh/deckops/overview" cta="了解 DeckOps" arrow>
-    <strong>DeckOps</strong> 为检索、推理和重复生成 Markdown 创建可持久保存的 DeckIR 产物，默认本地执行，并提供明确的云端路径。
+  <Card title="转换与提取内容" icon="cube" iconType="solid" color="#8b5cf6" href="/zh/deckops/overview" cta="了解 DeckOps" arrow>
+    <strong>DeckOps</strong> 在 DeckFlow 云端把文档转换为 Markdown、结构化 JSON 和图片，用于检索和推理。其中 probe 在本地执行。
   </Card>
   <Card title="修改现有 PPTX" icon="pen-to-square" iconType="solid" color="#f59e0b" href="/zh/deckuse/overview" cta="了解 DeckUse" arrow>
     <strong>DeckUse</strong> 让 Agent 无需启动 PowerPoint，即可在本地修改文本、图片、幻灯片和元素属性，并导出另一份可编辑 PPTX。
@@ -62,9 +62,9 @@ description: "使用 DeckFlow 为 Agent 构建文档探测、渲染、解析、�
         <span>图片、PDF、缩略图或视频</span>
       </a>
       <a className="product-map-card" href="/zh/deckops/overview">
-        <span className="product-map-label">解析可复用内容</span>
+        <span className="product-map-label">读取文档内容</span>
         <strong>DeckOps</strong>
-        <span>DeckIR、资源、质量信息和 Markdown 视图</span>
+        <span>Markdown、结构化 JSON 和图片</span>
       </a>
       <a className="product-map-card" href="/zh/deckuse/overview">
         <span className="product-map-label">修改现有 PPTX</span>
@@ -90,7 +90,7 @@ description: "使用 DeckFlow 为 Agent 构建文档探测、渲染、解析、�
   </section>
 </div>
 
-DeckProbe 与 DeckUse 在本地执行。DeckRender 提供明确的本地、云端和本地优先自动选择；Browser SDK 仅接入云端。DeckOps 默认在本地解析 PDF、PPTX、DOCX 和静态网页源码，同时提供明确的云端路径和仅接入云端的 Browser SDK。HTML2Deck 同时支持本地浏览器转换和云端模式。
+DeckProbe 与 DeckUse 在本地执行。DeckRender 提供明确的本地、云端和本地优先自动选择；Browser SDK 仅接入云端。DeckOps 只有 `probe` 在本地执行，`convert`、`extract` 和 `render` 会上传文件。HTML2Deck 同时支持本地浏览器转换和云端模式。
 
 ## 比较执行边界
 
@@ -98,7 +98,7 @@ DeckProbe 与 DeckUse 在本地执行。DeckRender 提供明确的本地、云�
 | --- | --- | --- | --- |
 | 验证格式、数量、元数据、结构或风险信号 | [DeckProbe](/zh/deckprobe/overview) | CLI 和 JavaScript SDK | 不需要；文件留在本地 |
 | 生成页面图片、PDF、缩略图或视频 | [DeckRender](/zh/deckrender/overview) | CLI、Node.js SDK 和 Browser SDK | 本地无需认证；云端支持游客或认证 |
-| 把内容解析成可复用 DeckIR 和 Markdown | [DeckOps](/zh/deckops/overview) | CLI、Node.js SDK 和 Browser SDK | 本地无需认证；云端路径需要云端访问能力 |
+| 把内容转换为 Markdown 或结构化 JSON | [DeckOps](/zh/deckops/overview) | CLI、Node.js SDK 和 Browser SDK | `probe` 无需认证；云端支持游客或认证 |
 | 检查现有 PPTX 并执行结构化修改 | [DeckUse](/zh/deckuse/overview) | CLI 和 Node.js SDK | 不需要；文件留在本地 |
 | 从 HTML 或 SVG 生成 PPTX 或 PNG | [HTML2Deck](/zh/html2deck/overview) | CLI 和 Node.js SDK | 本地不需要；云端支持游客或认证 |
 

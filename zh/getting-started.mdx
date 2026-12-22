@@ -14,7 +14,7 @@ description: "对比每个 DeckFlow 产品的最小输入、命令和可验证�
 | --- | --- | --- | --- |
 | DeckProbe | 文档事实的 Schema v2 报告 | 本地 | 无 |
 | DeckRender | PNG、PDF 或支持的视频渲染 | 本地或云端 | 本地无需凭证；云端游客或认证 |
-| DeckOps | 可持久保存的 DeckIR 产物和 Markdown 视图 | 默认本地；明确选择时使用云端 | 本地无需凭证 |
+| DeckOps | 本地得到文档事实；云端得到 Markdown、JSON 或图片 | `probe` 在本地，其他操作在云端 | `probe` 无需凭证；云端游客或认证 |
 | DeckUse | 更新后的 PPTX | 本地 | 无 |
 | HTML2Deck | 从 HTML 生成 PPTX 或 PNG | 本地或云端 | 本地无需凭证 |
 
@@ -23,7 +23,7 @@ description: "对比每个 DeckFlow 产品的最小输入、命令和可验证�
 <span className="product-kicker">本地 · 无需凭证 · 事实 JSON</span>
 
 ```bash
-npm install -g @deckflow/deckprobe
+npm install -g deckprobe
 deckprobe --version
 
 curl -fL https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf -o sample.pdf
@@ -51,30 +51,35 @@ npm 软件包中的 CLI 会调用对应平台的原生二进制。成功时退�
 <span className="product-kicker">本地或云端 · 视觉产物 · 结构化结果</span>
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 deckrender hello.html --engine local -o hello.png --json --quiet
 test -s hello.png
 ```
 
 命令调用已安装的 Chrome/Chromium/Edge，把 HTML 保留在当前机器，写入 `hello.png`，并返回包含 `engine`、路线、页数、输出路径、字节数和耗时的 `RenderResult`。创建输入、检查本地依赖并体验游客云端路线，请查看 [DeckRender 快速开始](/zh/deckrender/quick-start)。
 
-## DeckOps：解析一次，再生成 Markdown
+## DeckOps：本地探测，云端转换
 
-<span className="product-kicker">默认本地 · 可持久 DeckIR · 可复用视图</span>
+<span className="product-kicker">本地 probe · 云端 convert、extract 和 render</span>
 
 ```bash
-npm install -g @deckflow/deckops
+npm install -g deckops --include=optional
 deckops --version
 
 curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o sample.pptx
-deckops parse sample.pptx --json
-deckops convert sample/ --json
-test -s sample/views/markdown/index.md
+deckops probe sample.pptx --targets slide_count --level metadata --json
 ```
 
-第一条命令创建 `sample/`，其中包含 `ir.json`、`manifest.json`、可选的 `probe.json` 和解析资源。第二条命令直接读取该 IR，不会重新解析 PPTX；成功结果会显示 `"reusedParse": true`，并写入 Markdown 视图。
+探测在本机执行，不需要账号。先确认 `results["powerpoint.slide_count"].status` 为 `resolved`，再读取它的 `value`。
 
-DeckOps 默认把 PDF、PPTX、DOCX 和静态网页源码留在本地。完整验证流程和显式选择云端引擎的方法见 [DeckOps 快速开始](/zh/deckops/quick-start)。
+转换会上传文件，并可能消耗额度。请先确认文件可以上传：
+
+```bash
+deckops auth login
+deckops convert sample.pptx -o sample.md --json
+```
+
+DeckOps 会写入 `sample.md`，图片放在 `sample.assets/`。完整流程见 [DeckOps 快速开始](/zh/deckops/quick-start)。
 
 ## DeckUse：更新现有 PPTX
 

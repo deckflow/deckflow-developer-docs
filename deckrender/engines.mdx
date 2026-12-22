@@ -49,47 +49,47 @@ deckrender formats --engine auto --json
 
 ## Local prerequisites
 
-A default npm installation includes the JavaScript libraries and the matching `office2html` platform package as optional dependencies:
+A default npm installation includes the JavaScript libraries and the `@deckflow/deck2html` package as optional dependencies:
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 ```
 
 The machine must also have Chrome, Chromium, or Edge. `playwright-core` controls an existing browser; it does not download one.
 
 | Local task | Browser | Additional dependency |
 | --- | --- | --- |
-| PPTX→image | Chrome/Chromium/Edge | `playwright-core`, matching `office2html` package |
-| PPTX→PDF | Chrome/Chromium/Edge | `playwright-core`, matching `office2html` package, `pdf-lib` |
+| PPTX→image | Chrome/Chromium/Edge | `playwright-core`, `@deckflow/deck2html` package |
+| PPTX→PDF | Chrome/Chromium/Edge | `playwright-core`, `@deckflow/deck2html` package, `pdf-lib` |
 | PDF→image | Chrome/Chromium/Edge | `playwright-core`, `pdfjs-dist` |
 | PDF→PDF | None | None; the file is passed through unchanged |
 | HTML/URL→image | Chrome/Chromium/Edge | `playwright-core` |
 
 Chrome resolution order is an explicit `--executable-path`, `DECKRENDER_CHROMIUM_EXECUTABLE_PATH`, an existing Playwright browser cache, standard browser installation paths, then `PATH`.
 
-The matching `office2html` package is available for macOS arm64/x64, Linux x64, and Windows x64. DeckRender also accepts an explicit binary:
+The `@deckflow/deck2html` package is available for macOS arm64/x64, Linux x64, and Windows x64. DeckRender also accepts an explicit binary:
 
 ```bash
-deckrender config set office2html-path /opt/deckflow/office2html
+deckrender config set deck2html-path /opt/deckflow/deck2html
 ```
 
 If optional dependencies were omitted during installation, enable them before using local routes:
 
 ```bash
-npm install -g --include=optional @deckflow/deckrender
+npm install -g --include=optional deckrender
 ```
 
 For a cloud-only CLI installation or a frontend project that only uses the Browser SDK:
 
 ```bash
-npm install -g --omit=optional @deckflow/deckrender
+npm install -g --omit=optional deckrender
 ```
 
 ## Data and fidelity boundaries
 
 - Local PPTX and PDF routes do not resolve cloud credentials, contact DeckFlow, or upload document bytes.
 - Local HTML does not contact the DeckFlow API, but the page may intentionally load remote assets.
-- Local PPTX rendering blocks CDN references emitted by `office2html` and uses installed system fonts. Missing fonts, icons, and complex Office effects can differ from cloud output.
+- Local PPTX rendering blocks CDN references emitted by `deck2html` and uses installed system fonts. Missing fonts, icons, and complex Office effects can differ from cloud output.
 - Cloud routes upload the source and any intermediate artifacts. For example, DOCX→image downloads the intermediate PDF and uploads it to the next task.
 - PDF→PDF is a passthrough, not a render.
 

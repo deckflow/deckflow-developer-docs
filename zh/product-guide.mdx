@@ -11,27 +11,49 @@ description: "按照输入、操作、执行位置和最终产物比较 DeckFlow
 | 产品 | 输入 | 产物 | 执行位置 | 不替代什么 |
 | --- | --- | --- | --- | --- |
 | DeckProbe | 已有 PDF、Office 或现代 iWork 文档 | Schema v2 Target 证据和实际探测成本 | 原生 Rust CLI 或本地 WebAssembly | 完整内容解析、渲染或编辑 |
-| DeckRender | 支持的文档、URL、标准输入或浏览器选择的文件 | 图片、PDF 或视频 | 显式本地或云端引擎；Browser SDK 仅云端 | 结构化内容提取或源文件编辑 |
-| DeckOps | PDF、PPTX、DOCX、Keynote、URL 或已有产物 | 可持久保存的 `deckir.v1` 产物和 Markdown 视图 | CLI/Node.js 默认本地；明确的云端路径；Browser SDK 仅云端 | 视觉渲染或修改可编辑源文件 |
-| DeckUse | 现有 PPTX | 带版本工作区和修改后的 PPTX | 本地 Node.js 命令工作流 | DOCX/XLSX/Keynote 编辑、渲染或视觉检查 |
+| DeckRender | 支持的文档、URL、标准输入或浏览器选择的文件 | 图片、PDF 或视频 | 默认云端；支持的本地路线需传入 `--engine local`；Browser SDK 仅云端 | 结构化内容提取或源文件编辑 |
+| DeckOps | PDF、PPTX、DOCX、Keynote 或 URL | Markdown、结构化 JSON、图片或视频 | `convert`、`extract` 和 `render` 在云端，只有 `probe` 在本地 | 修改可编辑源文件 |
+| DeckUse | 现有 PPTX 或 DOCX | 带版本工作区和修改后的文件 | 本地 Node.js 命令工作流 | XLSX 或 Keynote 编辑 |
 | HTML2Deck | 本地 HTML/SVG、有序文件、标准输入或 HTML URL | PPTX 或 PNG；PPTX 映射诊断 | CLI 使用本地浏览器或云端任务；Node.js API 仅本地 | 对现有 Office 文件的通用转换 |
 
 ## 常见选择
 
 <AccordionGroup>
   <Accordion title="DeckProbe 还是 DeckOps？">
-    最终只需要经过验证的文档级事实，或需要在接收、路由文件前判断风险时，使用 <strong>DeckProbe</strong>。应用需要把页面和元素内容保存为可复用 IR，或生成 Markdown 视图时，使用 <strong>DeckOps</strong>。提高 DeckProbe 的探测级别仍然只会得到 Target 证据，不会变成 DeckOps 的解析结果。
+    最终只需要经过验证的文档级事实，或需要在接收、路由文件前判断风险时，使用 <strong>DeckProbe</strong>。应用需要文档内容本身，例如结构化 JSON 或 Markdown 时，使用 <strong>DeckOps</strong>。`deckops probe` 在本地运行同一个 DeckProbe 引擎。
   </Accordion>
   <Accordion title="DeckRender 还是 DeckOps？">
-    应用需要图片、PDF 或视频等视觉产物时，使用 <strong>DeckRender</strong>。需要结构化文档状态、来源追溯，或不重复解析即可重新生成的 Markdown 时，使用 <strong>DeckOps</strong>。
+    应用需要图片、PDF 或视频等视觉产物时，使用 <strong>DeckRender</strong>。需要 Markdown 或结构化 JSON 时，使用 <strong>DeckOps</strong>。DeckOps 也能渲染，但只在云端执行；本地预览请用 DeckRender 并传入 `--engine local`。
   </Accordion>
   <Accordion title="DeckUse 还是 HTML2Deck？">
     现有 PPTX 是事实源，并需要修改其中已有内容时，使用 <strong>DeckUse</strong>。HTML 或 SVG 是创作源，并要生成新的 PPTX 或 PNG 时，使用 <strong>HTML2Deck</strong>。
   </Accordion>
   <Accordion title="产品可以组合使用吗？">
-    可以。典型接入流程可以先用 DeckProbe 校验文件，再用 DeckOps 解析内容，最后用 DeckRender 生成预览。三者是独立调用并返回不同契约，DeckFlow 不要求所有流程都使用全部产品。
+    可以。典型接入流程可以先用 DeckProbe 校验文件，再用 DeckOps 提取内容，最后用 DeckRender 生成预览。三者是独立调用并返回不同契约，DeckFlow 不要求所有流程都使用全部产品。
   </Accordion>
 </AccordionGroup>
+
+## 文件必须留在本机时
+
+请在打开文件之前先确定这一点。
+
+- 读取页数或元数据用 DeckProbe。统计页数不需要提取正文。
+- 修改文档用 DeckUse，完成后导出副本并校验。
+- 生成预览前先运行 `deckrender formats --engine local`，渲染时再次传入 `--engine local`。`auto` 引擎可能回退到云端。
+- 缺少格式支持或本地依赖时，应停下并说明原因，未经许可不要改用云端操作。
+
+上传文件之前，请确认已获得许可，并检查套餐或额度。
+
+## Agent Skills
+
+Skill 为 Coding Agent 提供任务说明，对应的 CLI 需要另外安装。
+
+| 任务 | 说明 | 列出可用 Skill |
+| --- | --- | --- |
+| 在本地检查元数据或页数 | [DeckProbe](https://github.com/deckflow/deckprobe/blob/main/skills/deckprobe/SKILL.md) | `npx skills add deckflow/deckprobe --list` |
+| 在本地渲染页面预览 | [DeckRender](https://github.com/deckflow/deckrender/blob/main/skills/deckrender-preview-pages/SKILL.md) | `npx skills add deckflow/deckrender --list` |
+| 检查文件并选择处理操作 | [DeckOps](https://github.com/deckflow/deckops/blob/main/skills/deckops/SKILL.md) | `npx skills add deckflow/deckops --list` |
+| 修改演示文稿或 Word 文档 | [DeckUse](https://github.com/deckflow/deckuse/blob/main/skills/deckuse/SKILL.md) | `npx skills add deckflow/deckuse --list` |
 
 ## 从选择进入实现
 

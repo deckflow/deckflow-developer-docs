@@ -1,72 +1,50 @@
 ---
 title: 快速开始
 sidebarTitle: 快速开始
-description: "通过 npm 安装 DeckOps，在本地解析文档，并从产物生成 Markdown。"
+description: "安装 DeckOps CLI，在本地读取演示文稿的页数，再在云端转换为 Markdown。"
 ---
 
-本页使用 CLI 展示完整的本地流程，不需要账号或 API Key。DeckOps 需要 Node.js 22.18 或更高版本。
+需要 Node.js 22.18 或更高版本。前三步都在本机执行，不需要账号。
 
 <Steps>
   <Step title="安装并验证 CLI">
     ```bash
-    npm install -g @deckflow/deckops
+    npm install -g deckops --include=optional
     deckops --version
-    deckops --help
+    deckops formats --json
     ```
 
-    如果不希望全局安装，可以在后续命令中把 `deckops` 替换为 `npx -y @deckflow/deckops@latest`。
+    请保留可选依赖，`probe` 会用到其中一个。如果装过旧的 `@deckflow/deckops`，请先卸载，两个包提供同名的 `deckops` 命令。
   </Step>
   <Step title="下载示例文档">
     ```bash
     curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o sample.pptx
-    ```
-
-    示例文件包含可编辑的演示文稿文本，并由本站直接提供。首次跑通后，可以换成自己的 PDF、PPTX 或 DOCX。
-
-    ```bash
     test -s sample.pptx
     ```
 
-    校验下载结果；PowerShell 使用第二种写法：
+    PowerShell 使用下面的写法校验下载结果：
 
     ```powershell
     if (!(Test-Path sample.pptx) -or (Get-Item sample.pptx).Length -eq 0) { exit 1 }
     ```
   </Step>
-  <Step title="把源文件解析成产物">
+  <Step title="在本地探测">
     ```bash
-    deckops parse sample.pptx --json
+    deckops probe sample.pptx --targets slide_count --level metadata --json
     ```
 
-    成功结果会包含 `"op": "parse"`、`"engine": "local"`、`"irSchemaVersion": "deckir.v1"` 和产物路径。默认目录是 `sample/`：
-
-    ```text
-    sample/
-    ├── ir.json
-    ├── manifest.json
-    ├── probe.json
-    └── assets/
-    ```
-
-    该示例还可能出现一条关于内嵌对象的预检提示。应根据 `ok` 与 `quality` 判断解析是否成功，并由应用单独保留和展示 `warnings`。
+    先确认 `results["powerpoint.slide_count"].status` 为 `resolved`，再读取它的 `value`。没有返回值不代表页数为零。如果 5.0.0 版本返回 `unsupported`，请升级到 5.0.1 或更高版本。
   </Step>
-  <Step title="从产物生成 Markdown">
-    ```bash
-    deckops convert sample/ --json
-    ```
-
-    结果会显示 `"reusedParse": true`，并写入 `sample/views/markdown/index.md`。这一步不会重新解析源 PPTX。
+  <Step title="在云端转换">
+    这一步会上传文件，并可能消耗额度。确认可以上传后再登录：
 
     ```bash
-    test -s sample/views/markdown/index.md
+    deckops auth login
+    deckops convert sample.pptx -o sample.md --json
     ```
+
+    检查结果中的 `ok` 和 `warnings`。DeckOps 会写入 `sample.md`，图片放在 `sample.assets/`。
   </Step>
 </Steps>
 
-如果只需要产物目录之外的一份 Markdown，可以使用一次性写法：
-
-```bash
-deckops convert sample.pptx -o sample.md
-```
-
-DeckOps 会在需要时先解析文档，并把引用的资源放到输出附近。格式专属参数见[解析文档](/zh/deckops/parse)，自动化和错误处理见 [CLI](/zh/deckops/cli)。
+接下来可以查看 [Node.js SDK](/zh/deckops/sdk/typescript)，全部命令和参数见 [DeckOps 仓库](https://github.com/deckflow/deckops#commands-and-formats)。

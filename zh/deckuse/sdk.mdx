@@ -99,6 +99,6 @@ if (!committed.ok) throw new Error(committed.error.message);
 
 ## 底层软件包
 
-已发布的 `@deckflow/deckuse-core`、`@deckflow/deckuse-opc` 和 `@deckflow/deckuse-pptx` 软件包包含命令 Schema、`Executor`、适配器注册表、OPC 文件包原语、PPTX 能力、索引构建器和格式适配器。除非要实现适配器或在更底层接入协议，否则优先使用聚合 API。
+请使用聚合包 `@deckflow/deckuse`。它同时通过 `@deckflow/deckuse/schema/command.json` 导出命令 Schema。
 
 全部命令结构请查看[命令参考](/zh/deckuse/commands)，查询行为请查看[选择器](/zh/deckuse/selectors)。

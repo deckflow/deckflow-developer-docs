@@ -54,7 +54,7 @@ An incompatible explicit option fails with `unsupported_option`; it is never sil
 
 <AccordionGroup>
   <Accordion title="Local PPTX rendering">
-    DeckRender converts PPTX to HTML with `office2html`, captures slides with Chromium, and merges page PDFs when PDF output is requested. External CDN assets emitted by the converter are blocked; system fonts, icons, and complex Office effects may differ from the managed cloud pipeline.
+    DeckRender converts PPTX to HTML with `deck2html`, captures slides with Chromium, and merges page PDFs when PDF output is requested. External CDN assets emitted by the converter are blocked; system fonts, icons, and complex Office effects may differ from the managed cloud pipeline.
   </Accordion>
   <Accordion title="Local PDF rendering">
     PDF images are rasterized through PDF.js in Chromium. PDF→PDF copies the original file without rendering or upload.

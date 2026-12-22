@@ -21,7 +21,7 @@ DeckProbe MCP Server 通过本地 stdio 运行，把 DeckProbe 暴露为有类�
 Claude Code 可以直接通过命令添加：
 
 ```bash
-claude mcp add deckprobe -- npx -y @deckflow/deckprobe-mcp
+claude mcp add deckprobe -- npx -y @deckprobe/mcp
 ```
 
 对于读取 `mcpServers` 配置的客户端，可以添加：
@@ -31,13 +31,13 @@ claude mcp add deckprobe -- npx -y @deckflow/deckprobe-mcp
   "mcpServers": {
     "deckprobe": {
       "command": "npx",
-      "args": ["-y", "@deckflow/deckprobe-mcp"]
+      "args": ["-y", "@deckprobe/mcp"]
     }
   }
 }
 ```
 
-首次启动可能需要下载 npm 包。如果希望固定并单独维护命令，可以全局安装 `@deckflow/deckprobe-mcp`，再把配置中的命令改为 `deckprobe-mcp`。
+首次启动可能需要下载 npm 包。如果希望固定并单独维护命令，可以全局安装 `@deckprobe/mcp`，再把配置中的命令改为 `deckprobe-mcp`。
 
 ## 验证工具
 
@@ -88,7 +88,7 @@ Server 还会提供 `deckprobe://schema` Resource，其中是当前 DeckProbe �
   "mcpServers": {
     "deckprobe": {
       "command": "npx",
-      "args": ["-y", "@deckflow/deckprobe-mcp"],
+      "args": ["-y", "@deckprobe/mcp"],
       "env": {
         "DECKPROBE_MCP_ROOTS": "/Users/me/Documents:/Users/me/Downloads"
       }
@@ -112,4 +112,4 @@ Server 会优先使用原生 DeckProbe 可执行文件；没有兼容的二进�
 
 报告契约请查看[输出模型](/zh/deckprobe/output-model)，可请求的事实请查看[支持格式与 Target](/zh/deckprobe/formats-and-targets)。
 
-MCP Server 完全开源。可以前往 [deckprobe-mcp-server 开源项目](https://github.com/deckflow/deckprobe-mcp-server)查看实现与版本发布，或提交 Issue。
+MCP Server 完全开源。可以前往 [DeckProbe 开源项目](https://github.com/deckflow/deckprobe/tree/main/packages/mcp)查看实现与版本发布，或提交 Issue。

@@ -4,10 +4,10 @@ sidebarTitle: Browser SDK
 description: "在浏览器中上传用户选择的文档，通过 DeckFlow 云端渲染并展示返回产物。"
 ---
 
-前端应用通过 `@deckflow/deckrender/browser` 接入。API 代码运行在浏览器中，文档转换运行在 DeckFlow 云端；它不包含 Node.js 本地引擎。
+前端应用通过 `@deckrender/sdk/browser` 接入。API 代码运行在浏览器中，文档转换运行在 DeckFlow 云端；它不包含 Node.js 本地引擎。
 
 ```bash
-npm install --omit=optional @deckflow/deckrender
+npm install --omit=optional @deckrender/sdk
 ```
 
 Browser SDK 需要现代浏览器的安全上下文，即 HTTPS 或 localhost。服务端渲染阶段可以安全导入，但只能在客户端调用 `render()`。
@@ -15,7 +15,7 @@ Browser SDK 需要现代浏览器的安全上下文，即 HTTPS 或 localhost。
 ## 渲染用户选择的文件
 
 ```ts
-import { createRenderer } from '@deckflow/deckrender/browser';
+import { createRenderer } from '@deckrender/sdk/browser';
 
 const renderer = createRenderer({
   guest: true,

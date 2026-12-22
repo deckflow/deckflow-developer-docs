@@ -1,58 +1,43 @@
 ---
 title: DeckOps
 sidebarTitle: Overview
-description: "Parse PDF, PPTX, DOCX, Keynote, or web content into durable DeckIR artifacts and derive Markdown without reparsing the source."
+description: "Probe a document locally, or render, extract, and convert it to Markdown in the DeckFlow cloud."
 ---
 
-DeckOps turns a document into a durable, agent-operable intermediate representation. Parse once to create a local artifact, then read the IR or generate Markdown repeatedly without reopening the source document.
+DeckOps is one CLI and one Node.js SDK for four document operations. It works on files directly, so you do not need a DeckFlow library.
 
-| | At a glance |
+| Operation | Produces | Inputs | Runs |
+| --- | --- | --- | --- |
+| `probe` | A DeckProbe JSON report | PDF, PPTX, DOCX, XLSX, Keynote, PPT, DOC, Pages, Numbers | Local |
+| `convert` | Markdown and its images | PDF, PPTX, DOCX, Keynote, URL | Cloud |
+| `extract` | Structured JSON, or the document's images | PDF, PPTX, DOCX, Keynote, URL | Cloud |
+| `render` | One image per page or slide, or a video of a presentation | PPTX, PPT, PDF, Keynote, DOCX, HTML, Markdown. Video: PPTX and PPT | Cloud |
+
+<Warning>
+  Only `probe` runs locally. `convert`, `extract`, and `render` upload the source file and may use credits. So does `deckops report.pdf`, which is short for `convert`.
+</Warning>
+
+Run `deckops formats --json` to list what your installed version supports. The `runs` field of each entry is `local` or `cloud`.
+
+## Packages
+
+| Package | Use it for |
 | --- | --- |
-| Best for | Search ingestion, retrieval pipelines, document understanding, and repeatable downstream processing |
-| Local inputs | PDF, PPTX, DOCX, and static web-page source |
-| Cloud inputs | Keynote and web pages that require runtime rendering; local formats can also be uploaded explicitly |
-| Primary result | A versioned artifact containing `deckir.v1`, assets, quality information, and an optional DeckProbe report |
-| Derived view | Markdown, including optional page splitting or PDF source anchors |
-| Interfaces | CLI, Node.js SDK, and a cloud-only Browser SDK |
+| `deckops` | The `deckops` command |
+| `@deckops/sdk` | Node.js code |
+| `@deckops/sdk/browser` | Browser code. Cloud operations only. |
 
-## What DeckOps gives your application
+The CLI and the SDK are separate packages since version 5. They replace `@deckflow/deckops`. DeckOps has no MCP server.
 
-- <strong>One document model:</strong> pages, nodes, text runs, geometry, source references, assets, and quality checks use the public `deckir.v1` schema.
-- <strong>A reusable artifact:</strong> the source hash, parser identity, options, IR, assets, and generated views are stored together.
-- <strong>A visible quality boundary:</strong> partial or opaque content is reported rather than silently approximated.
-- <strong>Local-first execution:</strong> PDF, PPTX, DOCX, and static URL source use local parsers by default and do not require credentials.
-- <strong>Explicit cloud execution:</strong> use the cloud engine for Keynote, runtime web pages, or when your application deliberately chooses cloud parsing.
+## If a file must stay on your machine
 
-```text
-document ── parse ──> artifact/
-                       ├── ir.json
-                       ├── manifest.json
-                       ├── probe.json
-                       ├── assets/
-                       └── views/markdown/
-                                ↑
-                         convert from IR
-```
-
-<Tip>
-  `parse` is the only operation that reads and interprets the source. `convert` consumes an existing artifact; when given a document directly, it performs the parse and conversion as a one-shot convenience.
-</Tip>
-
-## Choose an execution engine
-
-- `local` is the default. It keeps supported files on the machine and needs no DeckFlow account.
-- `cloud` explicitly uploads the input and requires an available guest or authenticated cloud path.
-- `auto` still starts locally. It may upload only when `--allow-upload` or `allowUpload: true` explicitly grants permission.
-
-The browser entry is cloud-only: it can inspect a selected local file with DeckProbe before upload, but document parsing itself runs in DeckFlow cloud.
+Use `probe` for metadata and page counts, [DeckUse](/deckuse/overview) to edit a presentation, and [DeckRender](/deckrender/engines) with `--engine local` for previews. If the local tool does not support the file, stop and report it. Do not switch to a cloud operation without permission.
 
 ## Start here
 
 <CardGroup cols={2}>
-  <Card title="Quickstart" href="/deckops/quick-start">Install from npm and create your first local IR artifact and Markdown view.</Card>
-  <Card title="Parse documents" href="/deckops/parse">Choose a format, engine, preflight mode, and parser options.</Card>
-  <Card title="Artifacts and reuse" href="/deckops/artifacts">Persist and reopen IR without reparsing the document.</Card>
-  <Card title="Node.js SDK" href="/deckops/sdk/typescript">Integrate local parsing and conversion in an application.</Card>
+  <Card title="Quickstart" href="/deckops/quick-start">Read a page count locally, then convert a file in the cloud.</Card>
+  <Card title="Node.js SDK" href="/deckops/sdk/typescript">Call the same operations from an application.</Card>
+  <Card title="Cloud authentication" href="/deckops/authentication">Log in, or provide an API key.</Card>
+  <Card title="Source and command reference" href="https://github.com/deckflow/deckops">Every command, option, and exit code.</Card>
 </CardGroup>
-
-The DeckOps source and issue tracker are available in the [open-source repository](https://github.com/deckflow/deckops).

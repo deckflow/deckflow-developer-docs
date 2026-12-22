@@ -14,7 +14,7 @@ Choose the first result your application needs. Each section provides installati
 | --- | --- | --- | --- |
 | DeckProbe | Schema v2 facts about a document | Local | None |
 | DeckRender | PNG, PDF, or supported video render | Local or cloud | None locally; guest or authenticated cloud |
-| DeckOps | Durable DeckIR artifact and Markdown view | Local by default; cloud when selected | None locally |
+| DeckOps | Document facts locally; Markdown, JSON, or images in the cloud | `probe` is local; the other operations are cloud | None for `probe`; guest or authenticated cloud |
 | DeckUse | Updated PPTX | Local | None |
 | HTML2Deck | PPTX or PNG from HTML | Local or cloud | None locally |
 
@@ -23,7 +23,7 @@ Choose the first result your application needs. Each section provides installati
 <span className="product-kicker">Local · no credentials · factual JSON</span>
 
 ```bash
-npm install -g @deckflow/deckprobe
+npm install -g deckprobe
 deckprobe --version
 
 curl -fL https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf -o sample.pdf
@@ -51,30 +51,35 @@ See the [DeckProbe Quickstart](/deckprobe/quick-start) for a complete response a
 <span className="product-kicker">Local or cloud · visual artifact · structured result</span>
 
 ```bash
-npm install -g @deckflow/deckrender
+npm install -g deckrender
 deckrender hello.html --engine local -o hello.png --json --quiet
 test -s hello.png
 ```
 
 The command uses an installed Chrome/Chromium/Edge browser, keeps the HTML on the machine, writes `hello.png`, and returns a `RenderResult` containing `engine`, route, page count, output path, bytes, and duration. Create the input, check local prerequisites, and try the guest cloud path in the [DeckRender Quickstart](/deckrender/quick-start).
 
-## DeckOps: parse once, derive Markdown
+## DeckOps: probe locally, convert in the cloud
 
-<span className="product-kicker">Local by default · durable DeckIR · reusable views</span>
+<span className="product-kicker">Local probe · cloud convert, extract, and render</span>
 
 ```bash
-npm install -g @deckflow/deckops
+npm install -g deckops --include=optional
 deckops --version
 
 curl -fL https://docs.deckflow.com/images/deckuse-sample.pptx -o sample.pptx
-deckops parse sample.pptx --json
-deckops convert sample/ --json
-test -s sample/views/markdown/index.md
+deckops probe sample.pptx --targets slide_count --level metadata --json
 ```
 
-The first command creates `sample/` with `ir.json`, `manifest.json`, an optional `probe.json`, and extracted assets. The second reads that IR rather than parsing the PPTX again; a successful result reports `"reusedParse": true` and writes the Markdown view.
+The probe runs on your machine without an account. Check that `results["powerpoint.slide_count"].status` is `resolved`, then read its `value`.
 
-DeckOps keeps PDF, PPTX, DOCX, and static web source local by default. Continue with the [DeckOps Quickstart](/deckops/quick-start) for a complete verified workflow and explicit cloud-engine selection.
+Conversion uploads the file and may use credits. Confirm that you may upload it first:
+
+```bash
+deckops auth login
+deckops convert sample.pptx -o sample.md --json
+```
+
+DeckOps writes `sample.md` and puts its images in `sample.assets/`. See the [DeckOps Quickstart](/deckops/quick-start) for the complete workflow.
 
 ## DeckUse: update an existing PPTX
 

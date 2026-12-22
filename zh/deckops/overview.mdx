@@ -1,58 +1,43 @@
 ---
 title: DeckOps
 sidebarTitle: 概览
-description: "将 PDF、PPTX、DOCX、Keynote 或网页内容解析成可持久保存的 DeckIR，并在不重复解析源文件的情况下生成 Markdown。"
+description: "在本地探测文档，或在 DeckFlow 云端渲染、提取内容和转换为 Markdown。"
 ---
 
-DeckOps 把文档转换成适合 Agent 与应用继续处理的中间表示。先解析一次并得到本地产物目录，之后可以反复读取 IR 或生成 Markdown，无需再次打开和解析源文件。
+DeckOps 用一个 CLI 和一个 Node.js SDK 提供四种文档操作。它直接处理文件，不需要 DeckFlow 文档库。
 
-| | 概览 |
+| 操作 | 产物 | 输入 | 执行位置 |
+| --- | --- | --- | --- |
+| `probe` | DeckProbe JSON 报告 | PDF、PPTX、DOCX、XLSX、Keynote、PPT、DOC、Pages、Numbers | 本地 |
+| `convert` | Markdown 及其图片 | PDF、PPTX、DOCX、Keynote、URL | 云端 |
+| `extract` | 结构化 JSON，或文档中的图片 | PDF、PPTX、DOCX、Keynote、URL | 云端 |
+| `render` | 每页或每张幻灯片一张图片，或演示文稿视频 | PPTX、PPT、PDF、Keynote、DOCX、HTML、Markdown；视频仅支持 PPTX 和 PPT | 云端 |
+
+<Warning>
+  只有 `probe` 在本地执行。`convert`、`extract` 和 `render` 会上传源文件，并可能消耗额度。`deckops report.pdf` 是 `convert` 的简写，同样会上传。
+</Warning>
+
+运行 `deckops formats --json` 可以列出当前安装版本支持的组合，每一项的 `runs` 字段是 `local` 或 `cloud`。
+
+## 软件包
+
+| 软件包 | 用途 |
 | --- | --- |
-| 适合场景 | 搜索入库、RAG、文档理解和需要重复执行的下游处理 |
-| 本地输入 | PDF、PPTX、DOCX，以及静态网页源码 |
-| 云端输入 | Keynote、需要运行时渲染的网页；也可明确选择把本地格式交给云端 |
-| 主要结果 | 包含 `deckir.v1`、资源、质量信息和可选 DeckProbe 报告的版本化产物目录 |
-| 派生视图 | Markdown，可按页拆分或为 PDF 增加来源锚点 |
-| 接入方式 | CLI、Node.js SDK，以及仅接入云端的 Browser SDK |
+| `deckops` | `deckops` 命令 |
+| `@deckops/sdk` | Node.js 代码 |
+| `@deckops/sdk/browser` | 浏览器代码，仅支持云端操作 |
 
-## DeckOps 为应用提供什么
+从第 5 版起，CLI 和 SDK 是两个独立的软件包，用来替代 `@deckflow/deckops`。DeckOps 没有 MCP Server。
 
-- <strong>统一文档模型：</strong>页面、节点、文本片段、几何信息、来源引用、资源和质量检查都使用公开的 `deckir.v1` Schema。
-- <strong>可复用产物：</strong>源文件哈希、解析器身份、参数、IR、资源和已生成视图保存在一起。
-- <strong>明确的质量边界：</strong>不能完整解析的内容会标记为降级或不透明节点，不会悄悄近似处理。
-- <strong>默认本地执行：</strong>PDF、PPTX、DOCX 和静态 URL 源码默认在本地解析，不需要凭证。
-- <strong>明确选择云端：</strong>Keynote、运行时网页，或应用主动选择云端解析时才进入云端路径。
+## 文件必须留在本机时
 
-```text
-文档 ── parse ──> 产物目录/
-                    ├── ir.json
-                    ├── manifest.json
-                    ├── probe.json
-                    ├── assets/
-                    └── views/markdown/
-                             ↑
-                       从 IR 执行 convert
-```
-
-<Tip>
-  `parse` 是唯一会读取并理解源文件的操作。`convert` 消费已有产物；直接把文档传给 `convert` 时，DeckOps 只是用一次性快捷流程完成解析和转换。
-</Tip>
-
-## 选择执行引擎
-
-- `local` 是默认值。支持的文件留在当前机器，无需 DeckFlow 账号。
-- `cloud` 会明确上传输入，需要可用的游客或认证云端路径。
-- `auto` 仍先在本地执行，只有同时传入 `--allow-upload` 或 `allowUpload: true` 才获得上传许可。
-
-Browser SDK 只接入云端。它可以在上传前通过 DeckProbe 检查浏览器中选中的本地文件，但真正的文档解析仍在 DeckFlow 云端执行。
+读取元数据和页数用 `probe`，修改演示文稿用 [DeckUse](/zh/deckuse/overview)，生成预览用 [DeckRender](/zh/deckrender/engines) 并传入 `--engine local`。本地工具不支持该文件时，应停下并说明原因，未经许可不要改用云端操作。
 
 ## 从这里开始
 
 <CardGroup cols={2}>
-  <Card title="快速开始" href="/zh/deckops/quick-start">通过 npm 安装，并生成第一份本地 IR 产物和 Markdown。</Card>
-  <Card title="解析文档" href="/zh/deckops/parse">选择格式、引擎、预检模式和解析参数。</Card>
-  <Card title="产物与复用" href="/zh/deckops/artifacts">持久保存并重新打开 IR，不重复解析文档。</Card>
-  <Card title="Node.js SDK" href="/zh/deckops/sdk/typescript">在应用中接入本地解析和转换。</Card>
+  <Card title="快速开始" href="/zh/deckops/quick-start">先在本地读取页数，再在云端转换文件。</Card>
+  <Card title="Node.js SDK" href="/zh/deckops/sdk/typescript">在应用中调用同样的操作。</Card>
+  <Card title="云端认证" href="/zh/deckops/authentication">登录，或提供 API Key。</Card>
+  <Card title="源码与命令参考" href="https://github.com/deckflow/deckops">全部命令、参数和退出码。</Card>
 </CardGroup>
-
-DeckOps 的源码与问题跟踪位于[开源项目仓库](https://github.com/deckflow/deckops)。

@@ -1,0 +1,95 @@
+---
+title: "将 Office 文件转换为 HTML"
+sidebarTitle: "Office 转 HTML"
+description: "通过 npm 安装 @deckflow/deck2html，在本地转换 PPTX 或 DOCX，并排查 DeckUse 和 DeckRender 中的渲染问题。"
+---
+
+[`@deckflow/deck2html`](https://www.npmjs.com/package/@deckflow/deck2html) 会生成一个可以在浏览器中展示的 HTML 文件夹。该转换器是专有软件，npm 包内含许可文件，并会为当前系统选择对应的运行时。
+
+## 获取帮助
+
+请在出现问题的产品仓库中反馈。
+
+- 幻灯片图片、视频、PDF 输出或直接调用转换器的问题，请提交到 [DeckRender Issues](https://github.com/deckflow/deckrender/issues/new?template=deck2html.yml)。
+- DeckUse 中的编辑预览、截图或文档导出问题，请提交到 [DeckUse Issues](https://github.com/deckflow/deckuse/issues/new?template=deck2html.yml)。
+
+请附上产品和转换器版本、操作系统、CPU、文件类型，以及去除私密信息后可复现的命令。不要公开许可文件、密钥、签名 URL、私有路径或客户文档。
+
+## 快速开始
+
+请在[受支持的平台](#平台软件包)上使用带有 npm 的 Node.js。示例固定使用 `0.8.0` 版本，不需要许可文件或云端账号。首次运行会从 npm 下载 CLI 和对应的原生运行时。
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 --version
+npx --yes @deckflow/deck2html@0.8.0 --help
+```
+
+命令会输出 `0.8.0` 和用法说明。根据输入文件选择命令，并使用一个新的可写输出目录。
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 slides.pptx -o ./slides-html --mode free
+npx --yes @deckflow/deck2html@0.8.0 report.docx -o ./report-html --mode free
+```
+
+转换成功时退出码为 0，并写入非空的 `index.html`。请完整保留输出文件夹。PPTX 的 `slides-html/index.html` 会加载播放器和各张幻灯片文件；DOCX 的 `report-html/index.html` 显示可滚动的文档。请查看转换警告，确认是否有缺失字体或不支持的元素。
+
+本地转换在本机执行。传入远程 `--font-service` URL 会产生网络请求，打开生成的 HTML 也可能加载第三方脚本或样式。离线使用时，请使用本地已安装的依赖和字体，并在展示前检查外部引用。
+
+## 选择模式
+
+| 模式 | 转换位置 | 要求与行为 |
+| --- | --- | --- |
+| `auto`（默认） | 本地 | 找到有效的本地许可时使用该许可，否则以 Free 模式运行，不会回退到云端。 |
+| `free` | 本地 | 即使已安装许可，也按 Free 功能限制运行。 |
+| `license` | 本地 | 需要 DeckFlow 签发的有效 `.lic` 文件，缺失或无效时失败。也可以写作 `licensed`。 |
+| `cloud` | DeckFlow 云端 | 通过 npm CLI 使用，会上传文档进行远程转换，适用云端条款和额度。 |
+
+### 本地许可
+
+免费使用受随包附带的有限许可约束。需要许可模式时，通过 `--license` 或 `DECK2HTML_LICENSE` 提供许可路径。CLI 还会检查 `~/.deckflow/deck2html.lic` 和 `~/.deckflow/deckuse.lic`。
+
+```sh
+npx --yes @deckflow/deck2html@0.8.0 --check-license --license ./deck2html.lic --format json
+npx --yes @deckflow/deck2html@0.8.0 slides.pptx -o ./licensed-html --mode license --license ./deck2html.lic
+```
+
+许可检查返回 JSON。许可有效时退出码为 0，缺失或无效时为 1。`fingerprint` 子命令会输出机器绑定许可所需的机器标识。请勿在问题反馈中附带许可文件、机器标识或凭证。
+
+### 云端访问
+
+确认可以上传文档并使用相应额度后，才选择 `--mode cloud`。npm CLI 支持游客访问、`auth login` 和 `DECK2HTML_API_KEY`。凭证目录默认为 `~/.deckflow`，可以通过 `DECK2HTML_CONFIG_DIR` 修改。`getBinaryPath()` 返回的原生可执行文件只支持本地转换。
+
+## 在项目中安装
+
+安装主包时请启用可选依赖，npm 会根据当前操作系统和 CPU 选择对应的运行时。
+
+```sh
+npm install --save-exact --include=optional @deckflow/deck2html@0.8.0
+npx --offline --yes @deckflow/deck2html@0.8.0 --version
+```
+
+在 Node.js 中调用本地转换器时，把下面的 CommonJS 示例保存为 `convert.cjs`，与 `slides.pptx` 放在一起，再运行 `node convert.cjs`。
+
+```js
+const { execFileSync } = require('node:child_process');
+const { getBinaryPath } = require('@deckflow/deck2html');
+
+execFileSync(getBinaryPath(), ['slides.pptx', '-o', './node-html', '--mode', 'free'], {
+  stdio: 'inherit',
+});
+```
+
+成功后会生成 `node-html/index.html`。转换失败时，调用方会收到异常。
+
+## 平台软件包
+
+四个平台都从 [`@deckflow/deck2html`](https://www.npmjs.com/package/@deckflow/deck2html) 开始安装，各平台的可执行文件由它的可选依赖提供。下表用于排查安装问题或检查锁文件。
+
+| 平台 | Node.js 系统 / CPU | 主包选择的运行时 |
+| --- | --- | --- |
+| Apple 芯片 macOS | `darwin` / `arm64` | [`@deckflow/deck2html-darwin-arm64`](https://www.npmjs.com/package/@deckflow/deck2html-darwin-arm64) |
+| Intel macOS | `darwin` / `x64` | [`@deckflow/deck2html-darwin-x64`](https://www.npmjs.com/package/@deckflow/deck2html-darwin-x64) |
+| Linux x64 | `linux` / `x64` | [`@deckflow/deck2html-linux-x64`](https://www.npmjs.com/package/@deckflow/deck2html-linux-x64) |
+| Windows x64 | `win32` / `x64` | [`@deckflow/deck2html-win32-x64`](https://www.npmjs.com/package/@deckflow/deck2html-win32-x64) |
+
+如果缺少原生运行时，运行 `node -p "process.platform + ' ' + process.arch"` 并与上表比对，再在目标机器上用 `--include=optional` 重新安装主包。平台不受支持时，应停下并说明原因，不要自动改用云端转换。

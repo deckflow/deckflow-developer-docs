@@ -1,18 +1,18 @@
 ---
-title: 解析 PPTX 并生成 Markdown
+title: 将 PPTX 转换为 Markdown
 sidebarTitle: PPTX 转 Markdown
-description: "在本地使用 DeckOps 把 PPTX 解析为可复用的 DeckIR 产物，并生成可验证的 Markdown 视图。"
+description: "先用 DeckOps 在本地检查一份已知 PPTX，再在云端转换为 Markdown 并验证文件。"
 ---
 
-本示例在本地解析一份已知 PPTX，保留结构化产物，并直接从该产物生成 Markdown，不会再次解析源文件。
+本示例先在本机检查一份已知 PPTX，再上传并转换为 Markdown。
 
-<div className="workflow-meta"><span className="workflow-meta-label">生成内容</span><span className="workflow-meta-value">包含 DeckIR 与资源的 <code>sample/</code>，以及 <code>sample/views/markdown/index.md</code>。</span></div>
+<div className="workflow-meta"><span className="workflow-meta-label">生成内容</span><span className="workflow-meta-value"><code>sample.md</code>，图片位于 <code>sample.assets/</code>。</span></div>
 
 ## 环境要求
 
 - Node.js 22.18 或更高版本
-- 仅安装和下载示例文件时需要网络
-- 不需要 DeckFlow 账号或 API Key
+- DeckFlow 账号，或有限的游客额度
+- 文档可以上传的许可。示例文件是公开的。
 
 ## 运行示例
 
@@ -20,7 +20,7 @@ description: "在本地使用 DeckOps 把 PPTX 解析为可复用的 DeckIR 产�
   <Step title="安装并验证 DeckOps">
 
 ```bash
-npm install -g @deckflow/deckops
+npm install -g deckops --include=optional
 deckops --version
 ```
 
@@ -33,36 +33,36 @@ test -s sample.pptx
 ```
 
   </Step>
-  <Step title="解析文档">
+  <Step title="在本地检查文档">
 
 ```bash
-deckops parse sample.pptx --json
+deckops probe sample.pptx --targets slide_count --level metadata --json
 ```
 
-    成功结果会包含 `"ok": true`、`"engine": "local"`、`"irSchemaVersion": "deckir.v1"` 和产物路径。默认产物目录包含 `ir.json`、`manifest.json`、`probe.json` 和提取出的资源。
+    文件可读时，`results["powerpoint.slide_count"].status` 为 `resolved`。这一步不会上传任何内容。
   </Step>
-  <Step title="从产物生成 Markdown">
+  <Step title="在云端转换">
 
 ```bash
-deckops convert sample/ --json
+deckops auth login
+deckops convert sample.pptx -o sample.md --json
 ```
 
-    结果会包含 `"reusedParse": true`，并写入 `sample/views/markdown/index.md`。
+    成功结果会包含 `"ok": true`，并在 `outputs` 中列出写入的文件。加上 `--split-pages` 还会为每张幻灯片写一个 Markdown 文件。
   </Step>
   <Step title="验证结果">
 
 ```bash
-test -s sample/ir.json
-test -s sample/views/markdown/index.md
+test -s sample.md
 ```
 
   </Step>
 </Steps>
 
 <Check>
-  DeckIR 与 Markdown 文件都存在且不为空，即表示示例跑通。即使 `ok` 为 `true`，也应让应用保留并展示返回的 `warnings`，其中可能包含保真度限制。
+  `sample.md` 存在且不为空，即表示示例跑通。即使 `ok` 为 `true`，也应让应用保留并展示返回的 `warnings`。
 </Check>
 
-<Card title="使用 DeckOps 产物" icon="box-archive" iconType="solid" href="/zh/deckops/artifacts">
-  重新打开产物、读取 Manifest，并选择传递完整结构化结果或导出可移植的 Markdown。
+<Card title="在 Node.js 中调用 DeckOps" icon="code" iconType="solid" href="/zh/deckops/sdk/typescript">
+  在应用中使用同样的操作。
 </Card>

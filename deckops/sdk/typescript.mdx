@@ -1,85 +1,75 @@
 ---
 title: Node.js SDK
 sidebarTitle: Node.js
-description: "Use @deckflow/deckops to parse documents locally, inspect DeckIR, reopen artifacts, and generate Markdown."
+description: "Use @deckops/sdk to probe a document locally, or convert, extract, and render it in the cloud."
 ---
 
 ```bash
-npm install @deckflow/deckops
+npm install @deckops/sdk --include=optional
 ```
 
-The Node.js entry requires Node.js 22.18 or newer. It is local-first and does not initialize a cloud client unless a cloud route is selected.
+The Node.js entry requires Node.js 22.18 or later. `probe` uses the DeckProbe engine, an optional dependency. The [CLI](/deckops/quick-start) is a separate package.
 
-## Parse and convert
+## Probe a document locally
+
+`probe` reads the file on your machine. It needs no client and no credentials.
 
 ```ts
-import { parse, type DeckIR } from '@deckflow/deckops';
+import { probe } from '@deckops/sdk';
 
-const document = await parse('slides.pptx');
-const ir = await document.ir() as DeckIR;
-const result = await document.convert({ splitPages: true });
+const report = await probe('report.pdf', { targets: ['page_count'] });
+const count = report.results['pdf.page_count'];
 
-console.log(document.dir);
-console.log(ir.schemaVersion);
-console.log(result.outputs);
+if (count?.status !== 'resolved') {
+  throw new Error('Page count unavailable');
+}
+console.log(count.value);
 ```
 
-`parse()` returns a `ParsedDocument`, not Markdown. The handle exposes its artifact directory, manifest, optional cloud `irKey`, preflight summary, full preflight report, IR, and conversion method.
+## Call a cloud operation
 
-## Reopen without reparsing
-
-```ts
-import { openArtifact } from '@deckflow/deckops';
-
-const document = await openArtifact('slides/');
-await document.convert();
-```
-
-## Use a configured client
+These calls upload the document and may use credits. Confirm that you may upload it first.
 
 ```ts
-import { createClient } from '@deckflow/deckops';
+import { createClient } from '@deckops/sdk';
 
 const client = createClient({
   apiKey: process.env.DECKOPS_API_KEY,
   spaceId: process.env.DECKOPS_SPACE_ID,
 });
 
-const local = await client.parse('report.pdf', {
-  engine: 'local',
-  profile: 'balanced',
-  preflight: 'validate',
-  out: 'artifacts/report',
-});
+const markdown = await client.convert('report.pdf');
+console.log(markdown.content);
 
-const envelope = await client.convert('artifacts/report', {
-  anchors: true,
-  out: 'output/report.md',
-});
+const structured = await client.extract('report.pdf', { to: 'json' });
+console.log(structured.schemaVersion);
+
+const frames = await client.render('deck.pptx', { to: 'image', pages: [1, 2] });
+console.log(frames.outputs);
 ```
 
-Use `parseEnvelope()` when the caller needs the complete machine result without opening a document handle:
-
-```ts
-const result = await client.parseEnvelope('contract.docx', {
-  trackedChanges: 'final',
-});
-
-console.log(result.artifact, result.quality, result.inspection);
-```
+The SDK returns results with signed URLs and writes no files. Keep the URLs private, and save what you need before they expire.
 
 ## Handle typed errors
 
 ```ts
-import { DeckOpsError, parse } from '@deckflow/deckops';
+import { isDeckOpsError } from '@deckops/sdk';
 
 try {
-  await parse('report.pdf', { failOnDegraded: true });
+  await client.convert('report.pdf');
 } catch (error) {
-  if (error instanceof DeckOpsError) {
+  if (isDeckOpsError(error)) {
     console.error(error.code, error.message, error.hint, error.taskId);
   }
 }
 ```
 
-Stable error codes distinguish invalid usage, unsupported formats, authentication, caller-fixable IR/input problems, backend failures, unavailable operations, and quota exhaustion.
+## Move from `@deckflow/deckops`
+
+| Before | Now |
+| --- | --- |
+| `@deckflow/deckops` | `@deckops/sdk` |
+| `@deckflow/deckops/browser` | `@deckops/sdk/browser` |
+| `parse()`, `openArtifact()` | Removed. Use `extract` with `to: 'json'` for structured content, or `convert` for Markdown. Both upload the file. |
+
+The [SDK reference](https://github.com/deckflow/deckops/tree/main/packages/sdk) covers every option and the browser entry.

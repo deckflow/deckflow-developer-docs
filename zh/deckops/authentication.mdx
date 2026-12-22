@@ -4,7 +4,7 @@ sidebarTitle: 认证
 description: "仅为明确使用 DeckFlow 云端的 DeckOps 路径配置认证。"
 ---
 
-本地解析和转换不需要 DeckFlow 账号。只有 DeckOps 实际选择云端引擎时才会读取认证信息，例如处理 Keynote、解析运行时网页，或显式传入 `--engine cloud`。
+`probe` 在本地执行，不需要 DeckFlow 账号。`convert`、`extract` 和 `render` 在云端执行，使用本页介绍的凭证。
 
 ## 获取 API Key
 
@@ -12,7 +12,7 @@ description: "仅为明确使用 DeckFlow 云端的 DeckOps 路径配置认证�
 
 ```bash
 export DECKOPS_API_KEY="<api-key>"
-deckops parse slides.key --engine cloud
+deckops convert slides.key -o slides.md
 ```
 
 `DECKOPS_API_KEY` 的优先级高于共享的 `DECKFLOW_API_KEY`。不要把任意一种 Key 写入前端 JavaScript。
@@ -32,14 +32,14 @@ deckops config list
 ## Node.js
 
 ```ts
-import { createClient } from '@deckflow/deckops';
+import { createClient } from '@deckops/sdk';
 
 const client = createClient({
   apiKey: process.env.DECKOPS_API_KEY,
   spaceId: process.env.DECKOPS_SPACE_ID,
 });
 
-const document = await client.parse('slides.key', { engine: 'cloud' });
+const markdown = await client.convert('slides.key');
 ```
 
 Client 也可显式传入用户 `token` 和 `apiBase`。CLI 适合使用环境变量；多租户服务端应用通常更适合为每个 Client 显式传值。
@@ -49,7 +49,7 @@ Client 也可显式传入用户 `token` 和 `apiBase`。CLI 适合使用环境�
 Browser SDK 特意不提供 `apiKey` 参数。请传入适合在浏览器使用的用户级 Token，或通过认证后的后端代理转发请求，把服务端 API Key 留在后端。
 
 ```ts
-import { createClient } from '@deckflow/deckops/browser';
+import { createClient } from '@deckops/sdk/browser';
 
 const client = createClient({
   apiBase: '/api/deckops',

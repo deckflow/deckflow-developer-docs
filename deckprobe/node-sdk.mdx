@@ -1,13 +1,13 @@
 ---
 title: Node.js API
 sidebarTitle: Node.js API
-description: "Probe local files or byte arrays from Node.js through the @deckflow/deckprobe WebAssembly package."
+description: "Probe local files or byte arrays from Node.js through the deckprobe WebAssembly package."
 ---
 
 The Node.js API requires Node.js 20 or later. It uses the same Rust engine and Schema v2 contract as the native CLI.
 
 ```bash
-npm install @deckflow/deckprobe
+npm install deckprobe
 ```
 
 The package loads its included WebAssembly runtime automatically under Node.js.
@@ -15,7 +15,7 @@ The package loads its included WebAssembly runtime automatically under Node.js.
 ## Probe a file
 
 ```ts
-import { probeFile } from '@deckflow/deckprobe';
+import { probeFile } from 'deckprobe';
 
 const report = await probeFile('./slides.pptx', {
   targets: ['document.format', 'powerpoint.slide_count'],
@@ -35,7 +35,7 @@ console.log(report.results['powerpoint.slide_count']?.value);
 
 ```ts
 import { readFile } from 'node:fs/promises';
-import { probe } from '@deckflow/deckprobe';
+import { probe } from 'deckprobe';
 
 const bytes = await readFile('./report.pdf');
 const report = await probe(bytes, {
@@ -49,7 +49,7 @@ const report = await probe(bytes, {
 ## Discover capabilities
 
 ```ts
-import { formats, schema, targets, version } from '@deckflow/deckprobe';
+import { formats, schema, targets, version } from 'deckprobe';
 
 console.log(await version());
 console.log(await formats());
